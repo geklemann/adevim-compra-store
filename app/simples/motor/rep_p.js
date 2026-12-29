@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Motor do REP-P do Jarvis (registrador eletrônico de ponto por programa, Portaria MTP 671/2021, arts. 74 a 96). PURO:
-// sem DOM e sem rede, igual no navegador (Jarvis ERP Core e Jarvis E-Commerce) e no Node (testes).
+// Motor do REP-P do Adevim (registrador eletrônico de ponto por programa, Portaria MTP 671/2021, arts. 74 a 96). PURO:
+// sem DOM e sem rede, igual no navegador (Adevim ERP Core e Adevim E-Commerce) e no Node (testes).
 // • AFD (Arquivo-Fonte de Dados, Anexo V): cabeçalho (tipo 1), empresa (2), ajuste do relógio (4), empregado (5),
 //   eventos sensíveis (6), marcação do REP-P (7, com o SHA-256 encadeado) e trailer (9); CRC-16 nos registros que têm
 //   o campo; conferência do arquivo (tamanhos, CRC, cadeia, NSR e trailer).
@@ -14,12 +14,12 @@
 
 // ───────────────────────── identificação do programa (preencher depois do registro no INPI) ─────────────────────────
 /**
- * Identificação do Jarvis como REP-P e como programa de tratamento (PTRP). O número de registro no INPI e o CNPJ/CPF do
+ * Identificação do Adevim como REP-P e como programa de tratamento (PTRP). O número de registro no INPI e o CNPJ/CPF do
  * desenvolvedor dependem do dono (docs/ponto/CONFORMIDADE-671.md › "Depende do dono"): enquanto estiverem vazios, o AFD
  * e o AEJ saem com os campos em branco/zerados e com o aviso.
  */
 export const PROGRAMA = Object.freeze({
-  nome: 'Jarvis',
+  nome: 'Adevim',
   versao: '1.0',
   inpi: '',                                                  // número do registro do programa no INPI (17 posições)
   desenvolvedor: Object.freeze({ tipo: '', documento: '', razao: '', email: '' }), // tipo '1' CNPJ | '2' CPF
@@ -216,7 +216,7 @@ export function gerarAfd({ empregador = {}, rep = {}, registros = [], de, ate, g
   return { texto, bytes: latin1(texto), nome: nomeAfd({ inpi, documento: empregador.documento }), totais, avisos, hashAnterior: hashAnterior || '' };
 }
 /**
- * Registros do AFD a partir das tabelas do Jarvis: as marcações (erp_rh_marcacoes / ponto_marcacoes) viram tipo 7 e os
+ * Registros do AFD a partir das tabelas do Adevim: as marcações (erp_rh_marcacoes / ponto_marcacoes) viram tipo 7 e os
  * demais registros (erp_rh_rep_registros / ponto_rep_registros) viram 2, 4, 5 e 6. O CPF da marcação é o gravado nela
  * (E-Commerce); senão, o do último registro tipo 5 do empregado antes dela; senão, o do cadastro (cpfDe(id)).
  */

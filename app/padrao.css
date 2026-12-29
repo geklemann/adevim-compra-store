@@ -1,5 +1,5 @@
 /* © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md. */
-/* O "padrão de qualidade Jarvis" no Jarvis E-Commerce (pedido do dono em 26/11/2026, com o Jarvis Reforma como
+/* O "padrão de qualidade Adevim" no Adevim E-Commerce (pedido do dono em 26/11/2026, com o Adevim Reforma como
    referência; diário docs/modulos/ecommerce-padrao.md). Carregado por último: a lateral em seções (Favoritos, Mais usados,
    a busca de telas e o rodapé fixo), o "O que fazer agora" do Resumo, o esqueleto, o estado vazio com convite, as
    tabelas ordenáveis e paginadas, a ajuda com a Academia, a faixa de avisos da Central e a acessibilidade. Tudo sob
@@ -138,7 +138,7 @@ body.padrao .pd-acad-n .icon{width:16px;height:16px}
 body.padrao .pd-atalhos{margin:10px 0 0;font-size:12px;color:var(--muted)}
 body.padrao .pd-atalhos kbd{font-size:11px;padding:0 5px;border:1px solid var(--line);border-radius:5px;background:var(--panel2)}
 
-/* ───── Avisos da equipe Jarvis (Central) ───── */
+/* ───── Avisos da equipe Adevim (Central) ───── */
 body.padrao .pd-avisos{display:flex;flex-direction:column}
 body.padrao .pd-aviso{display:flex;align-items:center;gap:8px;padding:7px 16px;font-size:13px;line-height:1.35;background:#e8f1ff;color:#0b2a55;border-bottom:1px solid rgba(0,0,0,.12)}
 body.padrao .pd-aviso span{flex:1}
@@ -169,7 +169,7 @@ body.padrao :is(button,a,[tabindex],input,select,textarea,th.pd-ord):focus-visib
 body.padrao .erp .side .pd-recente:not(.active),body.padrao .erp aside .pd-recente:not(.active){background:color-mix(in srgb,var(--text) 6%,transparent)!important;border-radius:8px}
 
 /* ───── Menu no topo (11/12/2026, pedido do dono: "compra store ainda tem o menu na lateral, padronize!") ─────
-   O mesmo desenho do menu no topo da casca dos outros Jarvis (kit/casca.css › .cs-menu-topo): na tela larga a lateral
+   O mesmo desenho do menu no topo da casca dos outros Adevim (kit/casca.css › .cs-menu-topo): na tela larga a lateral
    vira a linha do alto (a marca, as abas com o nome curto e o número do que pede atenção) e as ações do cabeçalho
    (busca, ajuda, Novo, avisos, usuário) ficam na mesma linha, à direita. A lista de cada aba abre suspensa, com os
    módulos lado a lado. Abaixo de 1280 px, a lateral de sempre (web/erp.js › emTopo). */
@@ -241,8 +241,8 @@ body.padrao .erp .side .pd-recente:not(.active),body.padrao .erp aside .pd-recen
 }
 @keyframes pd-topo{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
-/* ───── Padrão Jarvis 2 (17/12/2026, pedido do dono: o E-Commerce "segue o novo pacote dos demais sistemas") ─────
-   As peças do kit da tela inicial dos outros Jarvis (kit/inicio.css › jv-ini-*) com as cores do E-Commerce: os tokens
+/* ───── Padrão Adevim 2 (17/12/2026, pedido do dono: o E-Commerce "segue o novo pacote dos demais sistemas") ─────
+   As peças do kit da tela inicial dos outros Adevim (kit/inicio.css › jv-ini-*) com as cores do E-Commerce: os tokens
    do kit (--painel, --texto, --jv-*) apontam para os do E-Commerce (claro e escuro). Na tela larga (.erp.topo): a barra
    do alto vira um cartão de vidro com o fio em gradiente, os chips da empresa e da competência, a busca num botão, a
    linha de estado embaixo e a faixa fina da demonstração no alto. Em todas as telas: o título com o traço em gradiente,
@@ -288,7 +288,7 @@ body.padrao .j2-status .icon{color:var(--muted);opacity:.85}
 body.padrao .j2-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 body.padrao .j2-pt{width:7px;height:7px;border-radius:50%;background:var(--ec-cor)}
 body.padrao .j2-status .j2-dir{margin-left:auto}
-/* A faixa da demonstração: fina, no alto, como nos outros Jarvis (antes, o balão embaixo). */
+/* A faixa da demonstração: fina, no alto, como nos outros Adevim (antes, o balão embaixo). */
 body.fiori.padrao.j2-topo.demo-on{padding-top:28px}
 body.fiori.padrao.j2-topo.demo-on .erp.topo>aside.side,body.fiori.padrao.j2-topo.demo-on .erp.topo>main>header{top:28px}
 body.padrao.j2-topo #demoFaixa{inset:0 0 auto 0;left:0;bottom:auto;transform:none;max-width:none;height:28px;padding:0 16px;gap:14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--ec-cor) 8%,var(--panel));box-shadow:none;backdrop-filter:none;font-size:12.5px;z-index:60}
@@ -337,7 +337,7 @@ body.padrao .erp.topo .j2-comp,body.fiori.padrao .erp.topo .searchbox,body.fiori
  body.fiori.padrao .erp.topo .userbtn>.icon:last-child{display:none}
 }
 @media (min-width:1280px) and (max-width:1365px){body.padrao .j2-comp button{display:none}body.padrao .j2-comp{padding:0 8px}}
-/* O botão do Jarvis (assistente) fica acima da linha de estado. */
+/* O botão do Adevim (assistente) fica acima da linha de estado. */
 body.padrao.j2-topo .fab{bottom:40px}
 
 /* E-Commerce: correspondência com os painéis do kit, sem carregar os módulos dos demais produtos. */

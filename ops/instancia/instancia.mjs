@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Configuração de uma instância do Jarvis E-Commerce (instancias/<id>.json no jarvis; instancia.json no repositório do
+// Configuração de uma instância do Adevim E-Commerce (instancias/<id>.json no jarvis; instancia.json no repositório do
 // cliente): leitura e validação pelo esquema (ops/instancia/esquema.json, um subconjunto simples do JSON Schema) mais as
 // regras que um esquema não diz (endereço do Supabase igual ao ref, nada da base da GK, funções que existem).
 // Sem segredo nenhum: a configuração só tem o que é público.
@@ -14,6 +14,8 @@ export const ESQUEMA = JSON.parse(fs.readFileSync(path.join(AQUI, 'esquema.json'
 /** O projeto e o site da GK: uma instância nunca aponta para eles. */
 export const REF_GK = 'czimvcsktxkplmvtjrpu';
 export const DOMINIO_GK = 'jaarvis.com.br';
+/** Os dois domínios da casa: o Adevim passa de jaarvis.com.br para adevim.com.br (ops/trocar-dominio.mjs), e os dois são aceitos. */
+export const DOMINIOS_GK = Object.freeze(['jaarvis.com.br', 'adevim.com.br']);
 
 const tipoDe = (v) => (v === null ? 'null' : Array.isArray(v) ? 'array' : Number.isInteger(v) ? 'integer' : typeof v);
 const tipoOk = (v, t) => [].concat(t).some((x) => x === tipoDe(v) || (x === 'number' && typeof v === 'number'));
@@ -74,7 +76,7 @@ export function validarInstancia(inst, { rascunho = false, funcoesExistentes = n
   const ref = refDaChave(inst.anon_key);
   if (ref && inst.project_ref && ref !== inst.project_ref) problemas.push(`anon_key: a chave é do projeto ${ref}, não do ${inst.project_ref}.`);
   if (ref === REF_GK) problemas.push('anon_key: é a chave do projeto da GK.');
-  if (inst.dominio && (inst.dominio === DOMINIO_GK || inst.dominio.endsWith(`.${DOMINIO_GK}`))) problemas.push('dominio: é o domínio da GK; a instância usa o domínio da empresa.');
+  if (inst.dominio && DOMINIOS_GK.some((d) => inst.dominio === d || inst.dominio.endsWith(`.${d}`))) problemas.push('dominio: é o domínio da GK; a instância usa o domínio da empresa.');
   // Regra do dono (17/11/2026): cada empresa recebe só o pacote dos produtos que contratou (ops/instancia/pacote.mjs).
   for (const p of produtosDa(inst)) if (!PACOTES_PRONTOS.includes(p)) problemas.push(`produtos: ainda não há pacote de instância para "${p}" (hoje só ${PACOTES_PRONTOS.join(', ')}).`);
   if (funcoesExistentes && Array.isArray(inst.funcoes)) for (const f of inst.funcoes) if (!funcoesExistentes.includes(f)) problemas.push(`funcoes: "${f}" não existe em supabase/functions.`);

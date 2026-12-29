@@ -1,7 +1,7 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
 // Conferência de expedição por bipagem (o "checkout" comum nos ERPs de e-commerce): bipe a etiqueta ou digite o número
-// do pedido, depois bipe cada produto. O Jarvis compara com os itens do pedido, avisa item errado ou a mais com som e
+// do pedido, depois bipe cada produto. O Adevim compara com os itens do pedido, avisa item errado ou a mais com som e
 // cor, e só libera "Conferido" quando tudo bate. Fica registrado quem conferiu, quando e em quanto tempo.
 (()=>{
 const hoje=()=>new Date().toLocaleDateString('sv-SE');

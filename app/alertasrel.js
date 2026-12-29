@@ -55,7 +55,7 @@ async function salvarNovo(f){const fd=new FormData(f),canal=fd.get('canal'),dest
  toast('Destino cadastrado.');await carregar(true)}
 
 function baixarExcel(){if(!st.rel)return;const b=Uint8Array.from(atob(st.rel.xlsx),c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([b],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
- const a=document.createElement('a');a.href=url;a.download=st.rel.arquivo||'Jarvis - Resumo da semana.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+ const a=document.createElement('a');a.href=url;a.download=st.rel.arquivo||'Adevim - Resumo da semana.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 
 document.addEventListener('submit',async e=>{if(e.target.id!=='arNovo')return;e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{await salvarNovo(e.target)}finally{b.disabled=false}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-ar-teste],[data-ar-pausar],[data-ar-remover],[data-ar-prever],[data-ar-excel],[data-ar-enviar],[data-ar-editar],[data-ar-dia-prever],[data-ar-dia-enviar],[data-ar-salvar-tipos]');if(!b)return;e.preventDefault();b.disabled=true;

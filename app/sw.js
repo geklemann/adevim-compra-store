@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Service worker: permite instalar o Jarvis como aplicativo e acelera a abertura.
+// Service worker: permite instalar o Adevim como aplicativo e acelera a abertura.
 // Guarda no aparelho só os arquivos do site que têm versão no endereço (scripts e estilos "?v=…"): eles nunca mudam,
 // porque cada publicação carimba uma versão nova e o navegador busca o arquivo novo. A página, os dados e tudo o que
 // vem de outro servidor (banco, integrações) continuam vindo sempre da rede — nada de informação desatualizada.
@@ -28,10 +28,10 @@ self.addEventListener('fetch', (e) => {
   })());
 });
 
-// Alertas no celular: mostra a notificação enviada pelo servidor e abre o Jarvis na tela certa ao tocar.
+// Alertas no celular: mostra a notificação enviada pelo servidor e abre o Adevim na tela certa ao tocar.
 self.addEventListener('push', (e) => {
-  let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { titulo: 'Jarvis', corpo: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.titulo || 'Jarvis', { body: d.corpo || '', tag: d.tag || undefined, icon: 'brand/jarvis-192.png', badge: 'brand/jarvis-192.png', data: { url: d.url || '#central' } }));
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { titulo: 'Adevim', corpo: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.titulo || 'Adevim', { body: d.corpo || '', tag: d.tag || undefined, icon: 'brand/adevim-192.png', badge: 'brand/adevim-192.png', data: { url: d.url || '#central' } }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();

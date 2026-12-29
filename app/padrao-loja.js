@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// O "padrão de qualidade Jarvis" no Jarvis E-Commerce (pedido do dono em 26/11/2026, com o Jarvis Reforma como
+// O "padrão de qualidade Adevim" no Adevim E-Commerce (pedido do dono em 26/11/2026, com o Adevim Reforma como
 // referência; diário docs/modulos/ecommerce-padrao.md). O que vale para TODAS as telas, sem mexer no que cada uma faz,
 // rodando depois de cada desenho (render):
 //  1. Entrada em cascata ao abrir uma tela e os números dos cartões (.kpiv) que sobem ao abrir.
@@ -9,7 +9,7 @@
 //  4. Tabelas com ordenação padronizada (clique ou Enter no título da coluna, aria-sort) e paginação de 50 em 50 nas
 //     tabelas longas sem caixinhas de seleção (a exportação para Excel e PDF continua levando todas as linhas).
 //  5. Ajuda da tela no F1: o guia da tela (guia.js) com o capítulo da Academia (trilha ecommerce) que a ensina.
-//  6. Avisos da equipe Jarvis (a faixa da Central, pela função do site da GK em padrao-loja-gk.js) — só no site da GK, logado.
+//  6. Avisos da equipe Adevim (a faixa da Central, pela função do site da GK em padrao-loja-gk.js) — só no site da GK, logado.
 //  7. Acessibilidade: "Pular para o conteúdo", setas na busca Ctrl+K, foco visível e prefers-reduced-motion.
 // Sem dependência de outro app (a instância leva só os arquivos da raiz de web/). Testado em testes/ecom_padrao.test.mjs.
 (()=>{
@@ -19,7 +19,7 @@ try{doc?.body?.classList?.add('padrao')}catch{/* ok */}
 
 // ───────────── Academia: o capítulo de cada tela (trilha ecommerce, site/academia/ecommerce/NN-<slug>.mjs) ─────────────
 // A Academia é fechada (só por código, desde 26/11/2026): o link abre a casca /academia/, que pede o código.
-const CAPITULOS=[['primeiros-passos','Primeiros passos: conhecer o Jarvis e preparar a empresa'],['integracoes','Integrações, importação de relatórios e confiança nos dados'],['conciliacao','Conciliação de vendas, faturamento e fechamento'],['vendas','Vendas: acompanhar o mês, vender direto e conhecer clientes'],['margem-e-precos','Preços e margem'],['financeiro','Financeiro: contas a pagar, bancos e fluxo de caixa'],['estoque-e-compras','Estoque, compras e importações'],['fiscal','Fiscal: NF-e, devoluções, DIFAL e notas da SEFAZ'],['atendimento-e-crm','Atendimento, experiência do cliente e CRM'],['orcamento-e-resultado','Orçamento, DRE e contabilidade'],['folha-e-ponto','Folha de pagamento e ponto'],['relatorios-ia-auditoria','Relatórios, alertas, assistente de IA, auditoria e ajuda']];
+const CAPITULOS=[['primeiros-passos','Primeiros passos: conhecer o Adevim e preparar a empresa'],['integracoes','Integrações, importação de relatórios e confiança nos dados'],['conciliacao','Conciliação de vendas, faturamento e fechamento'],['vendas','Vendas: acompanhar o mês, vender direto e conhecer clientes'],['margem-e-precos','Preços e margem'],['financeiro','Financeiro: contas a pagar, bancos e fluxo de caixa'],['estoque-e-compras','Estoque, compras e importações'],['fiscal','Fiscal: NF-e, devoluções, DIFAL e notas da SEFAZ'],['atendimento-e-crm','Atendimento, experiência do cliente e CRM'],['orcamento-e-resultado','Orçamento, DRE e contabilidade'],['folha-e-ponto','Folha de pagamento e ponto'],['relatorios-ia-auditoria','Relatórios, alertas, assistente de IA, auditoria e ajuda']];
 // Telas de cada capítulo (a primeira lição que usa a tela; conferido contra os capítulos em testes/ecom_padrao.test.mjs).
 const TELAS_CAP={
  'primeiros-passos':'resumo comecar pending dadosempresa equipe privacidade mapa mensagens',
@@ -43,7 +43,7 @@ function capitulo(tela){const slug=CAP_DA_TELA[tela];if(!slug)return null;const 
 const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /** O bloco da Academia que o guia da tela (guia.js) e o F1 mostram. */
 function htmlAcademia(tela){const c=capitulo(tela);
- return `<div class="pd-academia">${!gk()?"":c?`<a class="pd-acad-link" href="${escH(c.link)}" target="_blank" rel="noopener" data-academia><span class="pd-acad-n">Cap. ${c.n}</span><span><strong>Aprender na Academia</strong><small>${escH(c.titulo)}</small></span></a>`:`<a class="pd-acad-link" href="${escH(link())}" target="_blank" rel="noopener" data-academia><span class="pd-acad-n">${typeof icon==='function'?icon('folder'):''}</span><span><strong>Manual do Jarvis E-Commerce na Academia</strong><small>Todos os capítulos, com o passo a passo de cada tela</small></span></a>`}
+ return `<div class="pd-academia">${!gk()?"":c?`<a class="pd-acad-link" href="${escH(c.link)}" target="_blank" rel="noopener" data-academia><span class="pd-acad-n">Cap. ${c.n}</span><span><strong>Aprender na Academia</strong><small>${escH(c.titulo)}</small></span></a>`:`<a class="pd-acad-link" href="${escH(link())}" target="_blank" rel="noopener" data-academia><span class="pd-acad-n">${typeof icon==='function'?icon('folder'):''}</span><span><strong>Manual do Adevim E-Commerce na Academia</strong><small>Todos os capítulos, com o passo a passo de cada tela</small></span></a>`}
  <p class="pd-atalhos"><kbd>F1</kbd> ajuda desta tela · <kbd>Ctrl</kbd>+<kbd>K</kbd> buscar tela, pedido ou nota · <kbd>Esc</kbd> fechar</p></div>`}
 /** F1: o guia da tela (com a Academia) ou, sem guia, a Academia e o mapa das telas. */
 function ajuda(tela=typeof page!=='undefined'?page:''){
@@ -121,7 +121,7 @@ doc?.addEventListener?.('keydown',e=>{const th=e.target.closest?.('th.pd-ord');i
 let fioFiltro=null;
 if(typeof MutationObserver==='function'&&doc?.documentElement)new MutationObserver(ms=>{if(!ms.some(m=>m.target?.tagName==='TR'))return;clearTimeout(fioFiltro);fioFiltro=setTimeout(()=>{for(const t of doc.querySelectorAll('#view table[data-pd-tab]'))paginar(t)},60)}).observe(doc.documentElement,{attributes:true,attributeFilter:['style'],subtree:true});
 
-// ───────────── Avisos da equipe Jarvis (a faixa da Central) ─────────────
+// ───────────── Avisos da equipe Adevim (a faixa da Central) ─────────────
 // Os mesmos avisos da faixa dos outros apps (casca/avisos_faixa.js), pela função de padrao-loja-gk.js, ao abrir e
 // de 15 em 15 minutos; o "×" some nesta sessão. Na demonstração, no modo local e nas instâncias: nada (nem a consulta).
 const NIVEL={info:'Aviso',atencao:'Atenção',urgente:'Importante'},CH_DISP='jarvis:avisos-dispensados';

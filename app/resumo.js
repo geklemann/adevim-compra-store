@@ -1,7 +1,7 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
 // Tela inicial do E-Commerce: o "Resumo da semana" virou um painel de impacto, com tudo que a diretoria precisa ver
-// ao abrir o Jarvis, sem perder o que a tela já fazia (texto pronto para WhatsApp e e-mail).
+// ao abrir o Adevim, sem perder o que a tela já fazia (texto pronto para WhatsApp e e-mail).
 // Blocos, de cima para baixo:
 //  1. Abertura com o veredito da semana numa frase e 4 indicadores grandes (vendas, margem, caixa, pendências) com a
 //     tendência das últimas 8 semanas e números que sobem ao abrir.
@@ -252,7 +252,7 @@ function blocoAtalhos(){const vis=id=>window.ERP_MENU?.telaNoMenu?window.ERP_MEN
 
 // Desde 11/12/2026 o "O que fazer primeiro" entrou no "O que fazer agora" (uma lista só, sem repetir, com o valor em jogo:
 // agora.js recebe as ações pelo `acoes`), e os Pedidos de hoje foram para o lado da vitrine (sem o vazio embaixo da fila).
-// O blocoFila continua no modo TV. Desde 17/12/2026 este é o desenho de reserva (o kit do Padrão Jarvis 2 não carregou).
+// O blocoFila continua no modo TV. Desde 17/12/2026 este é o desenho de reserva (o kit do Padrão Adevim 2 não carregou).
 function viewClassico(){const P=painel(),t=texto(P.d);
  return `<div class="rz">${blocoAbertura(P)}${blocoAtalhos()}${window.Agora?.bloco?.({acoes:P.acoes})||''}
   <div class="rzgrid g21">${blocoVendas(P)}${blocoMetas(P)}</div>
@@ -262,10 +262,10 @@ function viewClassico(){const P=painel(),t=texto(P.d);
   <details class="card rzcard rztexto"><summary><h3>Texto pronto para WhatsApp e e-mail</h3><span class="caption">Semana de ${dBR(P.d.w.ini)} a ${dBR(P.d.w.fim)}</span></summary><pre class="rstexto">${esc(t)}</pre></details>
   <div id="rzTip" class="rztip" role="tooltip" hidden></div></div>`}
 
-// ─────────── Padrão Jarvis 2 (17/12/2026) ───────────
+// ─────────── Padrão Adevim 2 (17/12/2026) ───────────
 // Pedido do dono: o E-Commerce "ainda não segue o novo pacote dos demais sistemas" (prévia aprovada: "Começar o
-// upgrade"). A tela inicial desenha com o mesmo kit das telas iniciais dos outros Jarvis (escritorio/comum/kit/inicio.js,
-// docs/modulos/casca.md › "Padrão Jarvis 2"): o alto com a frase da semana, a busca grande e as pílulas do que pede ação;
+// upgrade"). A tela inicial desenha com o mesmo kit das telas iniciais dos outros Adevim (escritorio/comum/kit/inicio.js,
+// docs/modulos/casca.md › "Padrão Adevim 2"): o alto com a frase da semana, a busca grande e as pílulas do que pede ação;
 // os 4 cartões com gráfico; o corpo em duas colunas (vendas por dia e pedidos de hoje à esquerda; o "Agora, nesta ordem"
 // com o "feito hoje" e os atalhos à direita); e, embaixo, o resto do painel de sempre. As contas são as mesmas (painel(),
 // veredito(), Agora.itens): só o desenho mudou. O kit é um módulo: carrega uma vez; até lá, o esqueleto; se não carregar,
@@ -290,7 +290,7 @@ function viewJ2(){const P=painel(),d=P.d,t=texto(d),ve=veredito(P),v=pct(d.v1,d.
  const urg=acoes.filter(a=>a.tom!=='info').slice(0,3).map(a=>K.pilula(a.titulo,{cor:a.tom==='bad'?'verm':'ouro',href:`#agora:${a.id}`,icone:'alerta'})).join('');
  const barra=`<div class="rz2-barra"><p class="rz2-ola">${esc(saudacao())} · ${esc(window.Marca?.nome?.()||'')} · semana de ${dBR(d.w.ini)} a ${dBR(d.w.fim)}</p><div class="rzacoes"><button class="primary small" data-rs="copiar">${icon('doc2')} Copiar resumo</button><a class="btnlink small" data-rs-link="wa" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a><a class="btnlink small" data-rs-link="mail" href="#">Enviar por e-mail</a><button class="small" data-rs="imagem">${icon('imagem')} Imagem do resumo</button><button class="small" data-rs="tv">${icon('tv')} Modo TV</button></div></div>`;
  const heroi=K.htmlHeroi({titulo:K.htmlFrase(ve.txt),sub:'Encontre pedidos, produtos, clientes, notas e telas.',
-  busca:{rotulo:'Buscar no Jarvis',placeholder:'Ex.: número do pedido, SKU, cliente, NF…',exemplos:['pedidos sem nota','ruptura','contas vencidas','caixa'],acao:{texto:`Hoje: ${money(hojeV)} · ${P.deHoje.length} pedido(s)`,href:'#nav:dashboard',icone:'raio'}},pilulas:urg});
+  busca:{rotulo:'Buscar no Adevim',placeholder:'Ex.: número do pedido, SKU, cliente, NF…',exemplos:['pedidos sem nota','ruptura','contas vencidas','caixa'],acao:{texto:`Hoje: ${money(hojeV)} · ${P.deHoje.length} pedido(s)`,href:'#nav:dashboard',icone:'raio'}},pilulas:urg});
  const pp=mg!=null&&mgAnt!=null?`${(mg-mgAnt>=0?'+':'')+((mg-mgAnt)*100).toFixed(1).replace('.',',')} p.p.`:'';
  const cartoes=K.htmlCartoes([
   K.htmlCartaoG({rotulo:'Vendas da semana',icone:'carrinho',cor:'cor',selo:v==null?'':K.seloG(fp(v),v<0?'verm':'verde'),numero:numK(d.v1,'brl'),sub:`${d.n1} pedidos${d.n1?` · ticket médio ${money(d.v1/d.n1)}`:''}`,grafico:K.gSpark(serie(P.vendasSem),{rotulo:'Vendas das últimas 8 semanas'}),href:'#nav:dashboard',abrir:'Ver as vendas'}),
@@ -344,7 +344,7 @@ function imagem(){const P=painel(),d=P.d,c=document.createElement('canvas');c.wi
  box(80,500,'Margem · 30 dias',mg==null?'—':p1(mg),d.mg?curto(d.mg.lucro)+' de lucro':'');box(560,500,'Caixa hoje',d.cx?curto(d.cx.hoje):'—',d.cx?`menor em 30 d: ${curto(d.cx.min)}`:'');
  T('Canais',80,760,'700 34px Manrope, sans-serif');const mx=Math.max(1,...d.canais.map(x=>x.v));d.canais.slice(0,4).forEach((x,i)=>{const y=800+i*78;T(x.c,80,y+30,'600 30px "DM Sans", sans-serif');T(money(x.v),1000,y+30,'700 30px "DM Sans", sans-serif','#eff1fa','right');g.fillStyle='rgba(255,255,255,.08)';g.beginPath();g.roundRect(80,y+46,920,12,6);g.fill();g.fillStyle=cor(x.c);g.beginPath();g.roundRect(80,y+46,Math.max(12,920*x.v/mx),12,6);g.fill()});
  T('Mais vendidos',80,1130,'700 34px Manrope, sans-serif');d.top.slice(0,3).forEach((x,i)=>T(`${i+1}. ${x.k} · ${x.q} un.`,80,1180+i*46,'500 30px "DM Sans", sans-serif','#cfd4e4'));
- T('Gerado pelo Jarvis',1000,1300,'600 24px "DM Sans", sans-serif','#6e7891','right');
+ T('Gerado pelo Adevim',1000,1300,'600 24px "DM Sans", sans-serif','#6e7891','right');
  c.toBlob(async b=>{if(!b)return toast('Não consegui gerar a imagem.');const nome=`Resumo da semana ${d.w.ini}.png`,f=new File([b],nome,{type:'image/png'});
   try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f],title:'Resumo da semana'});return}}catch{}
   const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Imagem do resumo baixada. Mande no WhatsApp ou no e-mail.')},'image/png')}
@@ -366,7 +366,7 @@ function htmlTV(P=painel()){const em=(area,html)=>html?`<div class="rztv-a" styl
  return `<div class="rztv-grade">${em('kpi',blocoTvTopo(P))}${em('ven',blocoVendas(P,{alto:190}))}${em('met',blocoMetas(P))}${em('cas',blocoCascata(P))}${em('can',blocoCanais(P))}${em('cx',blocoCaixa(P))}${em('map',blocoMapa(P))}${em('vit',blocoVitrine(P))}${em('lado',`<div class="rztv-lado">${blocoFeed(P,5)}${blocoFila(P)}</div>`)}</div>`}
 let tv=null;
 function modoTV(){const el=document.createElement('div');el.className='rztv rz';el.setAttribute('role','dialog');el.setAttribute('aria-label','Modo TV');
- el.innerHTML=`<div class="rztv-in" style="width:${TV_L}px;height:${TV_A}px"><div class="rztv-top"><strong>${esc(window.Marca?.nome?.()||'Jarvis')}</strong><span class="rztv-rel"></span><span class="rztv-auto"><span class="rzpulso" aria-hidden="true"></span> Atualiza sozinho a cada minuto</span><button class="small" data-rztv="sair">${icon('sair')} Sair</button></div><div class="rztv-s"></div></div><div id="rzTip" class="rztip" hidden></div>`;
+ el.innerHTML=`<div class="rztv-in" style="width:${TV_L}px;height:${TV_A}px"><div class="rztv-top"><strong>${esc(window.Marca?.nome?.()||'Adevim')}</strong><span class="rztv-rel"></span><span class="rztv-auto"><span class="rzpulso" aria-hidden="true"></span> Atualiza sozinho a cada minuto</span><button class="small" data-rztv="sair">${icon('sair')} Sair</button></div><div class="rztv-s"></div></div><div id="rzTip" class="rztip" hidden></div>`;
  document.body.appendChild(el);
  const ajustar=()=>{const inner=el.querySelector('.rztv-in');if(inner)inner.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/TV_L,innerHeight/TV_A)})`};
  const desenhar=()=>{const s=el.querySelector('.rztv-s');if(!s)return;s.innerHTML=htmlTV(painel());animar()};

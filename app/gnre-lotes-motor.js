@@ -1,7 +1,7 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
 // Lotes de GNRE importados: motor PURO (sem DOM, sem data de hoje, sem banco) da aba Fiscal › DIFAL e GNRE › Lotes
-// importados (web/gnre-lotes.js). Traz para o Jarvis as guias geradas FORA dele, com a mesma regra da rotina GNRE/Difal
+// importados (web/gnre-lotes.js). Traz para o Adevim as guias geradas FORA dele, com a mesma regra da rotina GNRE/Difal
 // do Portal que a empresa usava (especificação recebida em 11/12/2026):
 //   • leitura do TXT de pagamento do Portal GNRE (posições fixas, Latin-1), dos PDFs DARE-SP (um por guia) e do PDF
 //     consolidado do Bling (uma guia por página, várias UFs);

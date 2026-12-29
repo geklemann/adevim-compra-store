@@ -1,8 +1,8 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// Empresa nova no Jarvis: "Primeiros passos" (lista que se marca sozinha conforme a empresa conecta o Bling e os
+// Empresa nova no Adevim: "Primeiros passos" (lista que se marca sozinha conforme a empresa conecta o Bling e os
 // marketplaces, sincroniza, cadastra custos, vê o diagnóstico e convida a equipe), "Plano e assinatura" (escolha do
-// plano com o preço na hora; a equipe Jarvis combina a contratação) e um aviso discreto dos dias de teste. Empresas "internas"
+// plano com o preço na hora; a equipe Adevim combina a contratação) e um aviso discreto dos dias de teste. Empresas "internas"
 // (sem cobrança) não veem teste nem cobrança. Também registra a tela "Dados da empresa" (código em marca.js).
 (()=>{
 const st={a:null,carregada:false,integ:null,membros:null};
@@ -46,14 +46,14 @@ function passos(){const con=p=>(st.integ||[]).some(i=>i.provider===p&&i.status==
   ['plano','Escolher o plano','Continue depois do teste: o preço sai na hora pela quantidade de pedidos.','plano',st.a?.status==='ativa'||st.a?.status==='interno'],
  ]}
 function viewComecar(){if(!st.carregada)carregar();const l=passos(),feitos=l.filter(p=>p[4]).length,d=diasTeste(st.a);
- return `<div class="notice"><strong>Bem-vindo ao Jarvis.</strong> Siga os passos abaixo: cada um se marca sozinho quando fica pronto. ${st.a?.status==='teste'&&d!=null?`Teste grátis: <b>${Math.max(0,d)} dia(s)</b> restante(s).`:''}</div>
+ return `<div class="notice"><strong>Bem-vindo ao Adevim.</strong> Siga os passos abaixo: cada um se marca sozinho quando fica pronto. ${st.a?.status==='teste'&&d!=null?`Teste grátis: <b>${Math.max(0,d)} dia(s)</b> restante(s).`:''}</div>
  <div class="tablebox" style="margin-top:16px"><div class="tabletop"><div><h2>Primeiros passos</h2><p class="caption">${feitos} de ${l.length} concluído(s)</p></div></div>
   <div style="display:grid;gap:2px">${l.map(([k,t,s,nav,ok],i)=>`<div class="listline" style="align-items:center"><div class="row" style="gap:12px;align-items:flex-start"><span class="badge ${ok?'ok':'info'}" style="min-width:26px;justify-content:center">${ok?'✓':i+1}</span><div><strong>${t}</strong><br><span class="caption">${s}</span></div></div><button class="small ${ok?'':'primary'}" data-nav="${nav}" data-passo="${k}">${ok?'Ver':'Fazer'}</button></div>`).join('')}</div></div>`}
 
 // ── Plano e assinatura ──
 function viewPlano(){if(!st.carregada)carregar();const a=st.a,p=preco(),d=diasTeste(a),dono=window.Cloud?.role==='owner';
  const situ=!a?'':a.status==='interno'?'<span class="badge ok">Uso interno · sem cobrança</span>':a.status==='ativa'?'<span class="badge ok">Assinatura ativa</span>':a.status==='atrasada'?'<span class="badge bad">Pagamento em atraso</span>':a.status==='cancelada'?'<span class="badge bad">Assinatura cancelada</span>':`<span class="badge warn">Teste grátis · ${Math.max(0,d??0)} dia(s) com tudo liberado</span>`;
- if(a?.status==='interno')return `<div class="notice">${situ} Esta empresa usa o Jarvis sem cobrança.</div>`;
+ if(a?.status==='interno')return `<div class="notice">${situ} Esta empresa usa o Adevim sem cobrança.</div>`;
  const atual=PLANOS[a?.plano];
  return `<div class="notice">${situ} ${atual?`Plano atual: <b>${atual.nome}</b>, até ${atual.pedidos.toLocaleString('pt-BR')} pedidos por mês, ${R(a.valor_mensal||atual.mensal)}/mês.`:a?.status==='ativa'?'':'Escolha o plano para continuar depois do teste.'}${a?.status==='ativa'?' Para trocar de plano, escolha abaixo.':''} ${a?.link_pagamento&&a.status!=='ativa'?`<a href="${esc(a.link_pagamento)}" target="_blank" rel="noopener">Abrir a fatura</a>`:''}</div>
  <div class="grid three" style="margin-top:16px">${Object.entries(PLANOS).map(([k,x])=>`<button type="button" class="card" data-pl-plano="${k}" aria-pressed="${plano.plano===k}" style="text-align:left;display:block;${plano.plano===k?'border-color:var(--accent);box-shadow:0 0 0 2px rgb(var(--ar) / 25%)':''}">
@@ -63,7 +63,7 @@ function viewPlano(){if(!st.carregada)carregar();const a=st.a,p=preco(),d=diasTe
  <div class="grid two" style="align-items:start;margin-top:16px">
   <form class="formcard" id="plForm" style="display:grid;gap:12px"><h2 style="margin:0">${a?.status==='ativa'?'Trocar para o plano':'Assinar o plano'} ${esc(PLANOS[plano.plano].nome)}</h2>
    <label>Pagamento<select data-pl="ciclo"><option value="mensal" ${plano.ciclo==='mensal'?'selected':''}>Mensal</option><option value="anual" ${plano.ciclo==='anual'?'selected':''}>Anual (paga 10 meses e usa 12)</option></select></label>
-   ${dono?`<button class="primary">Falar com a equipe</button><p class="caption" style="margin:0">A equipe Jarvis combina o pagamento por Pix. Sem fidelidade.</p>`:'<div class="notice">Só o dono da empresa assina o plano.</div>'}
+   ${dono?`<button class="primary">Falar com a equipe</button><p class="caption" style="margin:0">A equipe Adevim combina o pagamento por Pix. Sem fidelidade.</p>`:'<div class="notice">Só o dono da empresa assina o plano.</div>'}
   </form>
   <div class="tablebox"><div class="tabletop"><h2>Resumo</h2></div><div class="tablewrap"><table><tbody>${p.itens.map(([t,v])=>`<tr><td>${esc(t)}</td><td class="num">${R(v)}</td></tr>`).join('')}<tr><td><b>Mensal</b></td><td class="num"><b>${R(p.mensal)}</b></td></tr>${plano.ciclo==='anual'?`<tr><td>Cobrança anual (10 × ${R(p.mensal)})</td><td class="num"><b>${R(p.cobrar)}</b></td></tr>`:''}</tbody></table></div>
    <p class="caption" style="padding:0 16px 14px">Pedidos acima do limite: R$ 49 a cada 1.000 no mês. Implantação: guiada e grátis no Essencial; R$ 490 no Profissional (grátis no anual); acompanhada e inclusa no Premium. Cancelamento com 30 dias de aviso e exportação completa dos dados. Compare tudo em jaarvis.com.br/planos.</p></div>
@@ -89,7 +89,7 @@ new MutationObserver(()=>{const m=document.querySelector('#erpdrop .userhead');i
  const ref=box.querySelector('[data-erp-seg]'),html=`<button class="dropitem" data-nav="plano">${typeof icon==='function'?icon('tag').replace('class="icon"','class="icon" style="width:18px;height:18px"'):''}<span><strong>Plano e assinatura</strong><small>${st.a.status==='teste'?`Teste grátis · ${Math.max(0,diasTeste(st.a)??0)} dia(s)`:'Plano, fatura e pagamento'}</small></span></button>`;
  if(ref)ref.insertAdjacentHTML('beforebegin',html);else m.insertAdjacentHTML('afterend',html)}).observe(document.documentElement,{childList:true,subtree:true});
 if(window.Marca?.tela){const t=Marca.tela;addPage(t.id,t.icone,t.titulo,t.view,t.sub,'',()=>{})}
-addPage('comecar','check','Primeiros passos',viewComecar,'O que fazer para o Jarvis mostrar a margem real da sua operação.','',()=>{});
+addPage('comecar','check','Primeiros passos',viewComecar,'O que fazer para o Adevim mostrar a margem real da sua operação.','',()=>{});
 addPage('plano','tag','Plano e assinatura',viewPlano,'Escolha o plano pela quantidade de pedidos e fale com a equipe para contratar.','',()=>{});
 // Plano escolhido no site (jaarvis.com.br/planos → ?plano=premium) já vem marcado.
 {const q=(location.search.match(/[?&]plano=(essencial|profissional|premium)/)||[])[1];if(q)plano.plano=q}

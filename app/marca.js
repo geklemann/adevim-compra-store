@@ -1,11 +1,11 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// Marca da empresa cliente: o Jarvis é vendido a várias empresas, então nada de nome, logo, razão social ou
+// Marca da empresa cliente: o Adevim é vendido a várias empresas, então nada de nome, logo, razão social ou
 // escritório contábil fixo no código. Tudo vem de db.gerencial.empresa (tela "Dados da empresa") e de
 // db.gerencial.fiscal (Regras fiscais), que o cloud.js sincroniza em workspace_settings.
 // Carregado logo depois de app.js: as telas chamam Marca.nome(), Marca.logo() etc. na hora de desenhar.
 (()=>{
-const LOGO_PADRAO='brand/jarvis-192.png';
+const LOGO_PADRAO='brand/adevim-192.png';
 const G=()=>(typeof db!=='undefined'&&db&&db.gerencial)||{};
 const emp=()=>G().empresa||{};
 const fis=()=>G().fiscal||{};
@@ -63,7 +63,7 @@ function view(){const e=emp(),pode=Marca.podeEditar(),dis=pode?'':'disabled',log
   <div class="field" style="margin-top:14px"><label>Logo</label><div class="row wrap" style="gap:14px;align-items:center">
    <img src="${esc(logo||LOGO_PADRAO)}" alt="Logo atual" style="width:72px;height:72px;object-fit:contain;border-radius:12px;background:var(--panel2);border:1px solid var(--line);padding:6px">
    ${pode?`<label class="small upbtn" style="cursor:pointer"><input type="file" accept="image/*" data-de-logo="1" hidden> ${ui.processando?'Reduzindo…':'Escolher imagem'}</label>${logo?'<button class="small quiet" data-de-semlogo="1">Remover logo</button>':''}`:''}
-   <small class="caption">PNG, JPG, WebP ou SVG. O Jarvis reduz para até 256 px e menos de 60 KB.${logo?'':' Sem logo, aparece o símbolo do Jarvis.'}</small></div></div>
+   <small class="caption">PNG, JPG, WebP ou SVG. O Adevim reduz para até 256 px e menos de 60 KB.${logo?'':' Sem logo, aparece o símbolo do Adevim.'}</small></div></div>
  </section>
  <section class="card"><div class="cardhead"><div><h2>Dados fiscais</h2><p class="caption">Razão social, CNPJ, cidade/UF e regime ficam em Regras fiscais (usados na nota, nas propostas, no CNAB e nas obrigações).</p></div><button class="small" data-nav="parametros">Abrir Regras fiscais</button></div>
   <p>${fiscalTxt||'<span class="gold">Preencha os dados da empresa em Regras fiscais.</span>'}</p></section>`}

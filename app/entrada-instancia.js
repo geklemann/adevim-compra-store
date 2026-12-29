@@ -1,12 +1,12 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// A tela de entrada das instâncias do Jarvis E-Commerce (a Compra Store), no visual do sistema (pedido do dono em
+// A tela de entrada das instâncias do Adevim E-Commerce (a Compra Store), no visual do sistema (pedido do dono em
 // 18/12/2026: "troque apenas essa tela… mais moderna e alinhada com o visual do sistema"). Só age numa instância
 // (window.CONCILIA_CONFIG.instancia, que o build da instância grava no config.js): no site da GK não faz nada, e a entrada
 // de lá continua a do entrada-loja.js (que não vai às instâncias, SO_DA_GK).
 // Só a apresentação: enfeita o login que o cloud.js desenhou (loginView) com a vitrine viva do produto ao lado
-// (escritorio/comum/entrada_vitrine.js + kit/entrada.css, o mesmo fundo das entradas dos apps do Jarvis, na cor do
+// (escritorio/comum/entrada_vitrine.js + kit/entrada.css, o mesmo fundo das entradas dos apps do Adevim, na cor do
 // E-Commerce), o nome da empresa, o cartão de vidro e o mostrar/ocultar a senha. O formulário, os botões e o envio
-// continuam os do cloud.js. Sem nada de venda: nem "teste grátis", nem demonstração, nem nome de plataforma (o Jarvis
+// continuam os do cloud.js. Sem nada de venda: nem "teste grátis", nem demonstração, nem nome de plataforma (o Adevim
 // conecta todos os canais). Opcional: se a vitrine não carregar, o login de sempre continua funcionando.
 (function () {
   'use strict';
@@ -59,10 +59,10 @@
     auth.classList.add('ev', 'ev-inst');
     auth.dataset.ev = 'ecommerce'; auth.dataset.evTema = eClara ? 'claro' : 'escuro';
     const vit = document.createElement('section');
-    vit.className = 'ev-vitrine'; vit.setAttribute('aria-label', `Jarvis E-Commerce · ${nome}`);
+    vit.className = 'ev-vitrine'; vit.setAttribute('aria-label', `Adevim E-Commerce · ${nome}`);
     vit.innerHTML = `<canvas class="ev-fundo" aria-hidden="true"></canvas><div class="ev-veu" aria-hidden="true"></div>
       <div class="ev-conteudo">
-        <div class="marca ev-marca"><span class="logo">${esc(nome.charAt(0).toUpperCase() || 'J')}</span><div>${esc(nome)}<small>Jarvis E-Commerce</small></div></div>
+        <div class="marca ev-marca"><span class="logo">${esc(nome.charAt(0).toUpperCase() || 'A')}</span><div>${esc(nome)}<small>Adevim E-Commerce</small></div></div>
         <div class="ev-texto">
           <p class="ev-ola">${saudacao()}, equipe ${esc(nome)}</p>
           <h2 class="ev-titulo">Cada venda conferida até o último centavo.</h2>
@@ -77,7 +77,7 @@
     auth.querySelectorAll(':scope > .vitrine:not([data-ev-no-lugar])').forEach((v) => v.remove());
     if (!auth.querySelector(':scope > .vitrine')) auth.insertAdjacentHTML('beforeend', '<div class="vitrine" data-ev-no-lugar hidden aria-hidden="true"></div>');
     auth.prepend(vit);
-    // O cartão: o nome da empresa junto do Jarvis e o texto de quem já é da equipe (sem "teste grátis", que é do site da GK).
+    // O cartão: o nome da empresa junto do Adevim e o texto de quem já é da equipe (sem "teste grátis", que é do site da GK).
     const nomeJarvis = card.querySelector('.authname');
     if (nomeJarvis && !card.querySelector('.ev-inst-emp')) nomeJarvis.insertAdjacentHTML('afterend', `<div class="ev-inst-emp">${esc(nome)}</div>`);
     const intro = card.querySelector(':scope > h1 + p');

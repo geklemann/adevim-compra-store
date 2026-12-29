@@ -1,5 +1,5 @@
 # © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-# Publica as telas do Jarvis E-Commerce da Compra Store no Cloudflare Pages da empresa. Só a main publica (o TI da
+# Publica as telas do Adevim E-Commerce da Compra Store no Cloudflare Pages da empresa. Só a main publica (o TI da
 # empresa junta direto; a checagem roda os testes antes). Segredos do repositório (Settings › Secrets and variables › Actions), criados pelo TI:
 #   CLOUDFLARE_API_TOKEN  — token com só a permissão "Cloudflare Pages: Edit" na conta da empresa;
 #   CLOUDFLARE_ACCOUNT_ID — o id da conta Cloudflare da empresa.

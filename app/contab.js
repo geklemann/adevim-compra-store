@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// Contabilidade automática (partidas dobradas) gerada a partir do que já existe no Jarvis:
+// Contabilidade automática (partidas dobradas) gerada a partir do que já existe no Adevim:
 // vendas, tarifas e fretes (pedidos), custo das mercadorias vendidas (itens × custo), notas e títulos
 // (competência), extrato bancário (caixa), aplicações e transferências. Saídas: diário, razão, balancete,
 // DRE e balanço — por competência — com exportação para o escritório contábil.
@@ -128,7 +128,7 @@ function diario(){const posEstoque=Math.round((window.Estoque?.lista?.()||[]).fi
   if(a.tipo==='aplicacao'){// Aplicação: o saldo do extrato já inclui aplicações e rendimentos até a data; separamos o que veio da conta corrente.
    const aplicado=(db.bankTx||[]).filter(t=>t.status==='conciliado'&&t.vinculo?.tipo==='aplicacao'&&t.origem!=='espelho'&&t.data<=a.dataSaldoInicial&&destinoAplic(t,a)).reduce((s,t)=>s-t.valor,0);
    // Tudo que foi aplicado saiu da conta corrente (lançado abaixo); a diferença até o extrato são os rendimentos acumulados.
-   // Aplicação que já existia quando o Jarvis começou (saldo na mesma data ou antes das contas correntes e nada aplicado
+   // Aplicação que já existia quando o Adevim começou (saldo na mesma data ou antes das contas correntes e nada aplicado
    // por elas): o saldo é de abertura, não rendimento.
    if(!aplicado&&a.dataSaldoInicial<=iniCorrentes){par(a.dataSaldoInicial,`Saldo de abertura · ${a.nome}`,{tipo:'abertura',id:a.id},c,'3.9.01',a.saldoInicial||0);continue}
    par(a.dataSaldoInicial,`Rendimentos acumulados até ${new Date(a.dataSaldoInicial+'T12:00:00').toLocaleDateString('pt-BR')} · ${a.nome} (diferença do extrato)`,{tipo:'rendimento',id:a.id},c,'4.3.01',a.saldoInicial-aplicado)}
@@ -214,7 +214,7 @@ function diario(){const posEstoque=Math.round((window.Estoque?.lista?.()||[]).fi
   let cmvVd=0;for(const it of vd.itens||[])cmvVd+=(custoDe(String(it.sku||'').trim(),String(vd.emissao).slice(0,7))||0)*(Number(it.qtd)||0);if(cmvVd)par(vd.emissao,`CMV · venda direta nº ${vd.numero}`,o,'5.1.01','1.1.04',cmvVd)}
  // Parcela recebida sem movimento no extrato (baixa manual em Contas a receber): sai de Clientes para "outro meio".
  for(const r of window.VendaDireta?.titulos?.()||[])if(r.origem==='venda_direta'&&r.status==='recebido'&&r.recebido_em&&!recebidosPeloBanco.has(r.id))par(r.recebido_em,`Recebimento sem extrato · ${r.cliente||''} · ${r.descricao||''}${r.parcelas>1?` · ${r.parcela}/${r.parcelas}`:''}`,{tipo:'recebivel',id:r.id},'1.1.09','1.1.05',Number(r.valor_recebido)||Number(r.valor)||0);
- // Estoque de abertura (implantação): o Jarvis não conhece o estoque de antes das primeiras notas; a posição de hoje
+ // Estoque de abertura (implantação): o Adevim não conhece o estoque de antes das primeiras notas; a posição de hoje
  // (saldo × custo do Bling), menos as entradas e mais as saídas lançadas até hoje, é o saldo de abertura do estoque.
  if(posEstoque>0&&db.gerencial?.contabil?.estoque_abertura!==false&&L.length){const hoje=new Date().toLocaleDateString('sv-SE'),d0=L.reduce((m,e)=>e.d<m?e.d:m,hoje);let mov=0;for(const e of L)if(e.d<=hoje)for(const [c,v] of e.l)if(c==='1.1.04')mov+=v;
   const ab=Math.round((posEstoque-mov)*100)/100;if(ab>0)par(d0,`Estoque de abertura (implantação) · posição de estoque de hoje (${money(posEstoque)}) menos as entradas e mais as saídas lançadas desde então`,{tipo:'abertura',id:'estoque'},'1.1.04','3.9.01',ab)}
@@ -293,7 +293,7 @@ function conferencia(){const meses=[...new Set([...db.orders.map(o=>o.date.slice
 const ABAS=[['balancete','Balancete'],['dre','DRE'],['balanco','Balanço'],['conferencia','Conferência com o escritório'],['diario','Diário']];
 function view(){const abas=ABAS;
  const {L}=diario(),aba=abas.some(([k])=>k===ui.aba)?ui.aba:'balancete';
- return `<div class="notice"><strong>Contabilidade automática.</strong> ${L.length.toLocaleString('pt-BR')} lançamentos em partidas dobradas gerados a partir de vendas, tarifas, CMV, notas, títulos e extrato — sem digitação. É a visão gerencial do Jarvis; a escrituração oficial continua com o escritório (exporte o diário para ele).</div>
+ return `<div class="notice"><strong>Contabilidade automática.</strong> ${L.length.toLocaleString('pt-BR')} lançamentos em partidas dobradas gerados a partir de vendas, tarifas, CMV, notas, títulos e extrato — sem digitação. É a visão gerencial do Adevim; a escrituração oficial continua com o escritório (exporte o diário para ele).</div>
  <div class="crmbar"><div class="segtabs">${abas.map(([k,t])=>`<button class="${aba===k?'active':''}" data-ct-aba="${k}">${t}</button>`).join('')}</div><label class="check-l" style="margin:0"><input type="checkbox" class="check" id="ctAcum" ${ui.acumulado?'checked':''}> Acumulado no ano</label><button class="small quiet" data-nav="planocontas" style="margin-left:auto">${icon('ledger')} Plano de contas</button></div>
  ${aba==='balancete'?balancete():aba==='dre'?dre():aba==='balanco'?balanco():aba==='conferencia'?conferencia():diarioView()}`}
 // Plano de contas: a estrutura que a contabilidade e o orçamento usam. Contas contábeis (as da contabilidade automática)

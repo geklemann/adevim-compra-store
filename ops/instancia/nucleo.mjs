@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Montagem do Jarvis E-Commerce de uma instância (uma empresa com Supabase e Cloudflare próprios; docs/INSTANCIAS.md).
+// Montagem do Adevim E-Commerce de uma instância (uma empresa com Supabase e Cloudflare próprios; docs/INSTANCIAS.md).
 // O mesmo arquivo roda no jarvis (fontes em web/, configuração em instancias/<id>.json) e no repositório das telas do
 // cliente (fontes em app/, configuração em instancia.json), que recebe uma cópia dele por ops/instancia/exportar-repo.mjs.
 //
@@ -11,7 +11,7 @@
 //     config vazio = modo local;
 //   • app/index.html com o preconnect do projeto dela, os og: com o domínio dela e a versão carimbada nos ?v=;
 //   • os textos com "jaarvis.com.br" que o cliente vê trocados pelo domínio dele (ou tirados, nos planos e na compra);
-//     os links da Academia e da política de privacidade continuam no site público do Jarvis;
+//     os links da Academia e da política de privacidade continuam no site público do Adevim;
 //   • index.html na raiz levando para /app/, robots.txt e _headers com noindex e _redirects do Cloudflare Pages.
 // Cada .js e .css é compactado pela mesma regra do site da GK (ops/compactar.mjs), com o aviso de direitos autorais.
 // A montagem recusa: instância incompleta (sem --rascunho), autoria alterada, qualquer resto do projeto da GK
@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { carregarEsbuild, carregarOfuscador, compactar, deveCompactar } from '../compactar.mjs';
-import { lerInstancia, validarInstancia, listarInstancias, REF_GK, DOMINIO_GK } from './instancia.mjs';
+import { lerInstancia, validarInstancia, listarInstancias, REF_GK, DOMINIO_GK, DOMINIOS_GK } from './instancia.mjs';
 import { blocoDe, sha256, RESUMO_BLOCO, conferirSite } from './autoria.mjs';
 import { carimbar, hostsDaInstancia, commitDoBuild } from '../trava-build.mjs';
 // As variantes da autoria (ferramenta da GK, só no jarvis; o repositório das telas não a recebe): no jarvis, o LICENSE e o
@@ -29,26 +29,26 @@ import { carimbar, hostsDaInstancia, commitDoBuild } from '../trava-build.mjs';
 const GK = await import('../autoria/variantes.mjs').catch(() => null);
 
 export const SITE_GK = `https://${DOMINIO_GK}`;
-/** Os 2 módulos do Jarvis ERP Core que o Jarvis Ponto (ponto.js e ponto.html) importa. */
+/** Os 2 módulos do Adevim ERP Core que o Adevim Ponto (ponto.js e ponto.html) importa. */
 export const SIMPLES_PERMITIDOS = Object.freeze(['simples/motor/rep_p.js', 'simples/modulos/pessoas/telas/assinar_p7s.js']);
 /** Os módulos comuns a todos os produtos que ficam fora das pastas do E-Commerce e que as telas dele importam: a conferência
  * de senha vazada (cadastro em cloud.js e troca de senha em seguranca.js; AGENTS.md) e o kit da tela inicial. Sem ela no build, o import dinâmico
  * caía no catch e a instância criava e trocava senha sem conferir se a senha vazou. O teste
  * testes/instancia_referencias.test.mjs falha se uma tela do E-Commerce passar a importar arquivo que o build não leva. */
 export const COMUNS_PERMITIDOS = Object.freeze(['escritorio/motor/senhas_vazadas.js',
-  // A tela inicial no Padrão Jarvis 2 (17/12/2026, pedido do dono: o E-Commerce "segue o novo pacote dos demais
-  // sistemas"): o Resumo desenha com o mesmo kit das telas iniciais dos outros Jarvis (resumo.js importa o kit, que
+  // A tela inicial no Padrão Adevim 2 (17/12/2026, pedido do dono: o E-Commerce "segue o novo pacote dos demais
+  // sistemas"): o Resumo desenha com o mesmo kit das telas iniciais dos outros Adevim (resumo.js importa o kit, que
   // importa o núcleo; o CSS do kit vem do index.html).
   'escritorio/comum/kit/inicio.js', 'escritorio/comum/kit/inicio.css', 'escritorio/comum/nucleo.js',
   // A entrada das instâncias no visual do sistema (18/12/2026, pedido do dono): entrada-instancia.js carrega a vitrine
-  // viva e o CSS das entradas dos apps do Jarvis.
+  // viva e o CSS das entradas dos apps do Adevim.
   'escritorio/comum/entrada_vitrine.js', 'escritorio/comum/kit/entrada.css']);
 /** Tudo o que vai de fora das pastas do E-Commerce (SIMPLES_PERMITIDOS + COMUNS_PERMITIDOS), arquivo por arquivo. */
 export const DE_FORA_PERMITIDOS = Object.freeze([...SIMPLES_PERMITIDOS, ...COMUNS_PERMITIDOS]);
 /** Pastas inteiras do E-Commerce. */
 export const PASTAS = Object.freeze(['app', 'vendor', 'brand']);
 /** Bibliotecas de web/vendor que só os outros produtos usam e nunca vão para a instância (a Compra Store é só E-Commerce):
- * a node-forge da assinatura ICP-Brasil do Jarvis ERP Core. */
+ * a node-forge da assinatura ICP-Brasil do Adevim ERP Core. */
 export const VENDOR_FORA = Object.freeze(['vendor/forge.min.js', 'vendor/node-forge-LICENSE.txt']);
 /**
  * A pasta de telas EXCLUSIVAS da instância (docs/INSTANCIAS.md): só existe no repositório das telas do cliente, nunca no
@@ -156,8 +156,8 @@ export const TROCAS = Object.freeze([
   // Planos e compra: a instância é de uso interno (sem cobrança), o comparativo do site da GK não faz sentido.
   { arquivo: 'empresa.js', de: ' Compare tudo em jaarvis.com.br/planos.', para: () => '' },
   { arquivo: 'diagnostico.js', de: 'para conferência com a contabilidade. · jaarvis.com.br</footer>', para: (i) => `para conferência com a contabilidade.${i.dominio ? ` · ${i.dominio}` : ''}</footer>` },
-  { arquivo: 'features.js', de: 'criar a conta em jaarvis.com.br/app com', para: (i) => (i.dominio ? `criar a conta em ${i.dominio}/app com` : 'criar a conta no endereço do Jarvis da empresa com') },
-  // A Academia fica no site do Jarvis (desde 25/11/2026 fechada: pede a conta do Jarvis da GK; a instância continua
+  { arquivo: 'features.js', de: 'criar a conta em jaarvis.com.br/app com', para: (i) => (i.dominio ? `criar a conta em ${i.dominio}/app com` : 'criar a conta no endereço do Adevim da empresa com') },
+  // A Academia fica no site do Adevim (desde 25/11/2026 fechada: pede a conta do Adevim da GK; a instância continua
   // apontando para lá, docs/modulos/academia.md › Instâncias).
   { arquivo: 'suporte.js', de: 'href="/academia/', para: () => `href="${SITE_GK}/academia/` },
   { arquivo: 'cliente.html', de: '<a href="privacidade.html">', para: (i) => `<a href="${esc(i.privacidade_url || `${SITE_GK}/privacidade.html`)}" target="_blank" rel="noopener">` },
@@ -166,7 +166,7 @@ export const TROCAS = Object.freeze([
 // Permitidos: Academia e privacidade (links do site público da GK) e os endereços da GK na lista da trava de endereço
 // (trava 2): os apps também rodam em jaarvis.com.br, então a lista carimbada traz "jaarvis.com.br"/"www.jaarvis.com.br"
 // entre aspas. Um resto real (ex.: https://jaarvis.com.br/app) não casa com a forma entre aspas e continua barrado.
-const JAARVIS_PERMITIDO = [/https:\/\/jaarvis\.com\.br\/academia\//g, /https:\/\/jaarvis\.com\.br\/privacidade\.html/g, /"www\.jaarvis\.com\.br"/g, /"jaarvis\.com\.br"/g];
+const JAARVIS_PERMITIDO = [/https:\/\/(jaarvis|adevim)\.com\.br\/academia\//g, /https:\/\/(jaarvis|adevim)\.com\.br\/privacidade\.html/g, /"(www\.)?(jaarvis|adevim)\.com\.br"/g];
 const AUTORIA_ARQ = ['autoria.js', 'autoria-classico.js'];
 
 /** app/index.html da instância. */
@@ -177,15 +177,15 @@ export function transformarIndex(html, inst, { rascunho = false, versao }) {
   h = h.replace(pre, inst.supabase_url ? `<link rel="preconnect" href="${esc(inst.supabase_url)}" crossorigin>` : '');
   const meta = (prop, valor) => { const re = new RegExp(`<meta property="${prop}" content="[^"]*">`); h = valor == null ? h.replace(re, '') : h.replace(re, `<meta property="${prop}" content="${esc(valor)}">`); };
   const url = inst.dominio ? `https://${inst.dominio}` : null;
-  meta('og:title', `Jarvis E-Commerce · ${inst.nome}`);
-  meta('og:description', `O Jarvis E-Commerce da ${inst.nome}: conciliação dos marketplaces, margem real, financeiro, estoque e atendimento.`);
+  meta('og:title', `Adevim E-Commerce · ${inst.nome}`);
+  meta('og:description', `O Adevim E-Commerce da ${inst.nome}: conciliação dos marketplaces, margem real, financeiro, estoque e atendimento.`);
   meta('og:url', url && `${url}/app/`);
-  meta('og:image', url && `${url}/brand/jarvis-1024.png`);
+  meta('og:image', url && `${url}/brand/adevim-1024.png`);
   meta('og:image:type', url && 'image/png');
   meta('og:image:width', url && '1024');
   meta('og:image:height', url && '1024');
   h = h.replace(/<meta name="twitter:card" content="[^"]*">/, url ? '<meta name="twitter:card" content="summary">' : '');
-  h = h.replace(/<title>[^<]*<\/title>/, `<title>${rascunho ? 'RASCUNHO · ' : ''}Jarvis · ${esc(inst.nome)}</title>`);
+  h = h.replace(/<title>[^<]*<\/title>/, `<title>${rascunho ? 'RASCUNHO · ' : ''}Adevim · ${esc(inst.nome)}</title>`);
   if (!inst.demo) h = h.replace(/<script src="demo-[a-z-]+\.js\?v=\d+"><\/script>/g, '');
   h = semSoDaGk(h);
   h = h.replace(/\?v=\d+"/g, `?v=${versao}"`);
@@ -197,7 +197,7 @@ export function transformarIndex(html, inst, { rascunho = false, versao }) {
 /** Página da raiz: leva para /app/ (o _redirects faz o mesmo no Cloudflare). */
 export const paginaRaiz = (inst) => `<!doctype html>
 <!-- ${CABECALHO} -->
-<html lang="pt-BR"><head><meta charset="utf-8">${METAS}<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=/app/"><title>Jarvis · ${esc(inst.nome)}</title><script>location.replace('/app/'+location.search+location.hash)</script></head><body><p><a href="/app/">Abrir o Jarvis</a></p></body></html>
+<html lang="pt-BR"><head><meta charset="utf-8">${METAS}<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0; url=/app/"><title>Adevim · ${esc(inst.nome)}</title><script>location.replace('/app/'+location.search+location.hash)</script></head><body><p><a href="/app/">Abrir o Adevim</a></p></body></html>
 `;
 export const ROBOTS = 'User-agent: *\nDisallow: /\n';
 export const REDIRECTS = '/ /app/ 302\n/index.html /app/ 302\n/app /app/ 301\n';
@@ -238,7 +238,7 @@ export function conferirBuild(saida, { textos = null } = {}) {
     if (AUTORIA_ARQ.includes(rel)) continue;
     let resto = t;
     for (const re of JAARVIS_PERMITIDO) resto = resto.replace(re, '');
-    if (resto.includes(DOMINIO_GK)) p.push(`${rel}: ainda mostra "${DOMINIO_GK}" (veja TROCAS em ops/instancia/nucleo.mjs).`);
+    for (const d of DOMINIOS_GK) if (resto.includes(d)) p.push(`${rel}: ainda mostra "${d}" (veja TROCAS em ops/instancia/nucleo.mjs).`);
   }
   for (const pagina of ['app/index.html', 'cliente.html', 'ponto.html']) {
     const f = path.join(saida, pagina);
@@ -321,7 +321,7 @@ export function montarExclusivas({ raiz, saida, versao, hostsInst, marca, esbuil
 export async function montarInstancia({ raiz, id, rascunho = false, saida, versao, instancia } = {}) {
   const loc = localizar(raiz);
   const autoria = conferirBlocoAutoria(raiz);
-  if (autoria.length) throw Object.assign(new Error(`Autoria do Jarvis com problema: a instância não foi montada (veja AUTORIA.md).\n${autoria.map((x) => `  • ${x}`).join('\n')}`), { problemas: autoria });
+  if (autoria.length) throw Object.assign(new Error(`Autoria do Adevim com problema: a instância não foi montada (veja AUTORIA.md).\n${autoria.map((x) => `  • ${x}`).join('\n')}`), { problemas: autoria });
   let inst, faltando;
   if (instancia) {
     const v = validarInstancia(instancia, { rascunho, funcoesExistentes: loc.funcoes });
@@ -373,7 +373,7 @@ export async function montarInstancia({ raiz, id, rascunho = false, saida, versa
   montarExclusivas({ raiz, saida, versao, hostsInst, marca, esbuild, ofuscador, textos });
   // Trava 4 (aviso de alteração): manifesto dos hashes dos arquivos críticos PUBLICADOS (já ofuscados). O build legítimo
   // do repositório gera um manifesto novo; o que o app detecta é o arquivo publicado mexido à mão (hash fora do manifesto).
-  // A autoria da instância é a variante 'instancia' (só o Jarvis E-Commerce): no jarvis, o build reescreve os módulos de
+  // A autoria da instância é a variante 'instancia' (só o Adevim E-Commerce): no jarvis, o build reescreve os módulos de
   // autoria nela; no repositório das telas, eles já vêm nela.
   if (GK && loc.modo === 'jarvis') {
     GK.aplicarNoBuild(saida, 'instancia', { raiz });

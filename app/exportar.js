@@ -10,7 +10,7 @@ function tituloTela(){const h=document.querySelector('.pagehead h1');if(!h)retur
 const empresa=()=>window.Cloud?.wsName||'';
 const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const competencia=()=>{try{const m=/^(\d{4})-(\d{2})$/.exec(typeof month==='string'?month:'');return m?MESES[+m[2]-1]+' de '+m[1]:''}catch{return ''}};
-const nomeArq=ext=>['Jarvis',tituloTela(),competencia()].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,'-')+'.'+ext;
+const nomeArq=ext=>['Adevim',tituloTela(),competencia()].filter(Boolean).join(' - ').replace(/[\\/:*?"<>|]+/g,'-')+'.'+ext;
 
 // ── Valores: "R$ 1.234,56", "−R$ 10,00", "12,5%", "3.472", "30/09/2026" viram números e datas de verdade.
 const num=s=>Number(s.replace(/\./g,'').replace(',','.'));
@@ -25,7 +25,7 @@ function celula(bruto){let s=bruto.replace(/\s+/g,' ').trim().replace(/[−–�
  return {t:'s',v:s}}
 // Célula com valor e legenda em linhas separadas: tenta o valor da primeira linha.
 // data-exp-num="13158": a tela pede que a célula vá como número (ex.: nº da nota sem os zeros à esquerda, para PROCV).
-// Cabeçalho: sem os botões de filtro (▾) e as caixas que o Jarvis põe nele.
+// Cabeçalho: sem os botões de filtro (▾) e as caixas que o Adevim põe nele.
 const textoCelula=td=>{if(td.tagName!=='TH'||!td.querySelector('button,input'))return td.innerText;const c=td.cloneNode(true);c.querySelectorAll('button,input').forEach(x=>x.remove());return c.textContent};
 function celulaTd(td){const en=td.dataset?.expNum;if(typeof en==='string'&&en!==''&&isFinite(Number(en)))return {t:'n',v:Number(en),z:'0'};const t=textoCelula(td).replace(/ /g,' ').trim();if(!t)return null;const c=celula(t);if(c&&c.t!=='s')return c;
  const l=t.split('\n').map(x=>x.trim()).filter(Boolean);if(l.length>1){const c1=celula(l[0]);if(c1&&c1.t!=='s')return c1}return {t:'s',v:l.join(' · ')}}
@@ -59,7 +59,7 @@ function nomeAba(nome,usados){let n=nome.replace(/[\[\]:*?\/\\]/g,' ').replace(/
 function excel(){document.body.classList.add('exp-tudo');try{return excel0()}finally{document.body.classList.remove('exp-tudo')}}
 function excel0(){const XLSX=window.XLSX;if(!XLSX){aviso('A biblioteca do Excel não carregou. Recarregue a página e tente de novo.');return}
  const view=document.getElementById('view')||document.querySelector('.content')||document.body;
- const wb=XLSX.utils.book_new(),usados=new Set();wb.Props={Title:tituloTela(),Author:'Jarvis',Company:empresa(),CreatedDate:new Date()};
+ const wb=XLSX.utils.book_new(),usados=new Set();wb.Props={Title:tituloTela(),Author:'Adevim',Company:empresa(),CreatedDate:new Date()};
  const tabs=[...view.querySelectorAll('table')].filter(t=>visivel(t)&&t.rows.length>1&&!t.closest('[aria-hidden="true"],.mgtip-pop'));
  // Aba "Resumo": cartões, totais e textos da tela que estão fora das tabelas, uma informação por linha.
  const escondidas=tabs.map(t=>{const d=t.style.display;t.style.display='none';return [t,d]});
@@ -78,7 +78,7 @@ function excel0(){const XLSX=window.XLSX;if(!XLSX){aviso('A biblioteca do Excel 
 function pdf(){const view=document.getElementById('view');if(!view)return window.print();
  document.querySelectorAll('.exp-cab').forEach(e=>e.remove());
  const cab=document.createElement('div');cab.className='exp-cab';
- cab.innerHTML=`<b>Jarvis · ${esc2(tituloTela())}</b><span>${esc2([empresa(),competencia(),'emitido em '+new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})].filter(Boolean).join(' · '))}</span>`;
+ cab.innerHTML=`<b>Adevim · ${esc2(tituloTela())}</b><span>${esc2([empresa(),competencia(),'emitido em '+new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})].filter(Boolean).join(' · '))}</span>`;
  view.parentNode.insertBefore(cab,view);document.body.classList.add('exp-imprimindo');
  const fim=()=>{document.body.classList.remove('exp-imprimindo');cab.remove();removeEventListener('afterprint',fim)};addEventListener('afterprint',fim);
  setTimeout(()=>window.print(),60)}

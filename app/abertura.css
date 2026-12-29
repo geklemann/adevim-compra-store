@@ -1,5 +1,5 @@
 /* © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md. */
-/* A mesma abertura em cada entrada do Jarvis. Só o anel se move. O aplicativo substitui o conteúdo de #app. */
+/* A mesma abertura em cada entrada do Adevim. Só o anel se move. O aplicativo substitui o conteúdo de #app. */
 :root { --ja-cor:#06b6d4; --ja-luz:color-mix(in srgb,var(--ja-cor),white 32%) }
 html.ed-core { --ja-cor:#3b8eff }
 html[data-app="escritorio"] { --ja-cor:#7c9cff }
@@ -30,7 +30,9 @@ html[data-app="mei"] { --ja-cor:#ef3b4a }
   position:relative; display:grid; place-items:center; width:104px; aspect-ratio:1; margin-bottom:18px;
   border-radius:50%; border:1px solid #aedcff40; box-shadow:0 0 0 13px #97d7fe07,0 0 0 14px #97d7fe0a,0 0 65px #3cc5ff26;
 }
-.ja-nucleo svg { width:66px; height:66px; padding:4px; border-radius:20px; background:linear-gradient(152deg,#26384e,#07111e); border:1px solid #dcf9ff38 }
+.ja-nucleo svg { width:66px; height:66px; padding:4px; border-radius:20px; background:linear-gradient(135deg,#1250bd,#08286b); border:1px solid #dcf9ff38 }
+/* a logo do Adevim no quadrado da marca de todos os apps (casca/apps_novos.js › LOGO); a cor do produto segue na barra do item atual, no fio do topo e no foco */
+.logo>.ad-logo,.logo>img { display:block; width:100%; height:100%; padding:0; border-radius:inherit; background:linear-gradient(135deg,#1250bd,#08286b); fill:#eef4ff }
 .ja-nucleo::after,.cs-carregando::before { content:""; border-radius:50%; border:2px solid transparent; border-top-color:var(--ja-luz) }
 .ja-nucleo::after { position:absolute; inset:-1px; border-right-color:var(--ja-cor) }
 .ja-abrindo b { font:650 clamp(24px,2.35vw,34px)/1.2 system-ui,sans-serif; letter-spacing:-.04em; color:inherit }

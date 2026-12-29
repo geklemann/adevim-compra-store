@@ -13,7 +13,7 @@ const mascarar=t=>String(t||'').replace(/([A-Za-z0-9])[A-Za-z0-9._%+-]*@([A-Za-z
 function assinatura(msg,pilha){const m=String(msg||'').replace(/\d{3,}/g,'#').replace(/\s+/g,' ').trim().slice(0,140);
  const f=String(pilha||'').split('\n').map(l=>l.match(/([a-z0-9_.-]+\.js)(?:\?[^:)\s]*)?:(\d+)(?::\d+)?/i)).find(Boolean);
  return m+(f?` @ ${f[1]}:${f[2]}`:'')}
-// Ruído que não é defeito do Jarvis: erro de outro domínio sem detalhe, extensões do navegador e o aviso inofensivo do ResizeObserver.
+// Ruído que não é defeito do Adevim: erro de outro domínio sem detalhe, extensões do navegador e o aviso inofensivo do ResizeObserver.
 const ignorar=(msg,pilha)=>!msg||/^Script error\.?$/i.test(msg)||/ResizeObserver loop/i.test(msg)||/(chrome|moz|safari)-extension:\/\//.test(String(pilha||''));
 function registrar(erro,extra){try{
  const msg=mascarar(String(erro?.message??erro?.reason?.message??erro??'').slice(0,1000)),pilha=mascarar(String(erro?.stack??erro?.reason?.stack??'').slice(0,4000)+(extra?`\n[contexto] ${extra}`:''));

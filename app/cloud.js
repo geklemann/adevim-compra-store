@@ -1,7 +1,7 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
 // Modo nuvem (Supabase): login, carregamento do workspace e gravação incremental.
-// Sem config.js preenchido, o Jarvis continua no modo local (dados neste navegador).
+// Sem config.js preenchido, o Adevim continua no modo local (dados neste navegador).
 (()=>{
 const cfg=window.CONCILIA_CONFIG||{};
 const Cloud=window.Cloud={workspaces:[],enabled:!!(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase),client:null,session:null,ws:null,wsName:'',role:'',state:'idle',error:'',localBackup:null,settingsVersao:null};
@@ -129,7 +129,7 @@ function aplicarDados(next){db=next;paymentIndex=null;snapshot();Cloud.state='sa
  document.body.classList.toggle('light',db.theme==='light');
  const months=[...new Set(db.orders.map(o=>o.date.slice(0,7)))].sort();
  if(months.length&&!months.includes(month))month=months.at(-1)}
-// ── Dados da última visita (IndexedDB, só neste navegador): o Jarvis abre na hora com eles e busca o resto em segundo
+// ── Dados da última visita (IndexedDB, só neste navegador): o Adevim abre na hora com eles e busca o resto em segundo
 // plano. Cada empresa tem o seu; vale por 7 dias; some ao sair da conta.
 const CACHE_VER=1,CACHE_MAX=7*864e5;
 function idb(){return new Promise((ok,er)=>{try{const r=indexedDB.open('jarvis-cache',1);r.onupgradeneeded=()=>r.result.createObjectStore('dados');r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error)}catch(x){er(x)}})}
@@ -245,25 +245,25 @@ Cloud.paintStatus=paintStatus;
 
 // ───────── Tela de acesso ─────────
 // Abertura e recarga: tela neutra (o formulário de login só aparece quando de fato não há sessão).
-function abrindoView(msg='Abrindo o Jarvis…'){$('#app').innerHTML=`<div class="auth abrindo"><div class="authcard"><div class="authhead"><img class="authlogo" src="brand/jarvis-192.png" alt="Jarvis"><div class="authname">Jarvis</div></div><p role="status">${esc(msg)}</p></div></div>`}
+function abrindoView(msg='Abrindo o Adevim…'){$('#app').innerHTML=`<div class="auth abrindo"><div class="authcard"><div class="authhead"><img class="authlogo" src="brand/adevim-192.png" alt="Adevim"><div class="authname">Adevim</div></div><p role="status">${esc(msg)}</p></div></div>`}
 // Falha ao abrir (rede, servidor ocupado): não é falta de login. Tenta de novo sozinho e oferece o botão.
 let tentativas=0;
 function erroAberturaView(session,msg){const espera=[5,15,30][tentativas]||0;
- $('#app').innerHTML=`<div class="auth"><div class="authcard"><div class="authhead"><img class="authlogo" src="brand/jarvis-192.png" alt="Jarvis"><div class="authname">Jarvis</div></div><h2>Não foi possível abrir agora</h2><p class="caption">${esc(msg)}</p><p class="caption" id="abrNova">${espera?`Tentando de novo em ${espera} segundos…`:'Se continuar, fale com o suporte do Jarvis.'}</p><div class="row wrap" style="margin-top:14px"><button class="primary" id="abrTentar">Tentar de novo</button><button class="quiet small" id="abrSair">Sair</button></div></div></div>`;
+ $('#app').innerHTML=`<div class="auth"><div class="authcard"><div class="authhead"><img class="authlogo" src="brand/adevim-192.png" alt="Adevim"><div class="authname">Adevim</div></div><h2>Não foi possível abrir agora</h2><p class="caption">${esc(msg)}</p><p class="caption" id="abrNova">${espera?`Tentando de novo em ${espera} segundos…`:'Se continuar, fale com o suporte do Adevim.'}</p><div class="row wrap" style="margin-top:14px"><button class="primary" id="abrTentar">Tentar de novo</button><button class="quiet small" id="abrSair">Sair</button></div></div></div>`;
  let t=espera?setTimeout(()=>{tentativas++;start(session)},espera*1000):null;
  $('#abrTentar').onclick=()=>{clearTimeout(t);tentativas++;start(session)};$('#abrSair').onclick=()=>{clearTimeout(t);sb.auth.signOut({scope:'local'})}}
 const CHAVE_EMAIL='jarvis-email-lembrado';
 function emailLembrado(){try{return localStorage.getItem(CHAVE_EMAIL)||''}catch{return ''}}
 function lembrarEmail(email){try{if(email)localStorage.setItem(CHAVE_EMAIL,String(email).trim().toLowerCase());else localStorage.removeItem(CHAVE_EMAIL)}catch{/* navegador sem armazenamento: só não lembra */}}
 function loginView(msg=''){window.Assistant?.sync();
- $('#app').innerHTML=`<div class="auth"><div class="authcard"><div class="authhead"><img class="authlogo" src="brand/jarvis-192.png" alt="Jarvis"><div class="authname">Jarvis</div><div class="authslogan">O ERP do futuro, hoje · Você vende. O Jarvis cuida do resto.</div></div>
+ $('#app').innerHTML=`<div class="auth"><div class="authcard"><div class="authhead"><img class="authlogo" src="brand/adevim-192.png" alt="Adevim"><div class="authname">Adevim</div><div class="authslogan">O ERP do futuro, hoje · Você vende. O Adevim cuida do resto.</div></div>
  <h1 style="font-size:24px">Entre na sua operação</h1><p>Já tem conta? Informe e-mail e senha e clique em <strong>Entrar</strong>. Primeira vez? Clique em <strong>Criar conta</strong> e teste grátis por 7 dias. Seus dados ficam protegidos na nuvem e sincronizam entre computadores.</p>
  <form id="authForm" autocomplete="on"><div id="authNomeBox" hidden><label for="authNome">Seu nome</label><input id="authNome" autocomplete="name" style="width:100%" placeholder="Nome e sobrenome"></div><label for="authEmail">E-mail</label><input id="authEmail" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" value="" style="width:100%">
  <label for="authPass">Senha</label><input id="authPass" type="password" minlength="8" autocomplete="current-password" value="" style="width:100%" placeholder="Mínimo de 8 caracteres">
  <label class="row" style="gap:8px;align-items:center;margin-top:10px"><input type="checkbox" class="check" id="authLembrar"> <span class="caption">Lembrar meu e-mail neste aparelho</span></label>
  <div class="row wrap" style="margin-top:18px"><button class="primary" type="submit" data-auth="login">Entrar</button><button type="submit" data-auth="signup">Criar conta</button><button type="submit" class="quiet small" data-auth="magic">Receber link por e-mail</button></div></form>
  <div id="authMsg" class="caption" style="margin-top:16px;min-height:20px">${esc(msg)}</div></div></div>`;
- // O e-mail abre vazio: o Jarvis não guarda nem preenche nada sozinho. Só com "Lembrar meu e-mail neste aparelho"
+ // O e-mail abre vazio: o Adevim não guarda nem preenche nada sozinho. Só com "Lembrar meu e-mail neste aparelho"
  // marcado o e-mail (nunca a senha) fica neste navegador; desmarcar apaga. Salvar usuário e senha é com o gerenciador
  // de senhas do navegador, escolha de cada pessoa.
  const lembrado=emailLembrado(),campo=$('#authEmail');campo.value=lembrado;$('#authPass').value='';$('#authLembrar').checked=!!lembrado;
@@ -283,8 +283,8 @@ function loginView(msg=''){window.Assistant?.sync();
   }catch(err){out.textContent=({'Invalid login credentials':'E-mail ou senha incorretos.','Signups not allowed for this instance':'Novos cadastros estão fechados. Peça ao dono do workspace para liberar seu acesso.','Signups not allowed for otp':'Novos cadastros estão fechados. Use um e-mail que já tenha conta.'})[err.message]||err.message}};
 }
 
-// Conta sem empresa. No site do Jarvis: cria a própria (teste grátis de 7 dias) ou espera o convite de uma empresa que
-// já usa o Jarvis. Numa instância (o Jarvis da empresa, no endereço dela): pede acesso a esta empresa (pedir_acesso,
+// Conta sem empresa. No site do Adevim: cria a própria (teste grátis de 7 dias) ou espera o convite de uma empresa que
+// já usa o Adevim. Numa instância (o Adevim da empresa, no endereço dela): pede acesso a esta empresa (pedir_acesso,
 // um pedido por conta, reaberto quando foi recusado) e espera quem administra liberar. Em todos: o e-mail exato da conta
 // e o endereço da instalação, para a pessoa conferir com quem libera (liberar em outra instalação não vale aqui).
 const MSG_PEDIDO={pendente:'Pedido enviado. Quem administra a empresa vê em Equipe e acessos › Pedidos de acesso; quando liberar, clique em Verificar.',
@@ -302,12 +302,12 @@ async function aguardandoView(session,aviso=''){let r=null;try{const {data:req}=
    :st==='recusado'?`<p id="accStatus" class="caption" style="margin-top:10px"><span class="badge warn">Não aprovado</span> Um pedido de acesso anterior (${dia(r.created_at)}) não foi aprovado. Se foi engano, peça de novo.</p><div class="row wrap" style="margin-top:8px"><button class="primary" id="accPedir">Pedir de novo</button></div>`
    :`<div class="row wrap" style="margin-top:12px"><button class="primary" id="accPedir">Pedir acesso a esta empresa</button></div><p class="caption" style="margin-top:6px">Quem administra recebe o pedido em <em>Equipe e acessos</em> e escolhe as telas que você vai usar.</p>`}
  const antigo=!inst&&r&&['recusado','pendente'].includes(r.status)?`<p class="caption" style="margin-top:8px">${r.status==='recusado'?'Um pedido de acesso anterior não foi aprovado':'Há um pedido de acesso anterior aguardando'} (${dia(r.created_at)}).</p>`:'';
- $('#app').innerHTML=`<div class="auth"><div class="authcard"><div class="authhead"><img class="authlogo" src="brand/jarvis-192.png" alt="Jarvis"><div class="authname">Jarvis</div><div class="authslogan">O ERP do futuro, hoje</div></div>
- <h1 style="font-size:23px">Bem-vindo ao Jarvis</h1>${inst?`<p>Sua conta está pronta, mas ainda <strong>sem acesso</strong> à empresa${empresa?` <strong>${empresa}</strong>`:''}. Peça acesso abaixo (ou peça a quem administra para liberar o seu e-mail em <em>Equipe e acessos</em>) e, quando liberarem, clique em Verificar.</p>${conta}${pedido}`:`<p>Sua conta <strong>${email}</strong> está pronta. Crie a sua empresa e teste grátis por 7 dias: conecte o ERP e os marketplaces só para leitura e veja quanto cada venda realmente deixa.</p>
+ $('#app').innerHTML=`<div class="auth"><div class="authcard"><div class="authhead"><img class="authlogo" src="brand/adevim-192.png" alt="Adevim"><div class="authname">Adevim</div><div class="authslogan">O ERP do futuro, hoje</div></div>
+ <h1 style="font-size:23px">Bem-vindo ao Adevim</h1>${inst?`<p>Sua conta está pronta, mas ainda <strong>sem acesso</strong> à empresa${empresa?` <strong>${empresa}</strong>`:''}. Peça acesso abaixo (ou peça a quem administra para liberar o seu e-mail em <em>Equipe e acessos</em>) e, quando liberarem, clique em Verificar.</p>${conta}${pedido}`:`<p>Sua conta <strong>${email}</strong> está pronta. Crie a sua empresa e teste grátis por 7 dias: conecte o ERP e os marketplaces só para leitura e veja quanto cada venda realmente deixa.</p>
  <form id="novaEmp" class="row wrap" style="gap:8px;margin-top:14px"><label for="novaEmpNome" class="sr-only" style="position:absolute;left:-9999px">Nome da empresa</label><input id="novaEmpNome" required minlength="2" maxlength="120" placeholder="Nome da sua empresa" style="flex:1;min-width:200px"><button class="primary" type="submit">Criar minha empresa</button></form>
  <p class="caption red" id="novaEmpErro" role="alert"></p>${conta}`}
  <p class="caption" id="accAviso" role="status" style="margin-top:8px">${esc(aviso)}</p>
- <div class="notice" style="margin-top:22px">${inst?`Já liberaram o seu e-mail? Clique em Verificar.`:`<strong>Vou acessar o Jarvis de uma empresa (sou da equipe ou da contabilidade)</strong><br>Não crie empresa. Peça ao administrador dela para te convidar pelo e-mail <strong>${email}</strong> em <em>Equipe e acessos</em>. Com o convite feito, clique em Verificar.`}
+ <div class="notice" style="margin-top:22px">${inst?`Já liberaram o seu e-mail? Clique em Verificar.`:`<strong>Vou acessar o Adevim de uma empresa (sou da equipe ou da contabilidade)</strong><br>Não crie empresa. Peça ao administrador dela para te convidar pelo e-mail <strong>${email}</strong> em <em>Equipe e acessos</em>. Com o convite feito, clique em Verificar.`}
   <div class="row wrap" style="margin-top:10px"><button id="accCheck">Verificar</button></div>${antigo}</div>
  <div class="row" style="margin-top:16px"><button class="quiet small" id="accOut">Sair</button></div></div></div>`;
  $('#accCheck').onclick=()=>start(session);$('#accOut').onclick=async()=>{await sb.auth.signOut({scope:'local'})};
@@ -323,7 +323,7 @@ async function aguardandoView(session,aviso=''){let r=null;try{const {data:req}=
 
 // Verificação em duas etapas: com autenticador cadastrado, os dados só abrem depois do código (o banco exige aal2).
 function pedirCodigo(session){return new Promise(res=>{
- $('#app').innerHTML=`<div class="auth"><div class="authcard"><h2>Verificação em duas etapas</h2><p class="caption">Abra o app autenticador (Google Authenticator, Microsoft Authenticator, 1Password…) e digite o código de 6 dígitos do Jarvis.</p>
+ $('#app').innerHTML=`<div class="auth"><div class="authcard"><h2>Verificação em duas etapas</h2><p class="caption">Abra o app autenticador (Google Authenticator, Microsoft Authenticator, 1Password…) e digite o código de 6 dígitos do Adevim.</p>
   <label for="mfaCod">Código</label><input id="mfaCod" inputmode="numeric" autocomplete="one-time-code" maxlength="9" style="width:100%;font-size:22px;letter-spacing:6px;text-align:center" autofocus>
   <p class="caption red" id="mfaErro"></p><div class="row" style="margin-top:12px"><button class="primary" id="mfaOk">Entrar</button><button class="quiet" id="mfaSair">Sair</button></div></div></div>`;
  const ir=async()=>{const code=$('#mfaCod').value.replace(/\D/g,'');if(code.length!==6){$('#mfaErro').textContent='Digite os 6 dígitos.';return}
@@ -359,7 +359,7 @@ async function start(session){
   if(Cloud.role==='owner')setTimeout(()=>window.Integrations?.conferirPedidos?.(true),1200);
   if(Cloud.daCache)setTimeout(atualizarSegundoPlano,300);
   if(Cloud.localBackup&&!db.orders.length&&!db.receipts.length)offerMigration();
- }catch(e){console.error(e);erroAberturaView(session,'O Jarvis não conseguiu carregar a sua empresa ('+(e.message||e)+'). Seus dados estão seguros; é só tentar de novo.')}
+ }catch(e){console.error(e);erroAberturaView(session,'O Adevim não conseguiu carregar a sua empresa ('+(e.message||e)+'). Seus dados estão seguros; é só tentar de novo.')}
 }
 
 function offerMigration(){const b=Cloud.localBackup;modal('Levar dados deste navegador para a nuvem',`<div class="notice">Encontramos ${b.orders.length} pedidos e ${b.receipts.length} liberações salvos apenas neste navegador. Deseja copiá-los para o seu workspace na nuvem?</div><div class="modalfoot"><button data-action="close">Agora não</button><button class="primary" data-cloud="migrate">${icon('upload')} Copiar para a nuvem</button></div>`)}

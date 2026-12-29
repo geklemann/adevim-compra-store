@@ -22,6 +22,13 @@ export const TEMAS = Object.freeze({
   mei: Object.freeze({ campo: 'ondas', mini: 'celular' }),
   economia: Object.freeze({ campo: 'aurora', mini: 'indicadores' }),
   ecommerce: Object.freeze({ campo: 'aurora', mini: 'pedidos' }),
+  operacoes: Object.freeze({ campo: 'ondas', mini: 'grafico' }),
+  editor: Object.freeze({ campo: 'ondas', mini: 'grafico' }),
+  licitacoes: Object.freeze({ campo: 'ondas', mini: 'grafico' }),
+  atende: Object.freeze({ campo: 'ondas', mini: 'grafico' }),
+  contratos: Object.freeze({ campo: 'ondas', mini: 'grafico' }),
+  rural: Object.freeze({ campo: 'ondas', mini: 'grafico' }),
+  condominio: Object.freeze({ campo: 'ondas', mini: 'grafico' }),
 });
 const PADRAO = Object.freeze({ campo: 'malha', mini: '' });
 /** O tema do app (um app sem tema próprio fica com a malha neutra e sem mini-animação). */
@@ -86,12 +93,12 @@ const MINIS = {
   // Economia: o painel com os indicadores que sobem e descem (rótulos sem números: a vitrine é decorativa, nada de dado inventado)
   indicadores: () => `<div class="ev-ind">${[['Selic', 'igual'], ['IPCA', 'sobe'], ['Dólar', 'desce'], ['PIB', 'sobe']].map(([t, s], i) => `<span class="ev-ind-c ${s}" ${v(i)}><b>${t}</b><i></i><em>${s === 'sobe' ? '▲' : s === 'desce' ? '▼' : '•'}</em></span>`).join('')}</div>
     <div class="ev-ind-graf"><svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 34 L14 30 L26 36 L38 24 L50 28 L62 18 L74 22 L86 12 L98 16"/></svg><span class="ev-ind-tit">Focus · FMI</span></div>`,
-  // Canais genéricos, sem nome de plataforma (o Jarvis conecta todas; pedido do dono em 18/12/2026)
+  // Canais genéricos, sem nome de plataforma (o Adevim conecta todas; pedido do dono em 18/12/2026)
   pedidos: () => `<div class="ev-pedidos">${[['Marketplace', '#2041', '189,90'], ['Loja virtual', '#8832', '74,50'], ['Atacado', '#5530', '259,00']].map(([p, n, val], i) => `<div class="ev-ped" ${v(i)}><span class="ev-ped-pl">${p}</span><b>${n}</b><span>R$ ${val}</span><em>✓</em></div>`).join('')}</div>
     <div class="ev-margem"><span>Margem real</span><i><b></b></i></div>`,
 };
 /**
- * As notas da conferência ao vivo do Jarvis Reforma (fictícias: a Loja Modelo e os parceiros dela). O que cada uma mostra
+ * As notas da conferência ao vivo do Adevim Reforma (fictícias: a Loja Modelo e os parceiros dela). O que cada uma mostra
  * é o que o motor confere de verdade, sem número de tamanho do catálogo. `achados`: [situação, texto, fundamento];
  * situação ok | erro | aviso | futuro ("vai valer").
  */

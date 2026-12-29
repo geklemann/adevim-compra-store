@@ -72,7 +72,7 @@ function quandoCancelou(o,estornos){const d0=String(o.date).slice(0,10),x=o.exte
 
 /** Planilha de cancelamentos (Importar › Cancelamentos, reembolsos e devoluções): o que cada linha {pedido, data} faz.
  *  Acha o pedido pelo número (ou pelo pedido / pacote do Mercado Livre em external). Fica de fora: linha sem pedido ou
- *  com data inválida, pedido que não está no Jarvis, pedido de competência fechada, pedido repetido, e quando o pedido
+ *  com data inválida, pedido que não está no Adevim, pedido de competência fechada, pedido repetido, e quando o pedido
  *  já tem data de origem mais confiável (juntarCancelamento) ou a mesma data. Devolve {aplicar:[{id, linha, pedido, data,
  *  antes, venda, plataforma, cancelado, antesDaVenda, external}], ignorados:[{linha, pedido, data, motivo}]}. */
 function planoCancelamentos({orders=[],closures={},linhas=[],origem='planilha'}){
@@ -81,7 +81,7 @@ function planoCancelamentos({orders=[],closures={},linhas=[],origem='planilha'})
  const aplicar=[],ignorados=[],vistos=new Set();
  linhas.forEach((l,i)=>{const linha=i+1,pedido=String(l?.pedido??'').trim(),data=dataValida(String(l?.data??'')),o=porId.get(pedido)||alt.get(pedido);
   const fora=m=>ignorados.push({linha,pedido,data:data||String(l?.data??''),motivo:m});
-  if(!pedido)return fora('sem número do pedido');if(!data)return fora('data inválida');if(!o)return fora('pedido não encontrado no Jarvis');
+  if(!pedido)return fora('sem número do pedido');if(!data)return fora('data inválida');if(!o)return fora('pedido não encontrado no Adevim');
   if(closures&&closures[String(o.date).slice(0,7)])return fora('competência fechada');if(vistos.has(o.id))return fora('pedido repetido na planilha');vistos.add(o.id);
   const x=o.external||{},antes=dataValida(x.cancelado_em),ext=juntarCancelamento(x,{cancelado_em:data,cancelamento_origem:origem});
   if(antes===data&&x.cancelamento_origem===origem)return fora('já estava com esta data');
@@ -217,15 +217,15 @@ function valorPlataforma(plat,resumo){const v=planos(resumo);if(!v.length)return
  if(plat==='Shopee'){const p=v.filter(([k])=>/pending/i.test(k));const t=p.find(([k])=>/total/i.test(k))||p[0];return t?r2(t[1]):null}
  const u=v.find(([k])=>/(^|\.)unavailable_balance$/.test(k));return u?r2(u[1]):null}
 
-/** Conferência com a plataforma: saldo do Jarvis (posição) × informado, diferença e causas prováveis. */
+/** Conferência com a plataforma: saldo do Adevim (posição) × informado, diferença e causas prováveis. */
 function conferencia({pos,grupo:g,informado,dias:limite=15}){const G=pos.porGrupo.find(x=>x.grupo===g)||{saldo:0,saldoPedidos:0,semVinculo:0,qtdSemVinculo:0,emTransito:0};
  const L=pos.pedidos.filter(p=>p.grupo===g),soma=a=>r2(a.reduce((s,p)=>s+p.saldo,0));
  const atrasados=L.filter(p=>p.saldo>0&&p.idade>limite),transito=L.filter(p=>p.transito),negativos=L.filter(p=>p.saldo<0),divergentes=L.filter(p=>p.recebido>0&&p.saldo>0);
  const jarvis=G.saldo,dif=informado==null?null:r2(jarvis-informado),causas=[];
  if(atrasados.length)causas.push({k:'atrasados',qtd:atrasados.length,valor:soma(atrasados),texto:`${atrasados.length} pedido(s) sem liberação há mais de ${limite} dias da previsão (ou da venda): talvez já liberados e não vinculados, cancelados na plataforma ou retidos.`});
- if(G.qtdSemVinculo)causas.push({k:'semVinculo',qtd:G.qtdSemVinculo,valor:r2(G.semVinculo),texto:`${G.qtdSemVinculo} liberação(ões) sem pedido vinculado: já descontadas do saldo do Jarvis; vincule para saber de que pedido são.`});
+ if(G.qtdSemVinculo)causas.push({k:'semVinculo',qtd:G.qtdSemVinculo,valor:r2(G.semVinculo),texto:`${G.qtdSemVinculo} liberação(ões) sem pedido vinculado: já descontadas do saldo do Adevim; vincule para saber de que pedido são.`});
  if(transito.length)causas.push({k:'transito',qtd:transito.length,valor:soma(transito),texto:`${transito.length} pedido(s) em trânsito: a plataforma pode ainda não contar como pendente.`});
- if(divergentes.length)causas.push({k:'divergentes',qtd:divergentes.length,valor:soma(divergentes),texto:`${divergentes.length} pedido(s) recebido(s) a menor: a diferença fica no saldo do Jarvis até ser explicada.`});
+ if(divergentes.length)causas.push({k:'divergentes',qtd:divergentes.length,valor:soma(divergentes),texto:`${divergentes.length} pedido(s) recebido(s) a menor: a diferença fica no saldo do Adevim até ser explicada.`});
  if(negativos.length)causas.push({k:'negativos',qtd:negativos.length,valor:soma(negativos),texto:`${negativos.length} pedido(s) com saldo negativo (recebido a mais, reembolso ou repasse antes da nota).`});
  return {grupo:g,jarvis,informado,diferenca:dif,causas}}
 
