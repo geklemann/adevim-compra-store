@@ -32,7 +32,7 @@ function view(){if(nfeEmEspera())return NfeEspera.aviso();if(!window.Cloud?.ws)r
  const top=Object.entries(motivos).sort((a,b)=>b[1]-a[1]).slice(0,6);
  const lista=L.filter(x=>!st.filtro||x.resultado===st.filtro).slice(0,300);
  const ck=(on,txt,dica='')=>`<li class="${on?'ok':'pend'}">${on?'✓':'•'} ${txt}${dica?` <span class="caption">${dica}</span>`:''}</li>`;
- return `<div class="notice"><b>Faturamento automático.</b> De 15 em 15 minutos, 24 horas, o Jarvis emite a NF-e dos pedidos pagos e com dados completos, confere se o pedido não foi cancelado e se o Bling ainda não emitiu, leva a nota para o DIFAL, envia ao Mercado Livre e à Shopee e, com "GNRE sozinha", gera e transmite a guia. Para quando 5 notas seguidas são rejeitadas e avisa por e-mail. Nunca cancela nota.</div>
+ return `<div class="notice"><b>Faturamento automático.</b> De 15 em 15 minutos, 24 horas, o Adevim emite a NF-e dos pedidos pagos e com dados completos, confere se o pedido não foi cancelado e se o Bling ainda não emitiu, leva a nota para o DIFAL, envia ao Mercado Livre e à Shopee e, com "GNRE sozinha", gera e transmite a guia. Para quando 5 notas seguidas são rejeitadas e avisa por e-mail. Nunca cancela nota.</div>
  ${pausado?`<div class="notice fa-pausa"><b>Pausado em ${quando(est.pausado.em)}:</b> ${esc(est.pausado.motivo)}. Confira as rejeições abaixo, corrija e retome.${pode?` <button class="small primary" data-fa="retomar">Retomar</button>`:''}</div>`:''}
  ${est.erro?`<div class="notice">Última rodada com erro: ${esc(est.erro)}</div>`:''}
  <div class="grid two" style="align-items:start">
@@ -48,11 +48,11 @@ function view(){if(nfeEmEspera())return NfeEspera.aviso();if(!window.Cloud?.ws)r
     <label class="check-l"><input type="checkbox" class="check" data-fa-gnre ${c.gnre?'checked':''} ${pode?'':'disabled'}> GNRE sozinha: gerar e transmitir as guias das notas nas UFs sem inscrição, no dia seguinte à emissão (o pagamento continua pelo arquivo do banco)</label>
    </div></section>
   <section class="card"><h2>Antes de ligar em produção</h2><ul class="fa-check">
-   ${ck(prodNfe,'NF-e do Jarvis em produção','Fiscal › Regras › Configuração da NF-e')}
+   ${ck(prodNfe,'NF-e do Adevim em produção','Fiscal › Regras › Configuração da NF-e')}
    ${ck(L.some(x=>x.modo==='ensaio'&&x.resultado==='apto'),'Ensaio rodado e conferido','pedidos aptos e bloqueios abaixo')}
    ${ck(!!c.bling_parado,'Bling parado de emitir nota para esses canais',pode?`<button class="small quiet" data-fa="bling">${c.bling_parado?'desmarcar':'marcar como feito'}</button>`:'')}
    ${ck(!!(f.emitente?.endereco&&f.emitente?.ibge&&f.emitente?.cep),'Dados do emitente para a GNRE','DIFAL e GNRE › Configuração')}
-  </ul><p class="caption">Sem o Bling parado, o mesmo pedido pode sair com duas notas. O Jarvis confere o pedido no Bling antes de cada emissão, mas o Bling não confere o Jarvis.</p></section>
+  </ul><p class="caption">Sem o Bling parado, o mesmo pedido pode sair com duas notas. O Adevim confere o pedido no Bling antes de cada emissão, mas o Bling não confere o Adevim.</p></section>
  </div>
  <div class="grid kpis4" style="margin-top:16px">
   <div class="card kpi"><span class="kpil">${modo==='producao'?'Emitidas hoje':'Aptos hoje (ensaio)'}</span><span class="kpiv">${modo==='producao'?cont('emitida')+cont('autorizada')+cont('rejeitada'):cont('apto')}</span><span class="kpis">${ult.emitidas!=null?`última rodada: ${ult.emitidas||0} emitida(s), ${ult.aptos||0} apto(s)`:''}</span></div>
@@ -75,7 +75,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fa],[data-
  const c=cfg();
  if(d.faModo){if(d.faModo===c.modo||(d.faModo==='ensaio'&&!c.modo))return;
   if(d.faModo==='producao'){if(fiscal().ambiente!=='producao')return toast('Passe a NF-e para produção antes (Fiscal › Regras › Configuração da NF-e).');
-   if(!confirm('Modo PRODUÇÃO: o Jarvis vai emitir NF-e com valor fiscal sozinho, sem clique, para os pedidos pagos dos canais marcados. Confirma?'))return}
+   if(!confirm('Modo PRODUÇÃO: o Adevim vai emitir NF-e com valor fiscal sozinho, sem clique, para os pedidos pagos dos canais marcados. Confirma?'))return}
   salvar({modo:d.faModo},`modo ${d.faModo}`);toast(d.faModo==='producao'?'Modo produção: as notas saem na próxima rodada (até 15 min).':'Modo ensaio: nada é emitido.');redesenhar();return}
  if(d.fa==='ligar'){const liga=!c.ligado;if(liga&&c.modo==='producao'&&!confirm('Ligar a emissão automática em PRODUÇÃO (notas com valor fiscal)?'))return;
   salvar({ligado:liga,desde:c.desde||hojeISO(),canais:c.canais?.length?c.canais:['Mercado Livre','Shopee'],modo:c.modo||'ensaio'},liga?`ligado (${c.modo||'ensaio'})`:'desligado');toast(liga?'Ligado. A primeira rodada sai em até 15 minutos.':'Desligado.');redesenhar();return}

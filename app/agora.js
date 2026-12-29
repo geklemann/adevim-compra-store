@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// "O que fazer agora" do Jarvis E-Commerce (padrão de qualidade Jarvis, pedido do dono em 26/11/2026, com o Jarvis Reforma
+// "O que fazer agora" do Adevim E-Commerce (padrão de qualidade Adevim, pedido do dono em 26/11/2026, com o Adevim Reforma
 // como referência): a operação do dia num quadro só, logo abaixo da abertura do Resumo — pedidos para separar e enviar,
 // pedidos sem nota, perguntas sem resposta, atendimentos urgentes, devoluções, estoque em ruptura, compras a fazer,
 // contas vencidas, extrato a conciliar… Cada item tem o número, o que fazer e o botão que abre a tela JÁ FILTRADA.
@@ -54,7 +54,7 @@ let pedidos=0;
 function carregarFaltantes(){if(!window.Cloud?.ws||pedidos>2)return;pedidos++;
  const p=[];for(const m of [window.Estoque,window.Atendimento])if(m?.carregar&&m.carregado&&!m.carregado())try{p.push(Promise.resolve(m.carregar(true)))}catch{/* segue */}
  if(p.length)Promise.allSettled(p).then(()=>setTimeout(()=>{if(typeof page!=='undefined'&&page==='resumo')redesenhar()},1200))}
-// No Resumo do Padrão Jarvis 2 (17/12/2026) a lista é a do kit: o Resumo se redesenha.
+// No Resumo do Padrão Adevim 2 (17/12/2026) a lista é a do kit: o Resumo se redesenha.
 function redesenhar(){const el=document.getElementById('agoraQuadro');if(el){el.outerHTML=bloco();return}window.Resumo?.redesenharAgora?.()}
 
 /** O HTML do quadro (vazio = "Tudo em dia"). */

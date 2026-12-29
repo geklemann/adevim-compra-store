@@ -79,9 +79,9 @@
   function aplicarStatus(status) {
     if (status === 'revogada' || status === 'suspensa') {
       bloquear();
-      aviso('Licença ' + (status === 'revogada' ? 'revogada' : 'suspensa') + '.', 'Fale com o Jarvis (GK Soluções Empresariais) para regularizar. Seus dados estão preservados.', true);
+      aviso('Licença ' + (status === 'revogada' ? 'revogada' : 'suspensa') + '.', 'Fale com o Adevim (GK Soluções Empresariais) para regularizar. Seus dados estão preservados.', true);
     } else if (status === 'desconhecida') {
-      aviso('Licença não encontrada.', 'Esta instância não tem licença ativa registrada no Jarvis. Fale com a GK.', false);
+      aviso('Licença não encontrada.', 'Esta instância não tem licença ativa registrada no Adevim. Fale com a GK.', false);
     }
   }
 
@@ -106,7 +106,7 @@
   if (cache && cache.status) aplicarStatus(cache.status);
   verificar().catch(function () {
     // GK não respondeu: dentro da tolerância, segue; passou de 15 dias sem confirmar, avisa (sem bloquear).
-    if (!cache || !cache.verificadoEm) { aviso('Licença não confirmada.', 'Não foi possível confirmar a licença com o Jarvis. Verifique a conexão.', false); return; }
-    if (diasDesde(cache.verificadoEm) > TOLERANCIA_DIAS) aviso('Licença não confirmada há mais de ' + TOLERANCIA_DIAS + ' dias.', 'Reconecte à internet para o Jarvis confirmar a licença desta instância.', false);
+    if (!cache || !cache.verificadoEm) { aviso('Licença não confirmada.', 'Não foi possível confirmar a licença com o Adevim. Verifique a conexão.', false); return; }
+    if (diasDesde(cache.verificadoEm) > TOLERANCIA_DIAS) aviso('Licença não confirmada há mais de ' + TOLERANCIA_DIAS + ' dias.', 'Reconecte à internet para o Adevim confirmar a licença desta instância.', false);
   });
 })();

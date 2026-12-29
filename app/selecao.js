@@ -1,7 +1,7 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
 // "Marcar todas" em qualquer tabela: se as linhas têm caixa de seleção na primeira coluna e o cabeçalho ainda não
-// tem a sua, o Jarvis põe uma no cabeçalho. Ela marca ou desmarca todas as linhas visíveis clicando nas caixas de
+// tem a sua, o Adevim põe uma no cabeçalho. Ela marca ou desmarca todas as linhas visíveis clicando nas caixas de
 // cada linha (assim cada tela atualiza a própria seleção como num clique normal), redesenhando a tela uma vez só.
 // Fica marcada quando todas estão, e "pela metade" quando só algumas estão. Vale para telas novas sem código extra.
 (()=>{

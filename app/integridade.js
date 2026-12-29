@@ -27,7 +27,7 @@ async function verificar(){if(st.rodando||!window.Cloud?.ws)return;st.rodando=tr
   add('Integridade','Tela e banco com os mesmos pedidos',loc===Number(r.pedidos),loc===Number(r.pedidos)?`${loc.toLocaleString('pt-BR')} pedidos na tela = ${Number(r.pedidos).toLocaleString('pt-BR')} no banco.`:`Tela ${loc} × banco ${r.pedidos}: atualize a página (dados ainda sincronizando).`,loc===Number(r.pedidos)?'ok':'warn');
   if(r.ponto)add('Integridade','Ponto: numeração sequencial (NSR) sem repetição',r.ponto.nsr_duplicados===0&&Number(r.ponto.nsr_max)<=Number(r.ponto.nsr_ultimo),`${r.ponto.marcacoes} marcação(ões) pelo app; último NSR ${r.ponto.nsr_ultimo}. Cada marcação tem autenticação própria e não pode ser apagada pelo app.`);
   add('Acesso','Verificação em duas etapas',!!r.mfa,r.mfa?(r.aal==='aal2'?'Ativa e confirmada nesta sessão.':'Ativa na conta.'):'Recomendado: ative em Segurança da conta (código do autenticador no celular).',r.mfa?'ok':'warn');
-  add('Continuidade','Cópia de segurança do banco',true,'Toda madrugada o Jarvis faz uma cópia cifrada de todos os dados, guardada fora do servidor principal, e todo mês testa a restauração. Para recuperar algo de dias anteriores, fale com o suporte pela Central de ajuda.','info');
+  add('Continuidade','Cópia de segurança do banco',true,'Toda madrugada o Adevim faz uma cópia cifrada de todos os dados, guardada fora do servidor principal, e todo mês testa a restauração. Para recuperar algo de dias anteriores, fale com o suporte pela Central de ajuda.','info');
  }catch(x){add('Erro','Não foi possível concluir a verificação',false,x.message||String(x))}
  st.em=new Date();st.rodando=false;render()}
 function view(){const R=st.res,ok=R?R.filter(x=>x.nivel==='ok').length:0,warn=R?R.filter(x=>x.nivel==='warn').length:0,bad=R?R.filter(x=>x.nivel==='bad').length:0;
@@ -40,6 +40,6 @@ function view(){const R=st.res,ok=R?R.filter(x=>x.nivel==='ok').length:0,warn=R?
  ${R&&!st.rodando?'<button class="small" data-sg="copiar" style="margin-top:14px">Copiar relatório</button>':''}`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(!b)return;
  if(b.dataset.sg==='rodar')verificar();
- if(b.dataset.sg==='copiar'){const txt=`Jarvis · Teste de segurança e integridade · ${st.em.toLocaleString('pt-BR')}\n`+st.res.map(x=>`[${x.nivel==='ok'?'OK':x.nivel==='warn'?'ATENÇÃO':x.nivel==='info'?'INFO':'FALHA'}] ${x.g} · ${x.t}: ${x.det}`).join('\n');navigator.clipboard?.writeText(txt).then(()=>toast('Relatório copiado.'),()=>toast('Não consegui copiar.'))}});
+ if(b.dataset.sg==='copiar'){const txt=`Adevim · Teste de segurança e integridade · ${st.em.toLocaleString('pt-BR')}\n`+st.res.map(x=>`[${x.nivel==='ok'?'OK':x.nivel==='warn'?'ATENÇÃO':x.nivel==='info'?'INFO':'FALHA'}] ${x.g} · ${x.t}: ${x.det}`).join('\n');navigator.clipboard?.writeText(txt).then(()=>toast('Relatório copiado.'),()=>toast('Não consegui copiar.'))}});
 addPage('integridade','shield','Segurança e integridade',view,'Verificação em tempo real de que os dados estão íntegros e protegidos: conexão, isolamento entre empresas, travas do banco, auditoria e consistência.','',()=>{if(!st.res&&!st.rodando)verificar()});
 })();

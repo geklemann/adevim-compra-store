@@ -36,7 +36,7 @@ const INF=1e12;
 // pago pela loja (o valor vem da média real de cada produto). Clássico 11,5% e Premium 16,5% (variam por categoria).
 // Shopee (vendedor CNPJ, tabela da Central de Educação do Vendedor vigente desde 01/03/2026, com o reajuste de
 // 01/10/2026 na primeira faixa): até R$ 79,99 → 20% + R$ 4,50; de R$ 80 a R$ 99,99 → 14% + R$ 16; de R$ 100 a
-// R$ 199,99 → 14% + R$ 20; a partir de R$ 200 → 14% + R$ 26 por item. É a única regra da Shopee do Jarvis.
+// R$ 199,99 → 14% + R$ 20; a partir de R$ 200 → 14% + R$ 26 por item. É a única regra da Shopee do Adevim.
 // Magalu: 16% + R$ 5 por item (padrão; confira o contrato da conta).
 const CANAIS_PADRAO=Object.freeze({
  'Mercado Livre':{rotulo:'ML Premium',comissao:16.5,fixa:0,faixas:[{ate:78.99,fixa:6.75}],freteAcima:79,freteFixo:0,ativo:true},

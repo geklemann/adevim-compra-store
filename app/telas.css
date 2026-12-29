@@ -212,7 +212,7 @@ td.comfoto .pfoto{float:left;margin:0 10px 0 0}
 .pn-kpi em b{display:inline;font:inherit;font-weight:800;color:var(--text);margin:0;letter-spacing:0}
 .pn-ontem{grid-column:1/-1;margin:0}
 
-/* ─── Login vivo: o Jarvis trabalhando (painéis de vidro em 3D, fluxos de dados e borda de luz no cartão) ─── */
+/* ─── Login vivo: o Adevim trabalhando (painéis de vidro em 3D, fluxos de dados e borda de luz no cartão) ─── */
 .auth{position:relative;overflow:hidden}
 .auth .authcard{position:relative;z-index:2;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgb(var(--ar) / 10%),0 0 60px rgb(var(--ar) / 12%)}
 @property --jva{syntax:'<angle>';initial-value:0deg;inherits:false}
@@ -791,7 +791,7 @@ tr.sel td{background:var(--f-active,rgba(127,127,127,.08))}
 
 .vgv-itens4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:900px){.vgv-itens4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 button.vgv-item{text-align:left;color:inherit;cursor:pointer;padding:10px!important;border-radius:18px!important}
-/* Faixas vivas na cor do logo do Jarvis: índigo/violeta profundo com brilho azul (Vendas, CRM, Preços e Folha) */
+/* Faixas vivas na cor do logo do Adevim: índigo/violeta profundo com brilho azul (Vendas, CRM, Preços e Folha) */
 .vgv-hero,.cxv-hero,.flp-hero{background:radial-gradient(120% 150% at 0% 0%,#5b4be8 0%,#3b2fb5 30%,#24206b 62%,#121233 100%)!important;color:#eef0ff;box-shadow:0 24px 60px rgba(59,47,181,.30)!important}
 .vgv-luz{background:radial-gradient(closest-side,rgba(99,140,255,.35),transparent)!important}
 .cxv-ceu{opacity:.9}
@@ -845,7 +845,7 @@ button.vgv-item{text-align:left;color:inherit;cursor:pointer;padding:10px!import
 .cxv-volta{padding:6px;border-radius:12px;transition:background .2s}.cxv-volta:hover{background:var(--panel2)}
 .cxv-depois{border:1px solid var(--line);transition:transform .2s,box-shadow .2s}.cxv-depois:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 14%,transparent)}
 .cxv-seta i{background:linear-gradient(90deg,#60a5fa,#34d399)!important}.cxv-seta i:after{border-left-color:#34d399!important}
-/* Faixas vivas: cor discreta do logo do Jarvis (azul-violeta) sobre o fundo do tema — claro e escuro */
+/* Faixas vivas: cor discreta do logo do Adevim (azul-violeta) sobre o fundo do tema — claro e escuro */
 :root{--jv:#4f6bff;--jv2:#7c5cff}
 body .vgv-hero,body .flp-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--jv) 13%,var(--panel)) 0%,color-mix(in srgb,var(--jv2) 6%,var(--panel)) 45%,var(--panel) 100%)!important;border:1px solid color-mix(in srgb,var(--jv) 28%,var(--line))!important}
 body .cxv-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--jv) 14%,var(--panel)) 0%,color-mix(in srgb,var(--jv2) 7%,var(--panel)) 50%,color-mix(in srgb,#34d399 8%,var(--panel)) 100%)!important;border:1px solid color-mix(in srgb,var(--jv) 28%,var(--line))!important}

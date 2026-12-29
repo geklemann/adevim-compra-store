@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// Tela de entrada viva: o Jarvis "trabalhando" em volta do cartão de login. Painéis de vidro em 3D com o sistema em
+// Tela de entrada viva: o Adevim "trabalhando" em volta do cartão de login. Painéis de vidro em 3D com o sistema em
 // ação (vendas do dia, canais, conciliação, fluxo de caixa, mapa de pedidos e feed de eventos), fluxos de dados
 // correndo das bordas para o centro sobre uma grade em perspectiva e uma borda de luz no cartão.
 // Os números são ILUSTRATIVOS (a tela de login é pública: nenhum dado da empresa aparece aqui).
@@ -52,7 +52,7 @@ function montar(auth){if(auth.querySelector('.vitrine'))return;
   ${painel('jv-mapa','Pedidos pelo Brasil',mapaHTML())}
  </div>
  <div class="jv-lado jv-dir">
-  ${painel('jv-feed','Jarvis em ação',`<ul class="jv-eventos"></ul>`)}
+  ${painel('jv-feed','Adevim em ação',`<ul class="jv-eventos"></ul>`)}
   ${painel('jv-conc','Conciliação de repasses',`<div class="jv-anelbox"><svg viewBox="0 0 120 120" class="jv-anel"><circle cx="60" cy="60" r="50" class="jv-trilho"/><circle cx="60" cy="60" r="50" class="jv-cheio" pathLength="100"/></svg><div><div class="jv-num jv-pct" data-k="conc">0%</div><div class="jv-sub">conferido ao centavo<br><b data-k="rep">0</b> repasses no mês</div></div></div>`)}
   ${painel('jv-fluxo','Fluxo de caixa · 30 dias',`<svg class="jv-fx" viewBox="0 0 300 110" preserveAspectRatio="none"><defs><linearGradient id="jvg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--jv2)" stop-opacity=".4"/><stop offset="1" stop-color="var(--jv2)" stop-opacity="0"/></linearGradient></defs><g class="jv-grade">${[22,50,78].map(y=>`<line x1="0" x2="300" y1="${y}" y2="${y}"/>`).join('')}</g><path class="jv-farea" fill="url(#jvg2)"/><path class="jv-flinha"/><line class="jv-cursor" y1="0" y2="110"/><circle class="jv-fponto" r="4.5"/></svg><div class="jv-sub">saldo projetado <b data-k="saldo">R$ 0</b></div>`)}
  </div>`;

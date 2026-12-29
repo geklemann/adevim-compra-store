@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// Parâmetros do Jarvis E-Commerce (decisão do dono em 19/11/2026: nada que mexe nos números da empresa fica fixo no
+// Parâmetros do Adevim E-Commerce (decisão do dono em 19/11/2026: nada que mexe nos números da empresa fica fixo no
 // código). Aqui ficam, num lugar só:
 //   • o CATÁLOGO de cada parâmetro (rótulo, unidade, ajuda, padrão, faixa válida), agrupado por área — o padrão é o
 //     número que o código usava até 19/11/2026, então nada muda até a empresa mexer;
@@ -53,19 +53,19 @@ const GRUPOS=[
   ['precos.tolerancia_alvo','Tolerância do "no alvo"','p.p.',0.05,0,5,'Margem até esta distância abaixo do Alvo ainda conta como "no alvo" (arredondamento).'],
   ['precos.fixas_meses','Despesas fixas: meses da DRE na média','meses',3,1,12,'Quantos meses de balancete entram na média das despesas fixas rateadas no preço.',{int:true}],
   ['precos.trib_meses','Tributos: meses fechados na média','meses',3,1,6,'Quantos meses já fechados (com receita) entram na alíquota de tributos sobre a venda.',{int:true}],
-  ['precos.trib_janela','Tributos: meses olhados para trás','meses',6,1,12,'Até quantos meses antes do atual o Jarvis procura os meses fechados com receita.',{int:true}],
+  ['precos.trib_janela','Tributos: meses olhados para trás','meses',6,1,12,'Até quantos meses antes do atual o Adevim procura os meses fechados com receita.',{int:true}],
   ['precos.canal_reserva','Canal principal sem vendas','',"Mercado Livre",null,null,'O canal usado na conta do produto que ainda não vendeu nos últimos dias (Estoque parado, Promoções).',{tipo:'sel',ops:'regras'}],
   ['precos.canal_dias','Canal principal: janela de vendas','dias',180,7,730,'O canal principal de um produto é o que mais vendeu as unidades dele nesta janela.',{int:true}],
   ['precos.custo_mudou_pct','Custo: aviso de nota de entrada nova','%',2,0,100,'Avisa quando a última nota de entrada muda o custo mais do que isso.'],
   ['precos.custo_mudou_dias','Custo: nota nova até','dias',30,1,365,'Só avisa a mudança de custo de notas emitidas nestes dias.',{int:true}],
   ['precos.custo_velho_dias','Custo: sem nota de entrada há','dias',180,30,1095,'Custo pela nota mais velha que isso fica marcado como "pode estar velho".',{int:true}],
-  ['precos.custo_bling_pct','Custo: diferença para o Bling','%',2,0,100,'Diferença entre o custo do Jarvis e o do Bling que vale atualizar o Bling.'],
+  ['precos.custo_bling_pct','Custo: diferença para o Bling','%',2,0,100,'Diferença entre o custo do Adevim e o do Bling que vale atualizar o Bling.'],
   ['precos.real_min_pedidos','Regra × real: vendas mínimas','vendas',5,1,1000,'Só compara a tarifa da regra com a real do canal com pelo menos estas vendas nos últimos 30 dias.',{int:true}],
   ['precos.real_tarifa_pp','Regra × real: tarifa longe do real','p.p.',1.5,0,50,'Diferença entre a tarifa da regra e a real que pede revisão (e "bate com o real" até ela).'],
   ['precos.real_ruim_pp','Regra × real: diferença grave','p.p.',4,0,50,'Acima desta diferença o selo do canal fica vermelho.'],
   ['precos.real_fixas_pp','Regra × real: despesas fixas','p.p.',2,0,50,'Despesas fixas digitadas longe da DRE por mais que isso pedem revisão.'],
   ['precos.real_ads_pp','Regra × real: anúncios','p.p.',1.5,0,50,'Percentual de anúncios da regra longe do real por mais que isso pede revisão.']]},
- {id:'promocoes',t:'Promoções',ic:'spark',d:'Quando o Jarvis sugere queimar estoque, promover com folga, promover leve ou segurar.',itens:[
+ {id:'promocoes',t:'Promoções',ic:'spark',d:'Quando o Adevim sugere queimar estoque, promover com folga, promover leve ou segurar.',itens:[
   ['promo.ritmo_dias','Ritmo de venda (janela)','dias',90,7,365,'O ritmo de cada produto é a venda destes dias; cobertura = saldo ÷ ritmo.',{int:true}],
   ['promo.cobertura_min','Pouco estoque: cobertura abaixo de','dias',15,0,365,'Produto com menos dias de estoque do que isso não deve entrar em promoção.',{int:true}],
   ['promo.cobertura_queimar','Queimar estoque: cobertura acima de','dias',120,1,1095,'Produto com mais dias de estoque do que isso (e espaço para desconto) pede promoção forte.',{int:true}],
@@ -90,7 +90,7 @@ const GRUPOS=[
  {id:'cancelamento',t:'Pedido cancelado',ic:'close',d:'Uma regra só para todas as telas (Margem real, Rentabilidade, Resumo, Saldos a receber, Pendências).',itens:[
   ['cancel.taxa_pct','Taxa a partir de (% do bruto)','%',95,1,1000,'Pedido cuja taxa chega a este percentual do bruto é cancelado ou reembolsado.'],
   ['cancel.itens_pct','Bruto abaixo de (% dos itens)','%',50,0,100,'Pedido cujo bruto ficou abaixo deste percentual do valor dos itens foi cancelado em parte (o marketplace zerou a venda). 0 desliga.']]},
- {id:'conciliacao',t:'Conciliação e bancos',ic:'link',d:'Como o Jarvis pontua as sugestões de vínculo (Conciliação de vendas e Bancos). A regra de "Conciliado" (± R$ 0,01) é fixa: é a mesma do banco de dados.',itens:[
+ {id:'conciliacao',t:'Conciliação e bancos',ic:'link',d:'Como o Adevim pontua as sugestões de vínculo (Conciliação de vendas e Bancos). A regra de "Conciliado" (± R$ 0,01) é fixa: é a mesma do banco de dados.',itens:[
   ['conc.tolerancia','Sugestão: valor igual até','R$',0.01,0.01,100,'Diferença de valor até a qual a liberação é sugerida como valor exato.'],
   ['conc.pontos_pedido','Pontos: pedido idêntico','pontos',60,0,100,'Pontos quando a liberação informa o mesmo pedido.',{int:true}],
   ['conc.pontos_valor','Pontos: valor exato','pontos',30,0,100,'Pontos quando o valor bate com o saldo do pedido.',{int:true}],

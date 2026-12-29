@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Build do Jarvis E-Commerce de uma instância (ops/instancia/montar.mjs, regra em ops/instancia/nucleo.mjs). Roda igual
+// Build do Adevim E-Commerce de uma instância (ops/instancia/montar.mjs, regra em ops/instancia/nucleo.mjs). Roda igual
 // no jarvis (web/ + instancias/) e no repositório das telas do cliente (app/ + instancia.json), que recebe este teste:
 //   • só o E-Commerce: nada de escritorio/, normas/, reforma/, auditor/, academia/, site/ nem de simples/ além dos 2
 //     módulos do ponto; sem CNAME, .nojekyll e o robots.txt da GK;
@@ -47,7 +47,7 @@ function conferirSoEcommerce(dir) {
   assert.deepEqual(proibidos, [], 'só arquivos do E-Commerce');
   for (const f of SIMPLES_PERMITIDOS) assert.ok(arqs.includes(f), `${f} (o ponto importa)`);
   assert.ok(arqs.includes('escritorio/motor/senhas_vazadas.js'), 'a conferência de senha vazada (cadastro e troca de senha)');
-  for (const f of ['app/index.html', 'cliente.html', 'ponto.html', 'ponto.webmanifest', 'manifest.webmanifest', 'sw.js', 'config.js', 'autoria.js', 'autoria-classico.js', 'vendor/supabase.js', 'vendor/xlsx.full.min.js', 'vendor/pdf.mjs', 'vendor/pdf.worker.mjs', 'brand/jarvis-192.png', 'index.html', 'robots.txt', '_headers', '_redirects']) assert.ok(arqs.includes(f), f);
+  for (const f of ['app/index.html', 'cliente.html', 'ponto.html', 'ponto.webmanifest', 'manifest.webmanifest', 'sw.js', 'config.js', 'autoria.js', 'autoria-classico.js', 'vendor/supabase.js', 'vendor/xlsx.full.min.js', 'vendor/pdf.mjs', 'vendor/pdf.worker.mjs', 'brand/adevim-192.png', 'index.html', 'robots.txt', '_headers', '_redirects']) assert.ok(arqs.includes(f), f);
   for (const f of arqs) {
     const b = fs.readFileSync(path.join(dir, f));
     assert.ok(!b.includes('czimvcsktxkplmvtjrpu'), `${f} tem o projeto da GK`);
@@ -62,7 +62,7 @@ function conferirSoEcommerce(dir) {
   for (const x of [...man.icons, ...(man.screenshots || [])]) assert.ok(fs.existsSync(path.join(dir, x.src)), x.src);
   // autoria
   assert.deepEqual(conferirSite(dir, { web: LOC.fonte }), []);
-  // a variante da instância (só o Jarvis E-Commerce): o nome do produto interno da GK não vai para a instância
+  // a variante da instância (só o Adevim E-Commerce): o nome do produto interno da GK não vai para a instância
   for (const f of ['autoria.js', 'autoria-classico.js']) {
     const t = ler(dir, f);
     assert.match(t, new RegExp(IMPRESSAO), f);
@@ -92,7 +92,7 @@ for (const id of IDS) {
     conferirSoEcommerce(saida);
     const idx = ler(saida, 'app/index.html');
     assert.match(idx, /id="instancia-rascunho"/);
-    assert.match(idx, /<title>RASCUNHO · Jarvis · /);
+    assert.match(idx, /<title>RASCUNHO · Adevim · /);
     assert.doesNotMatch(idx, /\?v=(?!20261111000000")\d+/, 'versão carimbada em todos os ?v=');
     const cfg = configDe(saida);
     if (!r.inst.supabase_url) assert.deepEqual([cfg.supabaseUrl, cfg.supabaseAnonKey], ['', '']);
@@ -130,7 +130,7 @@ test('instância completa: projeto, chaves e domínio dela em config, preconnect
   const idx = ler(saida, 'app/index.html');
   assert.match(idx, /<link rel="preconnect" href="https:\/\/abcdefghijklmnopqrst\.supabase\.co" crossorigin>/);
   assert.match(idx, /<meta property="og:url" content="https:\/\/jarvis\.lojateste\.com\.br\/app\/">/);
-  assert.match(idx, /<meta property="og:image" content="https:\/\/jarvis\.lojateste\.com\.br\/brand\/jarvis-1024\.png">/);
+  assert.match(idx, /<meta property="og:image" content="https:\/\/jarvis\.lojateste\.com\.br\/brand\/adevim-1024\.png">/);
   assert.doesNotMatch(idx, /instancia-rascunho|RASCUNHO/);
   // As trocas de texto (TROCAS) são conferidas no texto LEGÍVEL (r.textos), porque o arquivo publicado sai ofuscado
   // (trava 1) — a ofuscação move as strings para o string array e esconde o texto literal. cliente.html é .html (não

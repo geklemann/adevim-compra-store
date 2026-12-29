@@ -1,5 +1,5 @@
 /* © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md. */
-/* A entrada das instâncias do Jarvis E-Commerce (a Compra Store), carregada pelo entrada-instancia.js. A vitrine vem de
+/* A entrada das instâncias do Adevim E-Commerce (a Compra Store), carregada pelo entrada-instancia.js. A vitrine vem de
    escritorio/comum/kit/entrada.css (.ev); aqui a moldura do login do cloud.js (.auth.ev-inst) no visual do sistema:
    a vitrine viva à esquerda, o cartão de vidro à direita, o botão Entrar no degradê turquesa do topo e o brilho no foco. */
 .auth.ev-inst{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);place-items:stretch;padding:0;min-height:100vh;min-height:100dvh;background:var(--bg);isolation:isolate;position:relative}

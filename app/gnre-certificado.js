@@ -1,9 +1,9 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
 // O quadro "Certificado digital da empresa" (Parâmetros › Certificado digital e Fiscal › DIFAL e GNRE › Configuração).
-// Pedido do dono em 19/11/2026: importar o certificado na própria tela e o Jarvis configurar tudo; o e-CNPJ A1 é UM só
+// Pedido do dono em 19/11/2026: importar o certificado na própria tela e o Adevim configurar tudo; o e-CNPJ A1 é UM só
 // e serve a tudo o que a lei pede o certificado: as guias da GNRE, a emissão das notas pela Focus NFe (e as notas de
-// compra da SEFAZ, pela mesma cópia da Focus) e a captura de documentos do Jarvis ERP Core/Escritório ligado. A lista "Onde
+// compra da SEFAZ, pela mesma cópia da Focus) e a captura de documentos do Adevim ERP Core/Escritório ligado. A lista "Onde
 // é usado" mostra a situação de cada um (o servidor manda em usos). Mais o ambiente da GNRE (homologação ou produção).
 // O arquivo .pfx/.p12 e a senha vão direto para a função gnre do servidor (ação certificado_instalar), que abre o
 // certificado, confere a senha, a validade e o CNPJ do emitente e grava os dois no cofre do banco (Supabase Vault); com a
@@ -33,7 +33,7 @@ function selo(d){const c=d.certificado_empresa;
  if(c?.vencido)return '<span class="badge bad">Vencido</span>';
  if(c?.vence_logo)return `<span class="badge warn">Vence em ${c.dias} dia(s)</span>`;
  if(c)return '<span class="badge ok">Instalado</span>';
- if(d.origem==='servidor')return '<span class="badge info">No servidor (equipe Jarvis)</span>';
+ if(d.origem==='servidor')return '<span class="badge info">No servidor (equipe Adevim)</span>';
  return '<span class="badge warn">Não instalado</span>'}
 function dados(c){const campo=(t,v)=>`<div><span class="caption">${t}</span><br><strong>${v}</strong></div>`;
  return `<div class="grid three gc-dados" style="margin-top:12px">${campo('Titular',esc(c.titular||'—'))}${campo('CNPJ',esc(c.cnpj||'—'))}${campo('Emissora',esc(c.emissora||'—'))}${campo('Válido até',`${dBR(c.valido_ate)}${c.dias!=null?` <span class="caption">· ${c.dias<0?`venceu há ${-c.dias} dia(s)`:c.dias===0?'vence hoje':`em ${c.dias} dia(s)`}</span>`:''}`)}${campo('Instalado por',esc(c.instalado_por||'—'))}${campo('Instalado em',dhBR(c.instalado_em))}</div>
@@ -42,7 +42,7 @@ function formulario(d){
  return `<div class="gc-form" style="margin-top:12px"><div class="grid two"><div><label for="gcArq">Arquivo do certificado (.pfx ou .p12)</label><input type="file" id="gcArq" accept=".pfx,.p12,application/x-pkcs12" style="width:100%"></div><div><label for="gcSenha">Senha do certificado</label><input type="password" id="gcSenha" name="gcSenhaCertificado" autocomplete="new-password" data-lpignore="true" data-1p-ignore spellcheck="false" style="width:100%" placeholder="A senha que veio com o A1"></div></div>
  ${FOCUS_EM_ESPERA?'':`<label class="row" style="gap:8px;margin-top:12px;color:var(--text)"><input type="checkbox" class="check" id="gcFocus" checked> Enviar também à Focus NFe, para a emissão das notas e as notas de compra da SEFAZ (substitui o certificado que estiver lá para este CNPJ)</label>`}
  <div class="row wrap" style="margin-top:12px"><button class="primary small" data-gc-instalar ${st.ocupado?'disabled':''}>${icon('shield')} ${d.certificado_empresa?'Instalar o novo certificado':'Instalar'}</button>${st.trocar?'<button class="small quiet" data-gc-cancelar>Cancelar</button>':''}</div>
- <p class="caption">O Jarvis confere a senha, a validade e se o CNPJ do certificado é o do emitente da empresa, e grava o arquivo e a senha no cofre criptografado do servidor. A senha não fica guardada no navegador e o certificado nunca volta para a tela. Precisa da verificação em duas etapas ativa na sua conta (Segurança e integridade).</p></div>`}
+ <p class="caption">O Adevim confere a senha, a validade e se o CNPJ do certificado é o do emitente da empresa, e grava o arquivo e a senha no cofre criptografado do servidor. A senha não fica guardada no navegador e o certificado nunca volta para a tela. Precisa da verificação em duas etapas ativa na sua conta (Segurança e integridade).</p></div>`}
 /** "Onde é usado": cada uso com a situação que o servidor mandou (usos) e, para quem administra, a ação de cada um. */
 function usos(d){const l=(Array.isArray(d.usos)?d.usos:[]).filter(u=>!FOCUS_EM_ESPERA||!usoFocus(u));if(!l.length)return '';const ok=pode(d)&&!st.ocupado;
  const botao=u=>!ok?'':u.acao==='focus'?`<button class="small" data-gc-focus>${icon('upload')} Enviar à Focus NFe</button>`:u.acao==='captura_ligar'?`<button class="small" data-gc-captura="1">${icon('check')} Liberar para a captura</button>`:u.acao==='captura_desligar'?`<button class="small quiet" data-gc-captura="0">Parar de usar na captura</button>`:'';
@@ -62,7 +62,7 @@ function html(d){
  const c=d.certificado_empresa,ok=pode(d),form=ok&&(!c||st.trocar);
  return `<section class="card" id="gnreCert"><div class="row wrap" style="justify-content:space-between"><h3>${TITULO}</h3>${selo(d)}</div>
  <p class="caption">O e-CNPJ A1 da empresa, um só para tudo o que a lei pede o certificado: ${FOCUS_EM_ESPERA?'o envio das guias da GNRE e a captura das notas recebidas.':'o envio das guias da GNRE, a emissão das notas (pela Focus NFe) e a captura das notas recebidas.'}</p>
- ${c?dados(c):d.origem==='servidor'?'<p class="caption" style="margin-top:10px">As guias saem com o certificado gravado no servidor pela equipe Jarvis. Para usar o certificado da própria empresa, instale aqui: ele passa a valer só para esta empresa.</p>':'<p class="caption" style="margin-top:10px">Nenhum certificado instalado. Sem ele, use <b>XML do lote (enviar pelo site)</b> na aba Guias e envie o arquivo pelo site do Portal GNRE.</p>'}
+ ${c?dados(c):d.origem==='servidor'?'<p class="caption" style="margin-top:10px">As guias saem com o certificado gravado no servidor pela equipe Adevim. Para usar o certificado da própria empresa, instale aqui: ele passa a valer só para esta empresa.</p>':'<p class="caption" style="margin-top:10px">Nenhum certificado instalado. Sem ele, use <b>XML do lote (enviar pelo site)</b> na aba Guias e envie o arquivo pelo site do Portal GNRE.</p>'}
  ${c&&ok&&!st.trocar?`<div class="row wrap" style="margin-top:12px"><button class="small" data-gc-trocar>${icon('upload')} Trocar certificado</button><button class="small quiet" data-gc-remover ${st.ocupado?'disabled':''}>${icon('close')} Remover</button></div>`:''}
  ${form?formulario(d):ok?'':'<p class="caption" style="margin-top:10px">Só quem administra a empresa (Equipe e acessos › “Pode administrar a equipe e as configurações”) instala, troca ou remove o certificado.</p>'}
  ${usos(d)}${ambiente(d)}</section>`}

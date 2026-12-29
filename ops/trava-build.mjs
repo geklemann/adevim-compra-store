@@ -5,7 +5,7 @@
 import { execFileSync } from 'node:child_process';
 
 /** Endereços sempre permitidos (desenvolvimento e site da GK). */
-export const HOSTS_GK = Object.freeze(['jaarvis.com.br', 'www.jaarvis.com.br', 'localhost', '127.0.0.1']);
+export const HOSTS_GK = Object.freeze(['jaarvis.com.br', 'www.jaarvis.com.br', 'adevim.com.br', 'www.adevim.com.br', 'localhost', '127.0.0.1']);
 
 /** Os arquivos (relativos a web/) que recebem a trava de endereço, carimbados antes de compactar. */
 export const ARQUIVOS_TRAVA = Object.freeze(['trava-local.js', 'erp.js', 'escritorio/comum/nucleo.js']);

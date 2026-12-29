@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Kit › a tela inicial do Padrão Jarvis 2 (17/12/2026; pedido do dono: "aplicar todas as prévias"), no jeito do Jarvis
-// Normas e da Central de comando do Jarvis Reforma: o alto centralizado (o título com o número que importa em destaque,
+// Kit › a tela inicial do Padrão Adevim 2 (17/12/2026; pedido do dono: "aplicar todas as prévias"), no jeito do Adevim
+// Normas e da Central de comando do Adevim Reforma: o alto centralizado (o título com o número que importa em destaque,
 // a busca grande com os exemplos e o atalho do que mais pesa, a linha das pílulas), os quatro cartões com gráfico e o
 // "Agora, nesta ordem" com a caixinha de feito hoje. Cada app (Economia, MEI, Pessoas, Segurança, ERP Core,
 // Escritório) monta os dados dele e desenha com estas peças, nas cores dele (os tokens --jv-* do kit/tela.css).
@@ -233,7 +233,7 @@ export function marcarFeita({ app, empresaId, armazem = armazemPadrao(), agora =
  * caixinha de feito hoje e a barra de progresso; o que foi marcado desce riscado, com a hora.
  */
 export function htmlAgoraLista(acoes = [], feitas = {}, { carregando = false, vazio = 'Nada pede a sua atenção agora. Quando algo pedir ação, aparece aqui.', todas = '' } = {}) {
-  const cab = (n, total) => `<div class="jv-ini-cab"><h3>${ic('raio')} Agora, nesta ordem</h3>${todas ? `<a href="${esc(todas)}">Todas ${ic('seta')}</a>` : `<span>${total ? `${n} de ${total} feita${total === 1 ? '' : 's'} hoje` : 'o Jarvis ordena pelo que pesa mais'}</span>`}</div>
+  const cab = (n, total) => `<div class="jv-ini-cab"><h3>${ic('raio')} Agora, nesta ordem</h3>${todas ? `<a href="${esc(todas)}">Todas ${ic('seta')}</a>` : `<span>${total ? `${n} de ${total} feita${total === 1 ? '' : 's'} hoje` : 'o Adevim ordena pelo que pesa mais'}</span>`}</div>
     ${total ? `<div class="jv-ini-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n}" aria-label="Feitas hoje"><i style="width:${Math.round((100 * n) / total)}%"></i></div>` : ''}`;
   if (carregando) return `<section class="jv-ini-bloco jv-ini-agora" data-agora data-ini-agora aria-busy="true">${cab(0, 0)}<div class="jv-ini-esq-c"><i></i><i></i><i></i></div></section>`;
   const abertas = acoes.filter((a) => a && !feitas[a.id]);

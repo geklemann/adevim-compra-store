@@ -127,6 +127,6 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-nf-o
   case 'cep':{const c=dig(nf.dest.cep);if(c.length!==8)return toast('CEP com 8 dígitos.');try{const r=await fetch(`https://viacep.com.br/ws/${c}/json/`).then(r=>r.json());if(r.erro)throw Error('CEP não encontrado.');Object.assign(nf.dest,{logradouro:r.logradouro||nf.dest.logradouro,bairro:r.bairro||nf.dest.bairro,municipio:r.localidade,uf:r.uf,complemento:nf.dest.complemento||r.complemento||''});render()}catch(x){toast(x.message||'Não consegui buscar o CEP.')}break}}});
 document.addEventListener('click',async e=>{const b=e.target.closest('.modalback [data-nf-consultar]');if(!b)return;e.stopImmediatePropagation();b.disabled=true;const ref=b.dataset.nfConsultar;try{const r=await fn('fiscal_consultar',{ref});toast(`${STATUS[r.status]?.[0]||r.status}${r.mensagem?' · '+r.mensagem:''}`)}catch(x){toast(x.message)}closeModal();nf.notas=null;await carregar();detalhe(ref)},true);
 addPage('nfemitir','nfe','Emitir NF-e',emitirView,'Nota avulsa ou de um pedido: destinatário, produtos, pagamento, cálculo dos impostos, prévia do DANFE e emissão.','',()=>{});
-addPage('nfnotas','receipt','Notas emitidas',notasView,'Todas as NF-e emitidas pelo Jarvis: situação na SEFAZ, DANFE, XML, cancelamento e carta de correção.','',()=>{});
+addPage('nfnotas','receipt','Notas emitidas',notasView,'Todas as NF-e emitidas pelo Adevim: situação na SEFAZ, DANFE, XML, cancelamento e carta de correção.','',()=>{});
 window.NotaFiscal={carregar};
 })();

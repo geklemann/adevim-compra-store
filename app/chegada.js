@@ -86,7 +86,7 @@ function view(){const cod=codigoDoDia();if(st.codigo!==cod){st.codigo=cod;st.lin
     <span class="chg-lq">+${nf(m.quantidade,3)}</span><span class="chg-lst"><span class="badge ${tom}" ${m.bling_erro?`title="${esc(m.bling_erro)}"`:''}>${esc(tx)}</span>${m.saldo_apos!=null&&!m.desfeita?`<small>saldo depois: ${nf(m.saldo_apos,3)}</small>`:''}${m.bling_status==='erro'&&!m.desfeita?`<small class="red">${esc(String(m.bling_erro||'').slice(0,90))}</small>`:''}</span></li>`}).join('')}</ol>`
    :'<div class="empty">Nada lançado nesta chegada ainda. Bipe o primeiro produto.</div>'}
  </section></div>
- <p class="caption">Cada entrada fica em Movimentos de estoque (motivo “Chegada no galpão”, documento ${esc(st.codigo)}) e vai para o Bling na hora; se o Bling não responder, o Jarvis reenvia sozinho. Os marketplaces recebem o saldo novo pela integração do próprio Bling.</p></div>`}
+ <p class="caption">Cada entrada fica em Movimentos de estoque (motivo “Chegada no galpão”, documento ${esc(st.codigo)}) e vai para o Bling na hora; se o Bling não responder, o Adevim reenvia sozinho. Os marketplaces recebem o saldo novo pela integração do próprio Bling.</p></div>`}
 function bind(){if(page!=='chegada')return;const alvo=st.sel?$('#chgQtd'):$('#chgBusca');if(alvo&&!document.querySelector('.modalback')&&!st.enviando)setTimeout(()=>alvo.focus(),30)}
 
 // ─── Ações ───
@@ -104,7 +104,7 @@ async function darEntrada(){if(st.enviando||!podeLancar())return;const p=prod(st
  try{if(nuvem()){const r=await window.Kardex.registrar([{id,sku:p.id,operacao:'E',quantidade:q,motivo:'chegada',origem:'manual',referencia:st.codigo,documento:st.codigo,deposito:dep||null}],{recarregar:false});
    const d=(r.detalhes||[]).find(x=>x.id===id);if(d?.ok&&d.saldo!=null)p.saldo=d.saldo;
    audit('Chegada no galpão',`${p.id} · +${q} · ${st.codigo}${d?.ok?' · enviado ao Bling':' · a enviar ao Bling'}`);
-   toast(d?.ok?`Entrada de ${nf(q,3)} un. no Bling.${d.saldo!=null?` Saldo agora: ${nf(d.saldo,3)}.`:''}`:r.falha?`Entrada registrada; o envio ao Bling falhou (${r.falha}) — o Jarvis tenta de novo sozinho.`:d?.erro?`Entrada registrada, mas o Bling recusou: ${d.erro}`:'Entrada registrada.');
+   toast(d?.ok?`Entrada de ${nf(q,3)} un. no Bling.${d.saldo!=null?` Saldo agora: ${nf(d.saldo,3)}.`:''}`:r.falha?`Entrada registrada; o envio ao Bling falhou (${r.falha}) — o Adevim tenta de novo sozinho.`:d?.erro?`Entrada registrada, mas o Bling recusou: ${d.erro}`:'Entrada registrada.');
    st.sel='';st.qtd='';st.nonce='';await carregar()}
   else{const L=st.linhas||[];if(!L.some(m=>m.id===id)){p.saldo=Number(p.saldo||0)+q;L.push({id,sku:p.id,operacao:'E',quantidade:q,motivo:'chegada',referencia:st.codigo,bling_status:'nao_enviar',saldo_apos:p.saldo,created_at:new Date().toISOString()});st.linhas=L;gravarLocal(L)}
    audit('Chegada no galpão',`${p.id} · +${q} · ${st.codigo} · só neste navegador`);toast(`Entrada de ${nf(q,3)} un. registrada neste navegador.`);st.sel='';st.qtd='';st.nonce=''}}
@@ -114,7 +114,7 @@ async function desfazer(){const u=resumo(st.linhas).ultima;if(!u||st.enviando)re
  st.confDesfazer=false;st.enviando=true;render();const p=prod(u.sku);
  try{if(nuvem()){const id=`est:${u.id}`,r=await window.Kardex.registrar([{id,sku:u.sku,operacao:'S',quantidade:u.quantidade,motivo:'estorno',origem:'manual',referencia:st.codigo,documento:`Estorno de: Chegada no galpão · ${st.codigo}`,deposito:u.deposito||null}],{recarregar:false});
    const d=(r.detalhes||[]).find(x=>x.id===id);if(d?.ok&&d.saldo!=null&&p)p.saldo=d.saldo;
-   audit('Estorno de chegada no galpão',`${u.sku} · −${u.quantidade} · ${st.codigo}`);toast(d?.ok?'Última entrada desfeita no Bling.':'Estorno registrado; o Jarvis envia ao Bling.');await carregar()}
+   audit('Estorno de chegada no galpão',`${u.sku} · −${u.quantidade} · ${st.codigo}`);toast(d?.ok?'Última entrada desfeita no Bling.':'Estorno registrado; o Adevim envia ao Bling.');await carregar()}
   else{const L=(st.linhas||[]);L.push({id:`est:${u.id}`,sku:u.sku,operacao:'S',quantidade:u.quantidade,motivo:'estorno',referencia:st.codigo,bling_status:'nao_enviar',created_at:new Date().toISOString()});if(p)p.saldo=Number(p.saldo||0)-Number(u.quantidade||0);gravarLocal(L);audit('Estorno de chegada no galpão',`${u.sku} · −${u.quantidade} · ${st.codigo} · só neste navegador`);toast('Última entrada desfeita.')}}
  catch(e){toast(e.message||String(e))}
  finally{st.enviando=false;window.Estoque?.recalc?.();if(page==='chegada')render()}}

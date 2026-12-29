@@ -94,7 +94,7 @@ function paintMsg(){const el=document.querySelector('#rzMsg');if(el)el.textConte
 function paint(){const el=document.querySelector('#rzBody');if(!el||!st)return;el.innerHTML=corpo();if(st.fase==='ajuste')paintTabela()}
 function corpo(){const s=st;const lendo=s.fase==='lendo';
  if(s.fase==='gravando'||s.fase==='pronto')return gravandoHtml();
- return `<div class="notice">O razão do escritório costuma vir <strong>em blocos</strong>: a conta numa linha e os lançamentos embaixo, com o cabeçalho de cada página repetido. O Jarvis transforma em <strong>uma linha por lançamento</strong> (conta, data, número, histórico, contrapartida, centro, débito, crédito e saldo), confere conta por conta e com o balancete do mês e só grava quando você confirmar.</div>
+ return `<div class="notice">O razão do escritório costuma vir <strong>em blocos</strong>: a conta numa linha e os lançamentos embaixo, com o cabeçalho de cada página repetido. O Adevim transforma em <strong>uma linha por lançamento</strong> (conta, data, número, histórico, contrapartida, centro, débito, crédito e saldo), confere conta por conta e com o balancete do mês e só grava quando você confirmar.</div>
  <label class="dropzone" for="rzArq" style="margin:8px 0 10px;padding:${s.nome?'14px':'22px'}">${icon('upload')}<h3>${s.nome?esc(s.nome):'Selecione o arquivo do razão'}</h3><p class="caption">.xlsx · .xls · .ods · .csv · .txt · .pdf com texto</p><input type="file" id="rzArq" data-rz-arq accept=".xlsx,.xls,.ods,.xlsm,.csv,.tsv,.txt,.pdf" style="margin-top:10px;width:100%"></label>
  <p class="caption" id="rzMsg" role="status">${esc(s.msg)}</p>
  ${s.total&&!lendo?ajusteHtml():''}${lendo?'<div class="empty">Lendo e transformando… a página continua livre.</div>':''}
@@ -283,7 +283,7 @@ async function exportar(tipo){const R=periodo(),com=R.filter(k=>info(k).carga),i
    const trab=async()=>{while(prox<pags){const i=prox++;const {data,error}=await consulta(ids,f).range(i*1000,i*1000+999);if(error)throw error;res[i]=data||[]}};
    await Promise.all(Array.from({length:Math.min(4,pags)},trab));L=res.flat()}
   const varios=R.length>1,cab=[...(varios?['Mês']:[]),'Conta (reduzido)','Classificação','Nome da conta','Data','Número','Histórico','Contrapartida','Classificação da contrapartida','Centro de custo','Débito','Crédito','Saldo','Linha no arquivo'];
-  const nome=`Jarvis - Razão - ${varios?`${mesRot(R[0])} a ${mesRot(R.at(-1))}`:mesRot(R[0])}${f.conta?' - conta '+f.conta:''}`.replace(/[\\/:*?"<>|]+/g,'-');
+  const nome=`Adevim - Razão - ${varios?`${mesRot(R[0])} a ${mesRot(R.at(-1))}`:mesRot(R[0])}${f.conta?' - conta '+f.conta:''}`.replace(/[\\/:*?"<>|]+/g,'-');
   if(tipo==='xlsx'){if(!window.XLSX)throw Error('A biblioteca do Excel não carregou. Recarregue a página.');
    const aoa=[cab,...L.map(l=>[...(varios?[mesRot(l.competencia||'')]:[]),l.conta,l.classificacao||'',l.conta_nome||'',l.data?new Date(l.data+'T12:00:00Z'):'',l.numero||'',l.historico||'',l.contrapartida||'',l.contrapartida_classificacao||'',l.centro||'',Number(l.debito)||0,Number(l.credito)||0,l.saldo==null?'':Number(l.saldo),l.linha_origem||''])];
    const ws=XLSX.utils.aoa_to_sheet(aoa,{cellDates:true,dateNF:'dd/mm/yyyy'});ws['!cols']=[...(varios?[12]:[]),10,16,30,11,10,50,12,16,14,14,14,14,10].map(w=>({wch:w}));

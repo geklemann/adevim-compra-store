@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// O conforto de uso no Jarvis E-Commerce (27/12/2026, pedido do dono: o que os outros apps ganharam na leva 4 da evolução,
+// O conforto de uso no Adevim E-Commerce (27/12/2026, pedido do dono: o que os outros apps ganharam na leva 4 da evolução,
 // aqui na estrutura clássica dele): a tela compacta, o modo apresentação, as telas recentes (Ctrl+E), o "continuar de onde
 // parou" e a tela dividida. Só apresentação e navegação: nenhum dado passa por aqui, e a tela que a pessoa não vê não
 // aparece. Guarda por pessoa no navegador; no site da GK, também na conta dela (padrao-loja-gk.js › prefs), para valer nos
@@ -61,7 +61,7 @@ function alinhar(){const l=lado();if(!l)return;const f=[...doc.querySelectorAll(
 function dividir(id){if(!cabe()){toast(!larga()?'A tela dividida precisa de uma janela mais larga.':'A tela dividida precisa da empresa na nuvem.');return}
  id=vejo(id)?id:recentes().find(x=>x!==page)||inicio();const q=lado()?.querySelector('iframe');if(q){try{q.contentWindow.ConfortoLoja.ir(id);return}catch{/* ainda carregando: abre de novo */}fecharLado()}
  const s=doc.createElement('section');s.className='conf-lado';s.setAttribute('aria-label','Segunda tela');
- s.innerHTML='<div class="conf-cab"><b>Ao lado</b><button type="button" class="small" data-conf="principal">Abrir na principal</button><button type="button" class="quiet small" data-conf="fechar-lado" aria-label="Fechar a segunda tela">✕</button></div><iframe title="Segunda tela do Jarvis" data-jarvis-lado="1"></iframe>';
+ s.innerHTML='<div class="conf-cab"><b>Ao lado</b><button type="button" class="small" data-conf="principal">Abrir na principal</button><button type="button" class="quiet small" data-conf="fechar-lado" aria-label="Fechar a segunda tela">✕</button></div><iframe title="Segunda tela do Adevim" data-jarvis-lado="1"></iframe>';
  try{sessionStorage.setItem('jarvis_manter_tela','1')}catch{/* abre no início */} // o cloud.js fica na tela do endereço
  s.querySelector('iframe').src=`${location.pathname}${location.search}#${encodeURIComponent(id)}`;doc.body.append(s);doc.body.classList.add('conf-dividida');alinhar()}
 function ir(id){if(vejo(id))navigate(id)}

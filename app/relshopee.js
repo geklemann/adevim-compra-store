@@ -64,7 +64,7 @@ function resumo(tipo,L){const porMes={};for(const l of L){const k=mesDe(tipo,l);
 
 const nomeArq=(tipo,r,ext,k)=>`${platDe(tipo)==='ml'?'mercadolivre':'shopee'}-${tipo.replace(/^(ml|mp)_/,'')}-${k?k:`${r.de}-a-${r.ate}`}.${ext}`;
 function excel(tipo,k){const r=st.res[tipo],X=window.XLSX;if(!X)return toast('A biblioteca do Excel não carregou. Recarregue a página.');
- const z=resumo(tipo,r.linhas),wb=X.utils.book_new();wb.Props={Title:`${PLAT[platDe(tipo)].nome} · ${TIPOS[tipo].t}`,Author:'Jarvis',CreatedDate:new Date()};
+ const z=resumo(tipo,r.linhas),wb=X.utils.book_new();wb.Props={Title:`${PLAT[platDe(tipo)].nome} · ${TIPOS[tipo].t}`,Author:'Adevim',CreatedDate:new Date()};
  const meses=k?[k]:z.meses;
  if(!k){const cab=[[`${PLAT[platDe(tipo)].nome} · ${TIPOS[tipo].menu}`],[`Período: ${dBR(r.de)} a ${dBR(r.ate)}`],[`Buscado em ${new Date(r.fim||Date.now()).toLocaleString('pt-BR')}`],[],['Mês',...z.colMes]];
   const ws=X.utils.aoa_to_sheet([...cab,...meses.map(m=>[mesNome(m),...z.linhaMes(m).map(v=>Math.round(v*100)/100)])]);
@@ -75,7 +75,7 @@ function csv(tipo){const r=st.res[tipo],L=r.linhas;if(!L.length)return;const col
  download(nomeArq(tipo,r,'csv'),'﻿'+[cols.map(q).join(';'),...L.map(l=>cols.map(c=>q(l[c])).join(';'))].join('\r\n'))}
 
 function cartao(tipo){const T=TIPOS[tipo],r=st.res[tipo],rod=st.rodando===tipo;let corpo='';
- if(rod)corpo=`<div class="rsh-prog"><div class="bar"><i style="width:${Math.round((r.prog||0)*100)}%;background:var(--accent)"></i></div><span class="caption">${nf(r.linhas.length)} linha(s) até agora · ${Math.round((r.prog||0)*100)}% do período. Pode continuar usando o Jarvis nesta aba.</span></div>`;
+ if(rod)corpo=`<div class="rsh-prog"><div class="bar"><i style="width:${Math.round((r.prog||0)*100)}%;background:var(--accent)"></i></div><span class="caption">${nf(r.linhas.length)} linha(s) até agora · ${Math.round((r.prog||0)*100)}% do período. Pode continuar usando o Adevim nesta aba.</span></div>`;
  else if(r?.erro)corpo=`<div class="notice" style="margin:12px 0 0"><b>Não foi possível buscar.</b> ${esc(r.erro)}${r.linhas.length?` (${nf(r.linhas.length)} linha(s) chegaram antes do erro)`:''}</div>`;
  else if(r){const z=resumo(tipo,r.linhas);
   corpo=`<div class="rsh-kpis">${z.kpis.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
@@ -96,7 +96,7 @@ function cartaoPendente(pl){const p=st.pend[pl],ml=pl==='ml';let corpo='';
 
 function view(){if(!window.Cloud?.ws)return '<div class="empty">Entre na conta para usar os relatórios.</div>';
  const atalhos=(()=>{const [a,m]=hojeISO().split('-').map(Number),l=[];for(let i=1;i<=6;i++){const d=new Date(Date.UTC(a,m-1-i,1)),f=new Date(Date.UTC(a,m-i,0));l.push([d.toISOString().slice(0,10),f.toISOString().slice(0,10),mesNome(d.toISOString().slice(0,7))])}return l.reverse()})();
- return `<div class="notice"><b>Para o escritório de contabilidade.</b> Os relatórios de cada marketplace, buscados direto na plataforma na hora da consulta. Nada é alterado. Períodos de vários meses levam alguns minutos; o Excel sai com uma aba por mês. A composição do saldo a receber de cada plataforma, montada com os dados do Jarvis, fica em <button class="small quiet" data-nav="saldosreceber">Saldos a receber por plataforma</button></div>
+ return `<div class="notice"><b>Para o escritório de contabilidade.</b> Os relatórios de cada marketplace, buscados direto na plataforma na hora da consulta. Nada é alterado. Períodos de vários meses levam alguns minutos; o Excel sai com uma aba por mês. A composição do saldo a receber de cada plataforma, montada com os dados do Adevim, fica em <button class="small quiet" data-nav="saldosreceber">Saldos a receber por plataforma</button></div>
  <div class="segtabs rsh-plat">${Object.entries(PLAT).map(([k,p])=>`<button class="${st.plat===k?'on':''}" data-rsh-plat="${k}">${p.nome}</button>`).join('')}</div>
  <div class="card rsh-periodo"><div class="row wrap"><label class="rsh-l">De<input type="date" data-rsh-de value="${st.de}"></label><label class="rsh-l">Até<input type="date" data-rsh-ate value="${st.ate}"></label>
   <div class="segtabs rsh-atalhos">${atalhos.map(([d,f,n])=>`<button class="${st.de===d&&st.ate===f?'on':''}" data-rsh-per="${d}|${f}">${n}</button>`).join('')}</div></div></div>

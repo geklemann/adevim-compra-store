@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// Filtro por coluna, como no Excel, em QUALQUER tabela da tela: o Jarvis põe um ▾ no cabeçalho de cada coluna das
+// Filtro por coluna, como no Excel, em QUALQUER tabela da tela: o Adevim põe um ▾ no cabeçalho de cada coluna das
 // tabelas com 3 linhas ou mais. O painel lista os valores da coluna (já filtrada pelas outras colunas) com a
 // quantidade, pesquisa e "selecionar tudo". As linhas que não passam ficam escondidas: o "marcar todas" (selecao.js)
 // e a exportação para Excel (exportar.js) levam só o que está à vista, e uma linha marcada que some pelo filtro é
@@ -16,7 +16,7 @@ let aberto=null,busca='',tmp=new Set(),vals=[],vis=[];// aberto: {k, col}
 const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const pg=()=>{try{return typeof page!=='undefined'?page:''}catch{return ''}};
 const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// Texto do cabeçalho sem os botões e caixas que o Jarvis pôs nele.
+// Texto do cabeçalho sem os botões e caixas que o Adevim pôs nele.
 function rotulo(th){const c=th.cloneNode(true);c.querySelectorAll('.xfbtn,.gfbtn,input,button').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()}
 // Valor da célula: a primeira linha de texto (nome do produto, data, valor), como a pessoa lê.
 // O texto é lido da estrutura da célula (e não do que está desenhado): linha escondida pelo filtro lê igual à visível.

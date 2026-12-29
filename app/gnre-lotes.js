@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// Fiscal › DIFAL e GNRE › Lotes importados: as guias GNRE geradas FORA do Jarvis (TXT de pagamento do Portal GNRE, PDFs
+// Fiscal › DIFAL e GNRE › Lotes importados: as guias GNRE geradas FORA do Adevim (TXT de pagamento do Portal GNRE, PDFs
 // DARE-SP, PDF consolidado do Bling) entram com pré-visualização e conferência, viram lote e, cada guia, um título no
 // contas a pagar. Daqui sai a remessa agrupada para o Itaú SISPAG (por emissor/filial, com a conta Itaú dele), o Excel
 // sintético/analítico e o acompanhamento por filial, UF e período. Pagar a guia é pagar o título: o retorno do banco
@@ -29,7 +29,7 @@ async function carregar(){if(st.carregando||!window.Cloud?.client)return;st.carr
  catch(e){st.erro=e.message||String(e);st.dados={lotes:[],guias:[],remessas:[],rl:[],contas:[],rg:[],canc:{chaves:new Set(),guias:new Set()}}}
  finally{st.carregando=false;render()}}
 // Notas canceladas no Bling (16/12/2026, pedido do dono: uma guia de nota cancelada foi para o lote do banco): a guia do
-// lote é de nota cancelada pela chave da NF-e (a do TXT) ou pela guia do Jarvis (guia_jarvis = difal_notas.guia_id).
+// lote é de nota cancelada pela chave da NF-e (a do TXT) ou pela guia do Adevim (guia_jarvis = difal_notas.guia_id).
 // Pendente, mostra "Nota cancelada · não pague" e não vai à remessa (o banco também recusa: 20261231438000).
 async function canceladas(){const out={chaves:new Set(),guias:new Set()};try{const desde=new Date(Date.now()-180*864e5).toISOString().slice(0,10);
  const {data,error}=await window.Cloud.client.from('difal_notas').select('chave,guia_id').eq('workspace_id',window.Cloud.ws).eq('situacao','cancelada').gte('emissao',desde).limit(5000);
@@ -233,9 +233,9 @@ const contasItau=()=>(db.bankAccounts||[]).filter(a=>a.ativo!==false&&a.tipo!=='
 function contasView(m){const C=st.dados.contas,em=new Map();for(const l of m.lotes)if(!em.has(l.cnpj))em.set(l.cnpj,l.razao);
  const f=st.conta||{cnpj:'',nome:'',agencia:'',conta:'',dac:'',contaId:'',digitou:false},bancos=contasItau();
  const opc=[...em.entries()].map(([c,r])=>`<option value="${c}" ${f.cnpj===c?'selected':''}>${esc(r)} · ${cnpjFmt(c)}</option>`).join('')+(f.cnpj&&!em.has(f.cnpj)?`<option value="${f.cnpj}" selected>${cnpjFmt(f.cnpj)} (já configurado)</option>`:'');
- return `<div class="grid two"><section class="card"><h3>${C.some(c=>c.cnpj_emitente===f.cnpj)?'Editar':'Cadastrar'} conta do emissor</h3><p class="caption">Escolha o mesmo CNPJ emitente que aparece no lote. Ao gerar o .rem, o Jarvis debita essa conta Itaú (uma por filial/emissor).</p>
+ return `<div class="grid two"><section class="card"><h3>${C.some(c=>c.cnpj_emitente===f.cnpj)?'Editar':'Cadastrar'} conta do emissor</h3><p class="caption">Escolha o mesmo CNPJ emitente que aparece no lote. Ao gerar o .rem, o Adevim debita essa conta Itaú (uma por filial/emissor).</p>
  <label for="glCe">Emissor (CNPJ do lote)</label><select id="glCe" data-gl-c="cnpj"><option value="">Selecione…</option>${opc}</select>
- <label for="glCb">Conta bancária do Jarvis (Itaú)</label><select id="glCb" data-gl-c="contaId"><option value="">${bancos.length?'Escolha para preencher agência e conta':'Nenhuma conta do Itaú (banco 341) em Contas bancárias'}</option>${bancos.map(a=>`<option value="${esc(a.id)}" ${f.contaId===a.id?'selected':''}>${esc(a.nome)} · ag ${esc(a.agencia||'—')} · cc ${esc(a.conta||'—')}</option>`).join('')}</select>
+ <label for="glCb">Conta bancária do Adevim (Itaú)</label><select id="glCb" data-gl-c="contaId"><option value="">${bancos.length?'Escolha para preencher agência e conta':'Nenhuma conta do Itaú (banco 341) em Contas bancárias'}</option>${bancos.map(a=>`<option value="${esc(a.id)}" ${f.contaId===a.id?'selected':''}>${esc(a.nome)} · ag ${esc(a.agencia||'—')} · cc ${esc(a.conta||'—')}</option>`).join('')}</select>
  <label for="glCn">Nome no arquivo (até 30)</label><input id="glCn" data-gl-c="nome" maxlength="30" value="${esc(f.nome)}">
  <div class="row" style="gap:8px"><div><label for="glCa">Agência</label><input id="glCa" data-gl-c="agencia" maxlength="5" inputmode="numeric" value="${esc(f.agencia)}" style="width:90px"></div><div style="flex:1"><label for="glCc">Conta corrente</label><input id="glCc" data-gl-c="conta" maxlength="12" inputmode="numeric" value="${esc(f.conta)}"></div><div><label for="glCd">DAC</label><input id="glCd" data-gl-c="dac" maxlength="1" inputmode="numeric" value="${esc(f.dac)}" style="width:60px"></div></div>
  <div class="row" style="gap:8px;margin-top:10px"><button class="primary" data-gl-csalvar ${pode()?'':'disabled'}>Salvar</button><button class="quiet" data-gl-climpar>Limpar</button></div></section>
@@ -248,7 +248,7 @@ function view(){if(!window.Cloud?.client)return '<div class="empty">Os lotes imp
  if(!st.dados){carregar();return '<div class="empty">Carregando lotes…</div>'}
  const m=modelo(),A=[['acomp','Acompanhamento'],['lotes',`Lotes (${m.lotes.filter(l=>!l.cancelado).length})`],['importar','Importar'],['remessas','Remessas'],['contas','Conta Itaú por emissor']];
  const corpo=st.sub==='lotes'&&st.lote?loteView(m):({acomp:acompView,lotes:lotesView,importar:importarView,remessas:remessasView,contas:contasView}[st.sub]||acompView)(m);
- return `<div class="gl"><div class="row gl-topo" style="gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px"><div class="segtabs small">${A.map(([k,t])=>`<button class="${st.sub===k?'active':''}" data-gl-sub="${k}">${t}</button>`).join('')}</div><div style="flex:1"></div><span class="caption">Guias geradas fora do Jarvis (Portal GNRE, DARE-SP, Bling)</span></div>
+ return `<div class="gl"><div class="row gl-topo" style="gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px"><div class="segtabs small">${A.map(([k,t])=>`<button class="${st.sub===k?'active':''}" data-gl-sub="${k}">${t}</button>`).join('')}</div><div style="flex:1"></div><span class="caption">Guias geradas fora do Adevim (Portal GNRE, DARE-SP, Bling)</span></div>
  ${st.erro?`<div class="notice red">Não foi possível ler os lotes: ${esc(st.erro)}</div>`:''}${corpo}</div>`}
 
 // ─── Eventos ───

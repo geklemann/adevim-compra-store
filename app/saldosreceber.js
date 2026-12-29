@@ -132,19 +132,19 @@ async function consultar(g){const c=CONF[g];if(conf[g]?.carregando)return;
  redesenhar()}
 function cartaoConf(g,pos){const c=CONF[g],q=conf[g],inf=q&&!q.carregando&&!q.erro?q.informado:null,x=M.conferencia({pos,grupo:g,informado:inf,dias:ui.dias});
  let topo;
- if(demo())topo=`<div class="notice sr-not"><b>Demonstração.</b> Com a conta conectada, "Consultar agora" pergunta à ${g==='Shopee'?'Shopee':'Mercado Pago'} o saldo ${g==='Shopee'?'pendente':'a liberar'} neste momento e mostra aqui: saldo do Jarvis × saldo informado × diferença, com as causas prováveis abaixo. Na Loja Modelo nada é consultado.</div>`;
+ if(demo())topo=`<div class="notice sr-not"><b>Demonstração.</b> Com a conta conectada, "Consultar agora" pergunta à ${g==='Shopee'?'Shopee':'Mercado Pago'} o saldo ${g==='Shopee'?'pendente':'a liberar'} neste momento e mostra aqui: saldo do Adevim × saldo informado × diferença, com as causas prováveis abaixo. Na Loja Modelo nada é consultado.</div>`;
  else if(q?.carregando)topo='<p class="caption">Consultando…</p>';
- else if(q?.erro)topo=`<div class="notice sr-not">Não foi possível consultar (${esc(q.erro)}). Confira o valor ${esc(c.onde)} e compare com o saldo do Jarvis abaixo.</div>`;
+ else if(q?.erro)topo=`<div class="notice sr-not">Não foi possível consultar (${esc(q.erro)}). Confira o valor ${esc(c.onde)} e compare com o saldo do Adevim abaixo.</div>`;
  else if(q&&inf==null)topo='<div class="notice sr-not">A consulta voltou sem o valor esperado. Veja os valores no relatório Marketplace para contabilidade.</div>';
  else topo='';
  return `<section class="card sr-card ${g==='Shopee'?'sr-shopee':''}"><div class="cardhead"><div><h2>${esc(c.titulo)}</h2><p class="caption">${esc(c.onde)}</p></div><button class="small primary" data-sr-consultar="${esc(g)}" ${demo()||!podeConsultar()||q?.carregando?'disabled':''}>${icon('arrow')} Consultar agora</button></div>
  ${topo}
- <div class="sr-conf"><div><small>Saldo do Jarvis hoje</small><b>${R(x.jarvis)}</b></div><div><small>Informado pela plataforma</small><b>${inf==null?'—':R(inf)}</b>${q?.em?`<small>${q.em.toLocaleString('pt-BR')}</small>`:''}</div><div><small>Diferença (Jarvis − plataforma)</small><b class="${x.diferenca&&Math.abs(x.diferenca)>=0.01?'red':''}">${x.diferenca==null?'—':R(x.diferenca)}</b></div></div>
- <h3 class="sr-h3">Causas prováveis de diferença</h3>${x.causas.length?`<ul class="sr-causas">${x.causas.map(k=>`<li><b>${R(k.valor)}</b> ${esc(k.texto)}</li>`).join('')}</ul>`:'<p class="caption">Nada fora do comum no Jarvis: pedidos em dia, sem liberação solta e sem pedido em trânsito.</p>'}
- <p class="caption">${esc(c.nota)} O saldo do Jarvis é o da posição de hoje (pedidos − liberações sem vínculo).</p></section>`}
+ <div class="sr-conf"><div><small>Saldo do Adevim hoje</small><b>${R(x.jarvis)}</b></div><div><small>Informado pela plataforma</small><b>${inf==null?'—':R(inf)}</b>${q?.em?`<small>${q.em.toLocaleString('pt-BR')}</small>`:''}</div><div><small>Diferença (Adevim − plataforma)</small><b class="${x.diferenca&&Math.abs(x.diferenca)>=0.01?'red':''}">${x.diferenca==null?'—':R(x.diferenca)}</b></div></div>
+ <h3 class="sr-h3">Causas prováveis de diferença</h3>${x.causas.length?`<ul class="sr-causas">${x.causas.map(k=>`<li><b>${R(k.valor)}</b> ${esc(k.texto)}</li>`).join('')}</ul>`:'<p class="caption">Nada fora do comum no Adevim: pedidos em dia, sem liberação solta e sem pedido em trânsito.</p>'}
+ <p class="caption">${esc(c.nota)} O saldo do Adevim é o da posição de hoje (pedidos − liberações sem vínculo).</p></section>`}
 function abaConferencia(D){const pos=M.posicao({orders:db.orders||[],receipts:db.receipts||[],data:hoje()});
  const gs=['Shopee','Mercado Livre'].filter(g=>!ui.plat||ui.plat===g);
- return `<div class="notice">Compara o saldo a receber do Jarvis com o que a plataforma informa agora. ${podeConsultar()||demo()?'':'A consulta precisa da conta conectada e de perfil com acesso aos relatórios dos marketplaces.'}
+ return `<div class="notice">Compara o saldo a receber do Adevim com o que a plataforma informa agora. ${podeConsultar()||demo()?'':'A consulta precisa da conta conectada e de perfil com acesso aos relatórios dos marketplaces.'}
  <label class="sr-l sr-dias">Pedido "sem liberação" depois de<input type="number" min="1" max="365" value="${ui.dias}" data-sr-dias> dias</label></div>
  ${gs.length?`<div class="grid two sr-grid">${gs.map(g=>cartaoConf(g,pos)).join('')}</div>`:'<div class="empty">A conferência existe para a Shopee e o Mercado Pago. Escolha "Todas" ou uma delas no filtro.</div>'}`}
 
@@ -175,16 +175,16 @@ function bind(){if(ui.aba==='composicao'||ui.imprimir)desenhar()}
 function excel(){const X=window.XLSX;if(!X)return toast('A biblioteca do Excel não carregou. Recarregue a página.');
  const D=dados(),data=dataPos(),pos=M.posicao({...D.base,data}),wb=X.utils.book_new(),emp=window.Cloud?.wsName||'',agora=new Date().toLocaleString('pt-BR');
  const dt=s=>s?new Date(s+'T12:00:00Z'):null,n=v=>M.r2(v),filtro=[ui.plat?M.nomeGrupo(ui.plat):'Todas as plataformas',ui.conta].filter(Boolean).join(' · ');
- wb.Props={Title:'Saldos a receber por plataforma',Author:'Jarvis',CreatedDate:new Date()};
+ wb.Props={Title:'Saldos a receber por plataforma',Author:'Adevim',CreatedDate:new Date()};
  const folha=(linhas,cab,larg,moeda,datas)=>{const ws=X.utils.aoa_to_sheet(linhas,{cellDates:true});const rg=X.utils.decode_range(ws['!ref']);
   for(let r=cab;r<=rg.e.r;r++)for(let c=0;c<=rg.e.c;c++){const cel=ws[X.utils.encode_cell({r,c})];if(!cel)continue;if(cel.t==='n'&&moeda.includes(c))cel.z='#,##0.00;-#,##0.00';if(datas.includes(c)&&cel.t==='d')cel.z='dd/mm/yyyy'}
   ws['!cols']=larg.map(w=>({wch:w}));return ws};
  const cols=['inicial',...COLS,'final'],cabC=['Plataforma','Período','De','Até',...cols.map(c=>M.ROTULOS[c])];
- const L=[['Saldos a receber por plataforma · composição (roll-forward)'],[[emp,filtro].filter(Boolean).join(' · ')],[`Período: ${dBR(D.de)} a ${dBR(D.ate)} · quebra por ${ui.quebra==='mes'?'mês':ui.quebra}`],['Cada coluna é o efeito no saldo (positivo aumenta, negativo reduz); saldo final = saldo inicial + colunas.'],['Cancelamentos pela data do cancelamento; sem ela, pela data do pedido (data estimada): veja a aba Cancelamentos.'],[`Gerado pelo Jarvis em ${agora}`],[],cabC];
+ const L=[['Saldos a receber por plataforma · composição (roll-forward)'],[[emp,filtro].filter(Boolean).join(' · ')],[`Período: ${dBR(D.de)} a ${dBR(D.ate)} · quebra por ${ui.quebra==='mes'?'mês':ui.quebra}`],['Cada coluna é o efeito no saldo (positivo aumenta, negativo reduz); saldo final = saldo inicial + colunas.'],['Cancelamentos pela data do cancelamento; sem ela, pela data do pedido (data estimada): veja a aba Cancelamentos.'],[`Gerado pelo Adevim em ${agora}`],[],cabC];
  for(const g of D.comp.grupos){for(const l of g.linhas)L.push([g.nome,l.rotulo,dt(l.ini),dt(l.fim),...cols.map(c=>n(l[c]))]);L.push([`Total ${g.nome}`,'',dt(D.de),dt(D.ate),...cols.map(c=>n(g.total[c]))],[])}
  if(D.comp.grupos.length>1){for(const l of D.comp.geral.linhas)L.push(['Todas as plataformas',l.rotulo,dt(l.ini),dt(l.fim),...cols.map(c=>n(l[c]))]);L.push(['Total geral','',dt(D.de),dt(D.ate),...cols.map(c=>n(D.comp.geral.total[c]))])}
  X.utils.book_append_sheet(wb,folha(L,8,[28,22,11,11,...cols.map(()=>16)],cols.map((_,i)=>i+4),[2,3]),'Composição');
- const T=pos.totais,P=[['Saldos a receber · posição na data'],[[emp,filtro].filter(Boolean).join(' · ')],[`Posição em ${dBR(data)} (pedidos com data até a posição; recebido até a posição). Idade pela previsão de liberação; sem previsão, pela data da venda.`],[`Gerado pelo Jarvis em ${agora}`],[],
+ const T=pos.totais,P=[['Saldos a receber · posição na data'],[[emp,filtro].filter(Boolean).join(' · ')],[`Posição em ${dBR(data)} (pedidos com data até a posição; recebido até a posição). Idade pela previsão de liberação; sem previsão, pela data da venda.`],[`Gerado pelo Adevim em ${agora}`],[],
   ['Plataforma','Pedidos',...M.FAIXAS.map(f=>f[1]),'Saldo dos pedidos','Liberações sem vínculo','Saldo a receber']];
  for(const g of pos.porGrupo)P.push([g.nome,g.pedidos,...M.FAIXAS.map(f=>n(g.faixas[f[0]])),n(g.saldoPedidos),n(-g.semVinculo),n(g.saldo)]);
  P.push(['Todas',T.pedidos,...pos.faixas.map(f=>n(f.saldo)),n(T.saldoPedidos),n(-T.semVinculo),n(T.saldo)],[]);

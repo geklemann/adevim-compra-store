@@ -45,7 +45,7 @@ const rotulo=k=>canalRegra(k)?.rotulo||M.CANAIS_PADRAO[k]?.rotulo||k;
 /** Regra de preço de um texto (plataforma do pedido, loja do Bling): pelas palavras de cada canal no cadastro de canais. */
 function canalDe(t){const k=window.Canais.regraDe(String(t||''));return k&&regras().canais[k]?k:null}
 
-// ─── Produtos (tabela do Jarvis + cadastro do Bling) ───
+// ─── Produtos (tabela do Adevim + cadastro do Bling) ───
 const produto=sku=>(db.products||[]).find(p=>String(p.id)===String(sku))||null;
 const bling=sku=>(window.Estoque?.lista?.()||[]).find(p=>String(p.id)===String(sku))||null;
 function produtos(){const bl=new Map((window.Estoque?.lista?.()||[]).filter(p=>!p.ignorar).map(p=>[String(p.id),p])),tab=new Map((db.products||[]).map(p=>[String(p.id),p]));
@@ -89,7 +89,7 @@ function tributosAuto(){return lembrar('trib',[(db.orders||[]).length,(db.accLin
  return null})}
 // DIFAL + FCP real: o das notas emitidas no período da apuração (os mesmos meses do DAS), pela RPC difal_resumo, a mesma
 // que o faturamento usa. Lido em segundo plano uma vez por período; sem nuvem, sem notas ou com erro, fica o DIFAL da
-// apuração do Jarvis (Contab.tributos).
+// apuração do Adevim (Contab.tributos).
 const difalNotas={chave:null,v:null,lendo:false};
 function difalDasNotas(meses){const C=window.Cloud;if(!meses?.length||!C?.ws||typeof C.client?.rpc!=='function')return null;
  const ms=[...meses].sort(),desde=ms[0]+'-01',[a,b]=ms.at(-1).split('-').map(Number),ate=new Date(a,b,0).toLocaleDateString('sv-SE'),k=C.ws+'|'+desde+'|'+ate;
@@ -230,14 +230,14 @@ function regrasView(){const R=regras(),t=tributos(),T=R.tributos,f=fixas(),a=ads
  ${leg.length?`<div class="notice"><b>Regras convertidas das telas antigas:</b> ${leg.map(esc).join(' ')} <button class="small quiet" data-pm="ok-legado">Entendi</button></div>`:''}
  <div class="grid two"><section class="card"><div class="cardhead"><h2>Tributos sobre a venda</h2></div><div class="tablewrap"><table class="pmwf"><tbody>
   <tr><td>Regime</td><td class="num"><b>${esc(regimeNome())}</b><br><span class="caption">vem de Fiscal › Regras fiscais</span></td></tr>
-  <tr><td>Como calcular</td><td class="num">${sel('tributos.fonte',T.fonte||'auto',[['auto','Pelo regime (apuração do Jarvis)'],['manual','Digitado']])}</td></tr>
+  <tr><td>Como calcular</td><td class="num">${sel('tributos.fonte',T.fonte||'auto',[['auto','Pelo regime (apuração do Adevim)'],['manual','Digitado']])}</td></tr>
   ${T.fonte==='manual'||t.fonte==='reserva'?`<tr><td>Tributos sobre o preço</td><td class="num">${inR('tributos.manual',T.manual,'%')}</td></tr>`:''}
   ${t.fonte==='auto'&&t.simples?`<tr><td>DAS (alíquota efetiva)</td><td class="num"><b>${pc(t.das)}</b><br><span class="caption">Anexo ${PR().get('fiscal.simples_anexo')} pela receita de 12 meses (${money(t.rbt12||0)})</span></td></tr>`:''}
   ${t.fonte==='auto'&&!t.simples?t.partes.filter(x=>!/DIFAL/.test(x[0])).map(([l,v])=>`<tr><td>${esc(l)}</td><td class="num"><b>${pc(v)}</b></td></tr>`).join(''):''}
-  ${t.fonte==='auto'?`<tr><td>DIFAL + FCP (venda a consumidor de outro estado)</td><td class="num">${sel('tributos.difal',T.difal||'auto',[['auto','Real das notas'],['nao','Não recolhe'],['manual','Digitado']])}${T.difal==='manual'?inR('tributos.difalManual',T.difalManual,'%'):`<br><b>${pc(t.difal)}</b>`}<br><span class="caption">real: ${pc(t.difalReal)} das vendas (${(t.meses||[]).map(m=>m.slice(5)+'/'+m.slice(2,4)).join(', ')}${t.difalNotas?` · ${t.difalNotas.notas.toLocaleString('pt-BR')} notas emitidas`:' · apuração do Jarvis'})</span>${T.difal!=='nao'&&T.difal!=='manual'?difalPorCanalTxt():''}</td></tr>`:''}
+  ${t.fonte==='auto'?`<tr><td>DIFAL + FCP (venda a consumidor de outro estado)</td><td class="num">${sel('tributos.difal',T.difal||'auto',[['auto','Real das notas'],['nao','Não recolhe'],['manual','Digitado']])}${T.difal==='manual'?inR('tributos.difalManual',T.difalManual,'%'):`<br><b>${pc(t.difal)}</b>`}<br><span class="caption">real: ${pc(t.difalReal)} das vendas (${(t.meses||[]).map(m=>m.slice(5)+'/'+m.slice(2,4)).join(', ')}${t.difalNotas?` · ${t.difalNotas.notas.toLocaleString('pt-BR')} notas emitidas`:' · apuração do Adevim'})</span>${T.difal!=='nao'&&T.difal!=='manual'?difalPorCanalTxt():''}</td></tr>`:''}
   ${t.fonte==='balancete'?`<tr><td>Alíquota efetiva</td><td class="num"><b>${pc(t.pct)}</b><br><span class="caption">${esc(t.texto)}</span></td></tr>`:''}
   <tr class="t"><td><b>Total sobre o preço</b></td><td class="num"><b>${pc(t.pct)}</b></td></tr></tbody></table></div>
-  <p class="caption">${t.simples?'No Simples, o tributo é a alíquota efetiva do DAS (muda com a receita de 12 meses) mais o DIFAL onde as regras fiscais da empresa mandam recolher. <b>Confirme com o contador</b> se a empresa do Simples deve recolher o DIFAL nessas vendas (STF, ADI 5464; cada estado aplica do seu jeito).':'No Lucro Presumido/Real: ICMS, DIFAL, PIS/COFINS e IRPJ/CSLL pela apuração do Jarvis, nunca misturados com o DAS.'}</p></section>
+  <p class="caption">${t.simples?'No Simples, o tributo é a alíquota efetiva do DAS (muda com a receita de 12 meses) mais o DIFAL onde as regras fiscais da empresa mandam recolher. <b>Confirme com o contador</b> se a empresa do Simples deve recolher o DIFAL nessas vendas (STF, ADI 5464; cada estado aplica do seu jeito).':'No Lucro Presumido/Real: ICMS, DIFAL, PIS/COFINS e IRPJ/CSLL pela apuração do Adevim, nunca misturados com o DAS.'}</p></section>
  <section class="card"><div class="cardhead"><h2>Despesas da empresa (rateadas no preço)</h2></div><div class="tablewrap"><table class="pmwf"><tbody>
   <tr><td>Anúncios pagos</td><td class="num">${inR('despesas.ads',R.despesas.ads,'% da venda')}<span class="caption">${a.real!=null?`real do mês: ${pc(a.real*100)} (Anúncios pagos)`:'real: importe o gasto em Anúncios pagos'}</span></td></tr>
   <tr><td>Despesas fixas (pessoal, aluguel, sistemas, contador)</td><td class="num">${sel('despesas.fixas.fonte',R.despesas.fixas.fonte||'dre',[['dre','Média da DRE (3 meses)'],['manual','Digitado']])}${R.despesas.fixas.fonte==='manual'||!f.dre?inR('despesas.fixas.manual',R.despesas.fixas.manual,'% da venda'):`<br><b>${pc(f.pct)}</b>`}<br><span class="caption">${f.dre?`DRE ${f.dre.meses.map(([m,p])=>`${m.slice(5)}/${m.slice(2,4)} ${pc(p)}`).join(' · ')}`:'sem balancete importado: use o valor digitado'}</span></td></tr></tbody></table></div>

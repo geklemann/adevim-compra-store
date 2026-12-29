@@ -1,11 +1,11 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 'use strict';
-// Jarvis como ERP: estrutura (barra de módulos + menu da área + cabeçalho com busca, "+ Novo" e avisos),
+// Adevim como ERP: estrutura (barra de módulos + menu da área + cabeçalho com busca, "+ Novo" e avisos),
 // Central do dia, telas de cadastro (lista + ficha), tela de lançamento de títulos e central de relatórios.
 (()=>{
 // ── Trava de endereço (trava 2, docs/seguranca/PROTECAO-DO-CODIGO.md) — reverificação independente da de trava-local.js ──
 // A lista vem do build (ops/trava-build.mjs carimba o marcador abaixo). Contextos de dev/teste são permitidos.
-const TRAVA_HOSTS=['jaarvis.com.br','www.jaarvis.com.br','localhost','127.0.0.1']; // JARVIS_TRAVA_HOSTS
+const TRAVA_HOSTS=['jaarvis.com.br','www.jaarvis.com.br','adevim.com.br','www.adevim.com.br','localhost','127.0.0.1']; // JARVIS_TRAVA_HOSTS
 try{
   if(typeof location!=='undefined'&&location&&location.hostname&&!['file:','about:','blob:'].includes(String(location.protocol||''))){
     const h=String(location.hostname).toLowerCase();
@@ -15,7 +15,7 @@ try{
       if(d&&d.getElementById&&!d.getElementById('jarvis-trava-aviso')){
         const box=d.createElement('div');box.id='jarvis-trava-aviso';box.setAttribute('role','alert');
         box.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0c0e13;color:#e5e7eb;display:flex;align-items:center;justify-content:center;padding:24px;font:500 15px/1.5 system-ui,sans-serif;text-align:center';
-        box.innerHTML='<div style="max-width:520px"><div style="font-size:40px;margin-bottom:14px">⛔</div><h1 style="font-size:20px;margin:0 0 10px">Cópia não autorizada do Jarvis</h1><p style="margin:0 0 8px;color:#9aa4b2">Este sistema só pode ser executado nos endereços autorizados pela titular.</p><p style="margin:0;color:#6b7280;font-size:13px">© 2026 GK Soluções Empresariais LTDA · Todos os direitos reservados (Lei 9.609/1998 e 9.610/1998).</p></div>';
+        box.innerHTML='<div style="max-width:520px"><div style="font-size:40px;margin-bottom:14px">⛔</div><h1 style="font-size:20px;margin:0 0 10px">Cópia não autorizada do Adevim</h1><p style="margin:0 0 8px;color:#9aa4b2">Este sistema só pode ser executado nos endereços autorizados pela titular.</p><p style="margin:0;color:#6b7280;font-size:13px">© 2026 GK Soluções Empresariais LTDA · Todos os direitos reservados (Lei 9.609/1998 e 9.610/1998).</p></div>';
         if(d.body)d.body.appendChild(box);else d.addEventListener&&d.addEventListener('DOMContentLoaded',()=>d.body&&d.body.appendChild(box));
       }
       return;
@@ -52,7 +52,7 @@ const MODS=[
  {id:'pre',ic:'tag',t:'Preços e margem',grupos:[['Custos e margem',['custoproduto','regrasvenda','formacao','margem']],['Promoções e mercado',['promocao','concorrencia','anuncios']]]},
  {id:'pes',ic:'wallet',t:'Folha',grupos:[['Painel',['folhapainel']],['Cadastros',['pscolab','psprolabore']],['Folha de pagamento',['folha','psferias','psresc','psesocial']],['Ponto',['ponto']]]},
 {id:'rel',ic:'print',t:'Relatórios',grupos:[['Relatórios',['relfin','reports','diagnostico','alertasrel','cancelados','custocanc','repassemenor','relshopee','saldosreceber']]]}];
-// Seções da lateral (padrão de qualidade Jarvis, pedido do dono em 26/11/2026, com o Jarvis Reforma como referência):
+// Seções da lateral (padrão de qualidade Adevim, pedido do dono em 26/11/2026, com o Adevim Reforma como referência):
 // os módulos por assunto, o uso do dia a dia aberto ao entrar; dentro de cada seção os módulos continuam em ordem
 // alfabética (ordenarMenus) e com os mesmos grupos e telas de antes. Módulo que nenhuma seção cita vai para a última
 // (nada some). Início fica no topo, fora das seções. Cores: as suaves do tema (azul, verde, ouro, roxo, cinza).
@@ -78,7 +78,7 @@ const SECOES=[
  {id:'rlt',t:'Relatórios',ic:'print',cor:'ouro',mods:['rel']},
  {id:'ven',t:'Vendas / CRM',ic:'link',cor:'azul',aberto:true,mods:['ven','crm']}];
 // O menu no topo (pedido do dono em 11/12/2026: "compra store ainda tem o menu na lateral, padronize!", o mesmo layout de
-// todos os Jarvis): na tela larga (a mesma largura da casca, comum/casca/menu_topo.js › LARGURA_TOPO) a lateral vira a
+// todos os Adevim): na tela larga (a mesma largura da casca, comum/casca/menu_topo.js › LARGURA_TOPO) a lateral vira a
 // linha do alto, cada seção é uma aba com o nome curto e a lista abre suspensa embaixo, com os módulos lado a lado. Abaixo
 // dessa largura (e no celular) a lateral continua como era. abaTopo: a aba aberta (some ao trocar de tela).
 const LARGURA_TOPO=1280,MQ_TOPO=`(min-width:${LARGURA_TOPO}px)`;
@@ -148,7 +148,7 @@ const telaBloq=id=>telaExiste(id)&&window.Perfis?.paginaVisivel?.(id)===false;
 // Telas da emissão de NF-e em espera (window.NfeEspera, app/app.js; 16/12/2026, pedido do dono: "deixe o menu lá, só
 // assim meio em cinza, apagado, com o aviso de que ainda não está liberado"): ficam no menu, apagadas, e abrem o aviso.
 const TELAS_NFE=['nfemitir','nfnotas','nfconfig','nfdevolucao'],telaEspera=id=>window.NfeEspera?.ativa===true&&TELAS_NFE.includes(id);
-const ESPERA_TIT=' title="Ainda não liberado o acesso para emissão de nota: consulte o suporte do Jarvis"';
+const ESPERA_TIT=' title="Ainda não liberado o acesso para emissão de nota: consulte o suporte do Adevim"';
 const espera=id=>telaEspera(id)?' emespera':'',esperaTit=id=>telaEspera(id)?ESPERA_TIT:'';
 const modExiste=m=>(m.id!=='pes'||window.Ponto?.acesso===true);
 const modBloq=m=>modExiste(m)&&window.Perfis?.moduloVisivel?.(m.id)===false;
@@ -218,8 +218,8 @@ shell=function(){grpGeracao++;ordenarMenus();if(crmCobre(page))page=DUP_CRM[page
    +secs.filter(s=>s.modulos.length&&!s.junto).map(abaSec).join('')};
  // Rodapé fixo da lateral (como na casca): Academia (capítulo da tela), Ajuda e suporte, Parâmetros e o aviso de direitos.
  const rodapeLateral=()=>`<div class="side-rodape"><nav class="side-rod-nav" aria-label="Ajuda e configurações"><a class="side-rod-item" href="${esc(window.AjudaLoja?.link?.()||'academia/?trilha=ecommerce')}" target="_blank" rel="noopener">${ico('livro',16)}<span>Academia</span></a><button type="button" class="side-rod-item" data-nav="suporte">${ico('help',16)}<span>Ajuda e suporte</span></button><button type="button" class="side-rod-item" data-nav="ajustes">${ico('sliders',16)}<span>Parâmetros</span></button></nav>${window.JarvisAutoriaRodape?.()||''}</div>`;
- // Padrão Jarvis 2 (17/12/2026, pedido do dono: o E-Commerce "segue o novo pacote dos demais sistemas"): na tela larga,
- // a barra do alto ganha os chips da empresa e da competência (como a casca dos outros Jarvis) e a tela, a linha de estado
+ // Padrão Adevim 2 (17/12/2026, pedido do dono: o E-Commerce "segue o novo pacote dos demais sistemas"): na tela larga,
+ // a barra do alto ganha os chips da empresa e da competência (como a casca dos outros Adevim) e a tela, a linha de estado
  // embaixo. A competência do chip é o mesmo `month` do seletor das telas: ‹ › andam um mês e o meio escolhe na lista.
  // Nas telas que usam só o mês (sem Mês/Dia/Período e sem seletor próprio), o chip substitui o seletor da tela.
  const mmaa=m=>`${String(m).slice(5,7)}/${String(m).slice(0,4)}`,iMes=meses.indexOf(month);
@@ -229,7 +229,7 @@ shell=function(){grpGeracao++;ordenarMenus();if(crmCobre(page))page=DUP_CRM[page
  const soMes=!SEM_MES.has(page)&&!window.SeletorTopo?.[page]&&!window.Periodo?.suporta?.(page);
  document.body.classList.toggle('j2-topo',topo);
  $('#app').innerHTML=`<div class="erp${topo?' topo':''}">
- <aside class="side"><button class="sidebrand" data-nav="resumo" aria-label="Início"><img class="sidelogo" src="${esc(window.Marca?.logo?.()||'brand/jarvis-192.png')}" alt=""><span><strong>${emp}</strong><small>Jarvis · E-Commerce</small></span></button>
+ <aside class="side"><button class="sidebrand" data-nav="resumo" aria-label="Início"><img class="sidelogo" src="${esc(window.Marca?.logo?.()||'brand/adevim-192.png')}" alt=""><span><strong>${emp}</strong><small>Adevim · E-Commerce</small></span></button>
   ${topo?`<nav class="menu mtopo-nav" aria-label="Menu principal">${navTopo()}</nav>`:`<button type="button" class="side-busca" data-erp="busca" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="Buscar tela pelo nome ou pelo que ela faz (Ctrl+K)">${ico('search',15)}<span>Buscar tela…</span><kbd>Ctrl K</kbd></button>
   <nav class="menu" aria-label="Menu principal">${navHTML()}</nav>${rodapeLateral()}`}</aside>
  <main><header><button class="quiet mobilemenu" data-action="menu" aria-label="Abrir navegação">${icon('menu')}</button>
@@ -237,7 +237,7 @@ shell=function(){grpGeracao++;ordenarMenus();if(crmCobre(page))page=DUP_CRM[page
   <div class="row hdrright" style="margin-left:auto"><button class="primary newbtn" data-erp="novo">${ico('plus',16)} <span class="j2-novo">Novo</span></button>${window.ImpFinanceiro&&window.Cloud?.ws?(n=>`<button class="quiet iconbtn" data-nav="mensagens" data-erp-msgs aria-label="Mensagens${n?` (${n} nova${n>1?'s':''})`:''}" title="Mensagens da equipe">${ico('chat',19)}${n?`<i class="belldot">${n}</i>`:''}</button>`)(window.ImpFinanceiro.totalNaoLidas()):''}<button class="quiet iconbtn" data-erp="avisos" aria-label="Avisos">${ico('bell',19)}${av.length?`<i class="belldot">${av.length}</i>`:''}</button><span class="demo">BASE OPERACIONAL</span><button class="quiet iconbtn j2-tema" type="button" data-j2-tema title="Alternar tema claro/escuro"><span class="para-escuro">${ico('moon',18)}<span class="j2-sr">Ativar tema escuro</span></span><span class="para-claro">${ico('sun',18)}<span class="j2-sr">Ativar tema claro</span></span></button><button class="userbtn" data-erp="usuario" aria-label="Menu do usuário"><span class="avatar">${esc(iniciais())}</span>${contagens().acessos?'<i class="userdot"></i>':''}${ico('chev',14)}</button></div></header>
  <div class="content"><div class="pagehead"><div><div class="crumb">${modCrumb?`${esc(modCrumb.t)} <span>›</span> `:''}${esc(cur)}</div><h1>${page==='central'?`Bom dia${window.Cloud?.session?.user?.email?'':''}`:esc(cur)}</h1><p>${subtitle()}</p></div>
   <div class="row wrap pageactions">${SEM_MES.has(page)||(topo&&soMes)?'':window.SeletorTopo?.[page]?window.SeletorTopo[page]():(sel=>window.Periodo?.suporta?.(page)?window.Periodo.controle(sel):sel)(`<label class="monthsel">${ico('calendar',16)}<select id="month" aria-label="Competência">${meses.map(m=>`<option value="${m}" ${month===m?'selected':''}>${mesBR(m)}</option>`).join('')}</select></label>`)}</div></div>
- ${window.Perfis?.somenteLeitura?.(page)?'<div class="notice" role="status" style="margin-bottom:12px">Você tem acesso <b>só de consulta</b> a esta tela. Para alterar algo, peça ao administrador da empresa.</div>':''}<div id="view"></div><div class="footer"><span>Jarvis</span><span><span class="dot"></span>Seu controle começa com clareza.</span></div>${topo?`<div class="topo-autoria">${window.JarvisAutoriaRodape?.()||''}</div>`:''}</div></main>${topo?statusTopo():''}</div>
+ ${window.Perfis?.somenteLeitura?.(page)?'<div class="notice" role="status" style="margin-bottom:12px">Você tem acesso <b>só de consulta</b> a esta tela. Para alterar algo, peça ao administrador da empresa.</div>':''}<div id="view"></div><div class="footer"><span>Adevim</span><span><span class="dot"></span>Seu controle começa com clareza.</span></div>${topo?`<div class="topo-autoria">${window.JarvisAutoriaRodape?.()||''}</div>`:''}</div></main>${topo?statusTopo():''}</div>
  <div id="erpdrop"></div>`;
  if($('#month'))$('#month').onchange=e=>{month=e.target.value;render()};
  if($('#j2Comp'))$('#j2Comp').onchange=e=>{month=e.target.value;render()};
@@ -245,7 +245,7 @@ shell=function(){grpGeracao++;ordenarMenus();if(crmCobre(page))page=DUP_CRM[page
  if(page==='central')$('.pagehead h1').textContent=saudacao();
  if(topo&&abaTopo){const g=document.querySelector(`.erp.topo .mtopo[data-mtopo-aba="${abaTopo}"]`);if(g)encaixarTopo(g);else abaTopo=null}
  if(topo)encaixarChips()};
-// Os chips do Padrão Jarvis 2 moram no cabeçalho, por cima da barra das abas: o cabeçalho começa depois da última aba e o
+// Os chips do Padrão Adevim 2 moram no cabeçalho, por cima da barra das abas: o cabeçalho começa depois da última aba e o
 // nome da empresa encolhe (até ficar só o ícone) para nada passar por cima das abas.
 function encaixarChips(){const nav=document.querySelector('.erp.topo .mtopo-nav'),h=document.querySelector('.erp.topo>main>header'),c=document.querySelector('.erp.topo .j2-chip[data-erp="empresa"]');if(!nav||!h||!c)return;
  c.classList.remove('j2-curto');h.style.paddingLeft=`${Math.max(20,Math.ceil(nav.getBoundingClientRect().right-h.getBoundingClientRect().left+8))}px`;
@@ -268,7 +268,7 @@ document.addEventListener('click',e=>{const dm=e.target.closest('.dropmenu');con
  if(a==='busca')busca();
  if(a==='usuario'){const email=window.Cloud?.session?.user?.email||'',n=contagens().acessos,wss=window.Cloud?.workspaces||[];
   const nomeCompleto=(window.Cloud?.session?.user?.user_metadata?.nome||'').trim();drop(`<div class="userhead"><span class="avatar big">${esc(iniciais())}</span><span><strong>${esc(nomeCompleto||email||'Modo local')}</strong><small>${esc(nomeCompleto?email:'')}</small><small>${esc(window.Perfis?.nome?.()||'')} · ${esc(window.Cloud?.wsName||'')}</small></span></div>
-  ${window.JarvisLojaGk?.portal && email && !window.JARVIS_DEMO ? '<a class="dropitem" href="' + esc(window.JarvisLojaGk.portal) + '" target="_blank" rel="noopener"><span><strong>Meu Jarvis</strong><small>Portal do cliente e chamados</small></span></a>' : ''}
+  ${window.JarvisLojaGk?.portal && email && !window.JARVIS_DEMO ? '<a class="dropitem" href="' + esc(window.JarvisLojaGk.portal) + '" target="_blank" rel="noopener"><span><strong>Meu Adevim</strong><small>Portal do cliente e chamados</small></span></a>' : ''}
   <button class="dropitem" data-erp-f1="1">${ico('help',18)}<span><strong>Ajuda da tela</strong><small>Pesquisar na ajuda · F1</small></span></button>
   <a class="dropitem" href="${esc(window.AjudaLoja?.link?.()||'academia/?trilha=ecommerce')}" target="_blank" rel="noopener">${ico('livro',18)}<span><strong>Academia</strong><small>O capítulo que ensina esta tela</small></span></a>
   <button class="dropitem" data-nav="equipe">${ico('users',18)}<span><strong>Equipe e acessos</strong><small>Liberar usuários e papéis</small></span>${n?`<em class="navcount">${n}</em>`:''}</button>
@@ -277,7 +277,7 @@ document.addEventListener('click',e=>{const dm=e.target.closest('.dropmenu');con
   <button class="dropitem" data-nav="fontes">${ico('link',18)}<span><strong>De onde vêm os números</strong><small>Fontes de cada tela, atualização e o que conferir</small></span></button>
   <button class="dropitem" data-nav="integridade">${ico('shield',18)}<span><strong>Segurança e integridade</strong><small>Teste agora se os dados estão íntegros e protegidos</small></span></button>
   <button class="dropitem" data-nav="auditoria">${ico('shield',18)}<span><strong>Log e auditoria</strong><small>Cada inclusão, alteração e exclusão, com quem e quando</small></span></button>
-  ${(window.Acesso?window.Acesso.permite(['owner','member'],['estoque:w+financeiro:w']):['owner','member'].includes(window.Cloud?.role||'owner'))?`<button class="dropitem" data-nav="cxequipe">${ico('smile',18)}<span><strong>Avaliação do Jarvis</strong><small>Notas e comentários da equipe sobre o sistema</small></span></button>`:''}
+  ${(window.Acesso?window.Acesso.permite(['owner','member'],['estoque:w+financeiro:w']):['owner','member'].includes(window.Cloud?.role||'owner'))?`<button class="dropitem" data-nav="cxequipe">${ico('smile',18)}<span><strong>Avaliação do Adevim</strong><small>Notas e comentários da equipe sobre o sistema</small></span></button>`:''}
   ${window.Cloud?.role==='owner'?`<button class="dropitem" data-nav="erros">${ico('bug',18)}<span><strong>Central de erros</strong><small>Falhas na tela da equipe e no servidor</small></span>${window.CentralErros?.abertos?.()?`<em class="navcount">${window.CentralErros.abertos()}</em>`:''}</button>`:''}
   <button class="dropitem" data-nav="integracoes">${ico('plug',18)}<span><strong>Integrações</strong><small>ERP e marketplaces</small></span></button>
   <button class="dropitem" data-nav="ajustes">${ico('sliders',18)}<span><strong>Parâmetros</strong><small>Metas, prazos, limites e regras que calibram os números</small></span></button>
@@ -292,14 +292,14 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-erp-go]');
  const w=e.target.closest('[data-erp-ws]');if(w)Cloud.switchWs(w.dataset.erpWs)});
 
 // Busca geral (Ctrl K): telas, fornecedores, títulos, notas e pedidos.
-function busca(){modal('Buscar no Jarvis',`<input id="bgQ" type="search" placeholder="Digite: nome do fornecedor, número da nota, pedido, valor, tela…" style="width:100%;font-size:16px;padding:14px 16px" autocomplete="off">${window.JarvisLojaGk?.portal && window.Cloud?.session && !window.JARVIS_DEMO ? '<a class="dropitem" href="' + esc(window.JarvisLojaGk.portal) + '#chamados" target="_blank" rel="noopener">Meus chamados · Portal do cliente</a>' : ''}<div id="bgRes" class="bgres"></div>`);const q=$('#bgQ');q.focus();const run=()=>{const r=window.Hoje?.regra?.(q.value);$('#bgRes').innerHTML=(r?`<div class="bganswer">${r}</div>`:'')+(q.value.trim()?'':`<div class="bghint">${['vendas de hoje','o que vence','caixa','estoque','tributos do mês','notas sem emissão'].map(t=>`<button class="small" data-bg-dica="${t}">${t}</button>`).join('')}</div>`)+((res=>r&&/Nada encontrado/.test(res)?'':res)(resultados(q.value)))};
+function busca(){modal('Buscar no Adevim',`<input id="bgQ" type="search" placeholder="Digite: nome do fornecedor, número da nota, pedido, valor, tela…" style="width:100%;font-size:16px;padding:14px 16px" autocomplete="off">${window.JarvisLojaGk?.portal && window.Cloud?.session && !window.JARVIS_DEMO ? '<a class="dropitem" href="' + esc(window.JarvisLojaGk.portal) + '#chamados" target="_blank" rel="noopener">Meus chamados · Portal do cliente</a>' : ''}<div id="bgRes" class="bgres"></div>`);const q=$('#bgQ');q.focus();const run=()=>{const r=window.Hoje?.regra?.(q.value);$('#bgRes').innerHTML=(r?`<div class="bganswer">${r}</div>`:'')+(q.value.trim()?'':`<div class="bghint">${['vendas de hoje','o que vence','caixa','estoque','tributos do mês','notas sem emissão'].map(t=>`<button class="small" data-bg-dica="${t}">${t}</button>`).join('')}</div>`)+((res=>r&&/Nada encontrado/.test(res)?'':res)(resultados(q.value)))};
  $('#bgRes').onclick=e=>{const d=e.target.closest('[data-bg-dica]');if(d){q.value=d.dataset.bgDica;run();q.focus();return}if(e.target.closest('.bganswer [data-nav]'))setTimeout(closeModal,0)};q.oninput=run;q.onkeydown=e=>{if(e.key==='Enter'){const f=$('#bgRes [data-nav],#bgRes [data-order],#bgRes [data-pg-edit],#bgRes [data-cad-abrir]');if(f){f.click();closeModal()}}};run()}
-// A busca já preenchida (a busca grande da tela inicial do Padrão Jarvis 2, como o ctx.buscar da casca).
+// A busca já preenchida (a busca grande da tela inicial do Padrão Adevim 2, como o ctx.buscar da casca).
 window.BuscaLoja=q=>{busca();const i=$('#bgQ');if(i&&q){i.value=String(q);i.oninput?.()}};
 // Ações rápidas do Ctrl K: fazem, não só navegam.
 const ACOES_RAPIDAS=[['data-nav="suporte"','help','Manual e suporte','manual do sistema e abrir chamado de suporte'],['data-nav="mapa"','folder','Mapa do ERP','todas as telas e para que serve cada uma'],['data-hj="painel"','grid','Modo painel (TV)','tela cheia com vendas e pedidos ao vivo'],['data-nav="inventario"','scan','Iniciar inventário','contar estoque com leitor de código de barras'],['data-nav="pedcompra"','clipboard','Novo pedido de compra','a partir da sugestão de compras'],['data-nav="separacao"','box','Lista de separação de hoje','imprimir itens por localização'],
  ['data-erp-go="@extrato"','upload','Importar extrato bancário','OFX ou planilha'],['data-nav="lancamento"','wallet','Lançar conta a pagar','boleto, contrato, recorrente'],['data-nav="margem"','radar','Pedidos com prejuízo','radar de margem'],
- ['data-nav="faturamento"','receipt','Emitir nota fiscal','NF-e pelo Jarvis'],['data-nav="parametros"','sliders','Regras fiscais e contábeis','parametrização e aprovação da contabilidade'],['data-nav="contabauto"','ledger','Balancete e DRE automáticos','contabilidade automática'],
+ ['data-nav="faturamento"','receipt','Emitir nota fiscal','NF-e pelo Adevim'],['data-nav="parametros"','sliders','Regras fiscais e contábeis','parametrização e aprovação da contabilidade'],['data-nav="contabauto"','ledger','Balancete e DRE automáticos','contabilidade automática'],
  ['data-erp-tema="1"','sun','Personalizar as cores','aparência'],['data-erp-seg="1"','lock','Ativar verificação em duas etapas','segurança da conta'],['data-nav="auditoria"','shield','Ver quem alterou o quê','log e auditoria'],
  ['data-conf="recentes"','clock','Telas recentes','voltar a uma tela aberta há pouco (Ctrl+E)'],['data-conf="dividir"','grid','Dividir a tela','duas telas lado a lado'],['data-conf="densidade"','menu','Tela compacta ou confortável','densidade: mais linhas de uma vez'],['data-conf="apresentar"','grid','Modo apresentação','só a tela, maior, para uma reunião']];
 function resultados(txt){const q=normalized(txt).trim();const grupo=(t,l)=>l.length?`<div class="bggroup">${t}</div>${l.join('')}`:'';const linha=(attr,ic,t,s)=>`<button class="dropitem" ${attr}>${ico(ic,17)}<span><strong>${esc(t)}</strong><small>${esc(s)}</small></span></button>`;
@@ -473,7 +473,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cad-novo],
  if(d.cadSalvarnovo){salvarCad(d.cadSalvarnovo,'novo');return}
  if(d.cadAtivo){const pg=d.cadAtivo,def=CADS[pg],u=cadUI(pg),c=def.store.get(u.id);def.store.salvar(u.id,{...c.dados},c.ativo===false);audit(`${def.titulo}: ${c.ativo===false?'reativado':'inativado'}`,def.nome(c.dados));render();return}
  if(d.cadExcluir){const pg=d.cadExcluir,def=CADS[pg],u=cadUI(pg),c=def.store.get(u.id);if(!confirm(`Excluir ${def.um} "${def.nome(c.dados)}"? Os lançamentos já feitos não mudam.`))return;if(def.store.excluir(u.id)===false)return;audit(`${def.titulo}: cadastro excluído`,def.nome(c.dados));u.modo='lista';u.id=null;render();return}
- if(d.cadExportar){const pg=d.cadExportar,def=CADS[pg];const campos=def.secoes.flatMap(([,it])=>it.map(f=>f[0]));download(`Jarvis_${pg}.csv`,csv([campos,...def.store.lista().map(c=>campos.map(k=>c.dados[k]??''))]));return}
+ if(d.cadExportar){const pg=d.cadExportar,def=CADS[pg];const campos=def.secoes.flatMap(([,it])=>it.map(f=>f[0]));download(`Adevim_${pg}.csv`,csv([campos,...def.store.lista().map(c=>campos.map(k=>c.dados[k]??''))]));return}
  if(d.erpPlano){const PLANO=[['1.01','Venda de mercadorias','Receita','Receitas operacionais'],['1.02','Rendimentos de aplicações','Receita','Outras receitas'],['1.03','Outras receitas','Receita','Outras receitas'],['2.01','Compra de mercadorias','Despesa','Custo das mercadorias'],['2.02','Embalagens','Despesa','Custo das mercadorias'],['2.03','Fretes e logística','Despesa','Despesas comerciais'],['2.04','Tarifas de marketplace','Despesa','Despesas comerciais'],['2.05','Marketing e anúncios','Despesa','Despesas comerciais'],['3.01','Pró-labore','Despesa','Pessoal'],['3.02','Salários e encargos','Despesa','Pessoal'],['4.01','Aluguel','Despesa','Despesas administrativas'],['4.02','Água, luz e internet','Despesa','Despesas administrativas'],['4.03','Contabilidade','Despesa','Despesas administrativas'],['4.04','Sistemas e softwares','Despesa','Despesas administrativas'],['4.05','Serviços de terceiros','Despesa','Despesas administrativas'],['5.01','Impostos e taxas','Despesa','Impostos'],['6.01','Tarifas bancárias','Despesa','Financeiro'],['6.02','Empréstimos e juros','Despesa','Financeiro'],['7.01','Transferência entre contas','Transferência','Financeiro'],['9.99','Outras despesas','Despesa','Outras despesas']];
   for(const [codigo,nome,tipo,grupo] of PLANO)generico('cat').salvar(null,{codigo,nome,tipo,grupo});audit('Plano financeiro padrão criado',`${PLANO.length} categorias`);render();return}
  if(d.erpCc){for(const [codigo,nome] of [['01','Mercado Livre'],['02','Shopee'],['03','Magalu'],['04','Loja própria'],['10','Administrativo'],['20','Logística']])generico('cc').salvar(null,{codigo,nome});audit('Centros de custo padrão criados','6 centros');render();return}
@@ -555,10 +555,10 @@ function relView(){const r=RELS.find(x=>x[0]===rel.id),d=relDados(),contas=db.ba
  return `<div class="relgrid"><nav class="card rellist" aria-label="Relatórios"><div class="navlabel" style="margin:0 0 8px">Financeiro</div>${RELS.map(([id,t])=>`<button class="${rel.id===id?'active':''}" data-rel="${id}">${ico('file',16)}<span>${t}</span></button>`).join('')}<div class="navlabel" style="margin:16px 0 8px">Outros</div><button data-nav="reports">${ico('file',16)}<span>Conciliação e vendas</span></button><button data-nav="contabil">${ico('book',16)}<span>DRE do escritório</span></button><div class="navlabel" style="margin:16px 0 8px">ERP</div>${[['contabauto','ledger','Balancete, DRE, balanço e diário'],['fluxo','cash','Fluxo de caixa realizado e projetado'],['estoque','box','Posição de estoque e ABC'],['estcompras','cart','Sugestão de compras'],['devolucoes','undo','Devoluções por produto e canal'],['faturamento','receipt','Pedidos sem nota fiscal'],['pending','alert','Pendências do ERP'],['auditoria','shield','Log e auditoria']].map(([p,ic,t])=>`<button data-nav="${p}">${ico(ic,16)}<span>${t}</span></button>`).join('')}</nav>
  <section class="relout"><div class="relhead"><div><h2>${r[1]}</h2><p class="caption">${r[2]}</p></div><div class="row"><button data-rel-csv="1">${ico('download',16)} Exportar</button><button data-erp-print="1">${ico('print',16)} Imprimir</button></div></div>
  <div class="relparams">${precisaPeriodo?`<div class="field"><label>De</label><input type="date" data-relp="de" value="${rel.de}"></div><div class="field"><label>Até</label><input type="date" data-relp="ate" value="${rel.ate}"></div>`:`<p class="caption">Posição em ${dataBR(hoje())}.</p>`}${precisaConta?`<div class="field"><label>Conta</label><select data-relp="conta">${rel.id!=='extrato'?'<option value="">Todas</option>':''}${contas.map(a=>`<option value="${esc(rel.id==='pagos'?a.nome:a.id)}" ${rel.conta===(rel.id==='pagos'?a.nome:a.id)?'selected':''}>${esc(a.nome)}</option>`).join('')}</select></div>`:''}${rel.id==='categorias'?`<div class="field"><label>Regime</label><select data-relp="regime"><option value="caixa" ${rel.regime==='caixa'?'selected':''}>Caixa (pagamento)</option><option value="competencia" ${rel.regime==='competencia'?'selected':''}>Competência (vencimento)</option></select></div>`:''}</div>
- <div class="printhead"><strong>${esc(window.Cloud?.wsName||'Jarvis')}</strong> · ${r[1]}${precisaPeriodo?` · ${dataBR(rel.de)} a ${dataBR(rel.ate)}`:''} · emitido em ${new Date().toLocaleString('pt-BR')}</div>
+ <div class="printhead"><strong>${esc(window.Cloud?.wsName||'Adevim')}</strong> · ${r[1]}${precisaPeriodo?` · ${dataBR(rel.de)} a ${dataBR(rel.ate)}`:''} · emitido em ${new Date().toLocaleString('pt-BR')}</div>
  <div class="card relbody">${d.html}</div></section></div>`}
 addPage('relfin','print','Relatórios financeiros',relView,'Relatórios com filtros, totais, exportação para Excel e impressão.','',()=>{$$('[data-relp]').forEach(el=>el.onchange=()=>{rel[el.dataset.relp]=el.value;render()})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rel],[data-rel-csv]');if(!b)return;if(b.dataset.rel){rel.id=b.dataset.rel;rel.conta='';render();return}const d=relDados();download(`Jarvis_relatorio_${rel.id}.csv`,csv(d.csv))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rel],[data-rel-csv]');if(!b)return;if(b.dataset.rel){rel.id=b.dataset.rel;rel.conta='';render();return}const d=relDados();download(`Adevim_relatorio_${rel.id}.csv`,csv(d.csv))});
 
 /* A tela "central" (Hoje) é registrada por hoje.js. */
 // Abre na Central do dia quando não há tela no endereço.
@@ -599,7 +599,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-erp-
  modal('Seu nome',`<label for="meuNome">Nome completo</label><input id="meuNome" value="${esc(atual)}" style="width:100%" placeholder="Ex.: Maria da Silva"><div class="modalfoot"><button data-action="close">Cancelar</button><button class="primary" id="meuNomeOk">Salvar</button></div>`);
  $('#meuNomeOk').onclick=async()=>{const nome=$('#meuNome').value.trim();if(!nome)return toast('Informe o nome.');const {data,error}=await Cloud.client.auth.updateUser({data:{nome}});if(error)return toast(error.message);Cloud.session.user=data.user;closeModal();render();toast('Nome atualizado.')}});
 // ═════════════════ Versão nova publicada: todo mundo recebe sozinho ═════════════════
-// A cada 5 minutos (e ao voltar para a aba) o Jarvis confere a versão publicada. Se mudou, mostra o aviso com o botão
+// A cada 5 minutos (e ao voltar para a aba) o Adevim confere a versão publicada. Se mudou, mostra o aviso com o botão
 // para atualizar na hora. Sozinho, só recarrega quando a pessoa volta para a aba depois de 10 minutos fora: nunca no
 // meio de um clique (antes recarregava na troca de tela, e a recarga parecia uma volta para o login). A recarga pede a
 // página sem cache e não se repete para a mesma versão, para não entrar em laço se o servidor ainda entregar a antiga.
@@ -610,7 +610,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-erp-
  const recarregar=()=>{if(!nova||jaTentou(nova))return;try{sessionStorage.setItem('jarvis_recarregou_para',nova);sessionStorage.setItem('jarvis_manter_tela','1')}catch{}
   Promise.resolve(window.Cloud?.flush?.()).catch(()=>{}).finally(()=>{const u=new URL(location.href);u.searchParams.set('atualizado',nova);location.replace(u.href)})};
  const conferir=async()=>{if(nova)return;try{const r=await fetch(location.pathname+'?versao='+Date.now(),{cache:'no-store'});const t=await r.text(),v=(t.match(/erp\.js\?v=([0-9A-Za-z_-]+)/)||[])[1];if(v&&v!==atual&&!jaTentou(v)){nova=v;avisar()}}catch{}};
- const avisar=()=>{if(avisado)return;avisado=true;const d=document.createElement('div');d.className='novaversao';d.setAttribute('role','status');d.innerHTML='<span><b>Nova versão do Jarvis</b> com melhorias e telas novas.</span><button class="small primary" type="button">Atualizar agora</button>';d.querySelector('button').onclick=recarregar;document.body.appendChild(d)};
+ const avisar=()=>{if(avisado)return;avisado=true;const d=document.createElement('div');d.className='novaversao';d.setAttribute('role','status');d.innerHTML='<span><b>Nova versão do Adevim</b> com melhorias e telas novas.</span><button class="small primary" type="button">Atualizar agora</button>';d.querySelector('button').onclick=recarregar;document.body.appendChild(d)};
  setInterval(conferir,5*60*1000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){saiuEm=Date.now();return}
   if(nova&&saiuEm&&Date.now()-saiuEm>10*60*1000&&!document.querySelector('.modalback'))recarregar();else conferir()});

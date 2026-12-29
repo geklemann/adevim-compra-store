@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Senhas vazadas (comum a todos os produtos do Jarvis) pelo Pwned Passwords (gratuito, sem chave), com k-anonimato: a
+// Senhas vazadas (comum a todos os produtos do Adevim) pelo Pwned Passwords (gratuito, sem chave), com k-anonimato: a
 // senha vira o resumo SHA-1 NO NAVEGADOR e só os 5 primeiros caracteres do resumo saem; a lista que volta (com os finais
 // dos resumos vazados e quantas vezes cada um apareceu) é comparada aqui. A senha e o resumo inteiro nunca saem do
 // aparelho. Usado ao criar ou trocar a senha em todos os apps (entrada dos apps em ES modules, Minha conta do ERP com a
@@ -79,7 +79,7 @@ export function forca(senha) {
 }
 
 /**
- * A conferência da senha NOVA nas telas do Jarvis (criar a conta, trocar a senha): { segue, mensagem, aviso, marca }.
+ * A conferência da senha NOVA nas telas do Adevim (criar a conta, trocar a senha): { segue, mensagem, aviso, marca }.
  * Bloqueio: não segue. Aviso: não segue na primeira vez (mostra o aviso); se a pessoa insistir com a MESMA senha
  * (`jaAvisada` = a marca devolvida antes, o prefixo do resumo — nunca a senha), segue. Indisponível: segue.
  */

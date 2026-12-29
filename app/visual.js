@@ -4,7 +4,7 @@
 // 1) número grande que não cabe na caixa diminui de tamanho em vez de ser cortado com reticências;
 // 2) tabela mais larga que a caixa fica compacta (menos espaço entre colunas) antes de precisar rolar;
 // 3) no celular, tabelas de até 12 colunas viram cartões: cada linha um cartão, com o nome da coluna ao lado do valor;
-// 4) o botão do Jarvis vira só o ícone depois que a página rola (no celular, sempre).
+// 4) o botão do Adevim vira só o ícone depois que a página rola (no celular, sempre).
 (()=>{
 if(typeof MutationObserver==='undefined'||typeof document==='undefined')return;
 const GRANDES='.kpiv,.vgv-kpis b,.metric .value,.bankval,.kpis4 strong,.kpi strong,.kpi b,.vg-big strong,.fxk strong,.hj-val,.bl-num b,.pdn';

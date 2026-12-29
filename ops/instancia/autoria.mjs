@@ -1,7 +1,7 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
 // A conferência da autoria que o build de uma instância precisa (ops/instancia/nucleo.mjs), sozinha: vai para o
 // repositório das telas do cliente no lugar das ferramentas de autoria da GK (ops/autoria/*, que ficam só no jarvis).
-// A autoria de uma instância é a VARIANTE 'instancia' (só o Jarvis E-Commerce), gerada no jarvis por
+// A autoria de uma instância é a VARIANTE 'instancia' (só o Adevim E-Commerce), gerada no jarvis por
 // ops/autoria/variantes.mjs: o LICENSE e o AUTORIA.md do repositório das telas, o app/autoria.js e o app/autoria-classico.js
 // e o módulo de autoria de todo build de instância. Confere o bloco dela e o site montado: o módulo de autoria com
 // titular, CNPJ, aviso e a impressão digital da variante, as metas author e copyright em toda página e o aviso de

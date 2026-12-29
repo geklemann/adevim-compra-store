@@ -1,6 +1,6 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Núcleo das telas do Jarvis Contábil: escape, formatação, ícones, toast, modal, confirmação e paleta de comandos.
-// Usado pelo Escritório e pelo portal Simples. Única dependência: a autoria do Jarvis (web/autoria.js), que os 4 apps em
+// Núcleo das telas do Adevim Contábil: escape, formatação, ícones, toast, modal, confirmação e paleta de comandos.
+// Usado pelo Escritório e pelo portal Simples. Única dependência: a autoria do Adevim (web/autoria.js), que os 4 apps em
 // ES modules (Escritório, ERP, Reforma e Normas) recebem por aqui e a casca mostra no rodapé da barra lateral.
 import { AUTORIA, registrarAutoria } from '../../autoria.js';
 export { AUTORIA, registrarAutoria };
@@ -8,7 +8,7 @@ export { AUTORIA, registrarAutoria };
 // ── Trava de endereço (trava 2, docs/seguranca/PROTECAO-DO-CODIGO.md) — reverificação independente da de trava-local.js ──
 // O núcleo comum das telas em ES modules (Escritório, ERP, Reforma, Normas e Pessoas) confere por conta própria: tirar a
 // trava de um ponto não desliga os outros. A lista vem do build (ops/trava-build.mjs carimba o marcador abaixo).
-const TRAVA_HOSTS = ['jaarvis.com.br', 'www.jaarvis.com.br', 'localhost', '127.0.0.1']; // JARVIS_TRAVA_HOSTS
+const TRAVA_HOSTS = ['jaarvis.com.br', 'www.jaarvis.com.br', 'adevim.com.br', 'www.adevim.com.br', 'localhost', '127.0.0.1']; // JARVIS_TRAVA_HOSTS
 (function travarEndereco() {
   try {
     if (typeof location === 'undefined' || !location) return;         // Node/testes
@@ -23,10 +23,10 @@ const TRAVA_HOSTS = ['jaarvis.com.br', 'www.jaarvis.com.br', 'localhost', '127.0
       box.id = 'jarvis-trava-aviso';
       box.setAttribute('role', 'alert');
       box.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#0c0e13;color:#e5e7eb;display:flex;align-items:center;justify-content:center;padding:24px;font:500 15px/1.5 system-ui,sans-serif;text-align:center';
-      box.innerHTML = '<div style="max-width:520px"><div style="font-size:40px;margin-bottom:14px">⛔</div><h1 style="font-size:20px;margin:0 0 10px">Cópia não autorizada do Jarvis</h1><p style="margin:0 0 8px;color:#9aa4b2">Este sistema só pode ser executado nos endereços autorizados pela titular.</p><p style="margin:0;color:#6b7280;font-size:13px">© 2026 GK Soluções Empresariais LTDA · Todos os direitos reservados (Lei 9.609/1998 e 9.610/1998).</p></div>';
+      box.innerHTML = '<div style="max-width:520px"><div style="font-size:40px;margin-bottom:14px">⛔</div><h1 style="font-size:20px;margin:0 0 10px">Cópia não autorizada do Adevim</h1><p style="margin:0 0 8px;color:#9aa4b2">Este sistema só pode ser executado nos endereços autorizados pela titular.</p><p style="margin:0;color:#6b7280;font-size:13px">© 2026 GK Soluções Empresariais LTDA · Todos os direitos reservados (Lei 9.609/1998 e 9.610/1998).</p></div>';
       if (d.body) d.body.appendChild(box); else d.addEventListener?.('DOMContentLoaded', () => d.body && d.body.appendChild(box));
     }
-    throw new Error('Jarvis: endereço não autorizado.');
+    throw new Error('Adevim: endereço não autorizado.');
   } catch (e) { if (globalThis.__jarvisTravado) throw e; }
 })();
 
@@ -125,7 +125,7 @@ const P = {
   sino: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
   tabela: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9.5 9.5V20"/>',
   carta: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
-  // Jarvis Pessoas: o organograma (quem responde a quem) e o aniversário
+  // Adevim Pessoas: o organograma (quem responde a quem) e o aniversário
   arvore: '<rect x="9" y="3" width="6" height="4.5" rx="1.2"/><rect x="3" y="16.5" width="6" height="4.5" rx="1.2"/><rect x="15" y="16.5" width="6" height="4.5" rx="1.2"/><path d="M12 7.5V12M6 16.5V12h12v4.5"/>',
   bolo: '<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16.5c1.4 1 2.6 1 4 0s2.6-1 4 0 2.6 1 4 0 1.4-.5 2-.8"/><path d="M12 12V8.5M12 5.5c-.9-.8-.9-1.9 0-3 .9 1.1.9 2.2 0 3z"/>',
   alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
@@ -157,14 +157,14 @@ export function traduzErro(e) {
   if (/JWT|not authenticated|401/i.test(m)) return 'Sua sessão expirou. Entre de novo.';
   if (/row-level security|permission denied|42501/i.test(m)) return 'Sem permissão para esta ação.';
   if (/duplicate key|23505/i.test(m)) return 'Já existe um registro com esses dados.';
-  if (/relation .* does not exist|42P01|PGRST205/i.test(m)) return 'O banco do Jarvis Contábil ainda não foi instalado. Use a demonstração por enquanto.';
+  if (/relation .* does not exist|42P01|PGRST205/i.test(m)) return 'O banco do Adevim Contábil ainda não foi instalado. Use a demonstração por enquanto.';
   // Mensagens técnicas viram uma frase que a pessoa entende (o detalhe segue no console para o suporte).
   if (/timeout|timed out|AbortError|aborted/i.test(m)) return 'O servidor demorou para responder. Tente de novo em instantes.';
-  if (/\b(500|502|503|504)\b|Internal Server Error|Bad Gateway|Service Unavailable/i.test(m)) return 'O servidor do Jarvis está com um problema agora. Tente de novo em alguns minutos.';
+  if (/\b(500|502|503|504)\b|Internal Server Error|Bad Gateway|Service Unavailable/i.test(m)) return 'O servidor do Adevim está com um problema agora. Tente de novo em alguns minutos.';
   if (/\b(413)\b|payload too large|too large/i.test(m)) return 'O arquivo ou os dados enviados são grandes demais. Envie em partes menores.';
   if (/\b(429)\b|rate limit|too many requests/i.test(m)) return 'Muitas tentativas seguidas. Espere um minuto e tente de novo.';
   if (/violates (foreign key|not-null|check) constraint|2350[23]|23514/i.test(m)) return 'Faltou um dado obrigatório ou ele não vale aqui. Confira os campos e tente de novo.';
-  if (/Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(m)) return 'O Jarvis foi atualizado. Recarregue a página (F5) para usar a versão nova.';
+  if (/Failed to fetch dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(m)) return 'O Adevim foi atualizado. Recarregue a página (F5) para usar a versão nova.';
   if (/^(TypeError|ReferenceError|SyntaxError|RangeError)\b|Cannot read propert|is not a function|is not defined/i.test(m)) return 'Algo deu errado nesta tela. Recarregue a página; se continuar, avise o suporte.';
   return m.replace(/^Error:\s*/, '');
 }
@@ -300,7 +300,7 @@ let paletas = 0;
  * vazia aparecem os favoritos, os recentes e as ações; ">" no começo procura só ações. A busca olha o título, o `sub` (a
  * seção) e a `chave` (sinônimos e o que a tela faz), sem acento; o título que começa com o que foi digitado vem antes.
  * Setas escolhem, Enter abre, Esc fecha (o foco volta para onde estava). Um item com `livre(texto)` não aparece sozinho:
- * a cada tecla ele pode devolver um item feito do texto digitado (o "Perguntar ao Jarvis" do ERP), que vem no topo.
+ * a cada tecla ele pode devolver um item feito do texto digitado (o "Perguntar ao Adevim" do ERP), que vem no topo.
  * Acessibilidade: diálogo modal com o foco preso na caixa (combobox com aria-activedescendant sobre a lista de opções) e o
  * número de resultados dito ao leitor de tela.
  * opcoes.q: a busca já vem escrita (a busca grande da tela inicial, kit/inicio.js, abre a paleta com o que foi digitado).
@@ -320,7 +320,7 @@ export function paleta(itens, { q = '' } = {}) {
   if (typeof q === 'string' && q.trim()) inp.value = q.trim();
   let sel = 0, vis = [], tVivo = null;
   const norm = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const ORDEM = ['Perguntar ao Jarvis', 'Favoritos', 'Recentes', 'Telas', 'Empresas', 'Cadastros', 'Ações'];
+  const ORDEM = ['Perguntar ao Adevim', 'Favoritos', 'Recentes', 'Telas', 'Empresas', 'Cadastros', 'Ações'];
   const grupoDe = (i) => i.grupo || (/^a[cç][aã]o$/i.test(i.sub || '') ? 'Ações' : 'Telas');
   /**
    * A ordem dentro do grupo: 0 o título começa com o que foi digitado; 1 uma palavra do título começa com ele; 2 tudo

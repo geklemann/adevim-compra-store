@@ -1,5 +1,5 @@
 // © 2026 GK Soluções Empresariais LTDA (CNPJ 60.180.675/0001-91) · Todos os direitos reservados. Veja LICENSE e AUTORIA.md.
-// Monta o Jarvis E-Commerce de uma instância em _inst/<id>/ (fora do git), pronto para o Cloudflare Pages da empresa.
+// Monta o Adevim E-Commerce de uma instância em _inst/<id>/ (fora do git), pronto para o Cloudflare Pages da empresa.
 // A regra está em ops/instancia/nucleo.mjs (o mesmo arquivo vai para o repositório das telas do cliente).
 //
 // Uso: node ops/instancia/montar.mjs <id> [--rascunho] [--saida <pasta>]
