@@ -2,14 +2,14 @@
 'use strict';
 // Empresa nova no Jarvis: "Primeiros passos" (lista que se marca sozinha conforme a empresa conecta o Bling e os
 // marketplaces, sincroniza, cadastra custos, vê o diagnóstico e convida a equipe), "Plano e assinatura" (escolha do
-// plano com o preço na hora e pagamento pelo Asaas) e um aviso discreto dos dias de teste. Empresas "internas"
+// plano com o preço na hora; a equipe Jarvis combina a contratação) e um aviso discreto dos dias de teste. Empresas "internas"
 // (sem cobrança) não veem teste nem cobrança. Também registra a tela "Dados da empresa" (código em marca.js).
 (()=>{
 const st={a:null,carregada:false,integ:null,membros:null};
 // Planos (os mesmos de supabase/functions/_shared/precos_jarvis.ts e do site; testes/assinatura.test.mjs confere os dois).
-const PLANOS={essencial:{nome:'Essencial',mensal:247,pedidos:1000,usuarios:3,modulos:['ini','ven','fin','cad','res','rel'],resumo:'Lucro real, conciliação, financeiro e caixa, alertas por e-mail.'},
- profissional:{nome:'Profissional',mensal:497,pedidos:3000,usuarios:null,modulos:['ini','ven','fin','cad','res','rel','atd','est','pre','fis'],resumo:'Tudo do Essencial + estoque e compras, NF-e com DIFAL e GNRE, atendimento numa fila, Ads, vigia de preços, assistente com IA.'},
- premium:{nome:'Premium',mensal:897,pedidos:8000,usuarios:null,modulos:['ini','ven','fin','cad','res','rel','atd','est','pre','fis','orc','crm','pes'],resumo:'Tudo do Profissional + contabilidade automática, orçamento e forecast, folha e ponto, CRM e B2B, diretoria no bolso, suporte prioritário.'}};
+const PLANOS={essencial:{nome:'Essencial',mensal:297,pedidos:1000,usuarios:3,modulos:['ini','ven','fin','cad','res','rel'],resumo:'Lucro real, conciliação, financeiro e caixa, alertas por e-mail.'},
+ profissional:{nome:'Profissional',mensal:597,pedidos:3000,usuarios:null,modulos:['ini','ven','fin','cad','res','rel','atd','est','pre','fis'],resumo:'Tudo do Essencial + estoque e compras, NF-e com DIFAL e GNRE, atendimento numa fila, Ads, vigia de preços, assistente com IA.'},
+ premium:{nome:'Premium',mensal:1090,pedidos:8000,usuarios:null,modulos:['ini','ven','fin','cad','res','rel','atd','est','pre','fis','orc','crm','pes'],resumo:'Tudo do Profissional + contabilidade automática, orçamento e forecast, folha e ponto, CRM e B2B, diretoria no bolso, suporte prioritário.'}};
 const PAGINAS_PREMIUM=['contabauto','fechcontab','planocontas','bolso'];
 const plano={plano:'profissional',ciclo:'mensal'};
 const R=v=>typeof money==='function'?money(v):String(v);
@@ -63,21 +63,19 @@ function viewPlano(){if(!st.carregada)carregar();const a=st.a,p=preco(),d=diasTe
  <div class="grid two" style="align-items:start;margin-top:16px">
   <form class="formcard" id="plForm" style="display:grid;gap:12px"><h2 style="margin:0">${a?.status==='ativa'?'Trocar para o plano':'Assinar o plano'} ${esc(PLANOS[plano.plano].nome)}</h2>
    <label>Pagamento<select data-pl="ciclo"><option value="mensal" ${plano.ciclo==='mensal'?'selected':''}>Mensal</option><option value="anual" ${plano.ciclo==='anual'?'selected':''}>Anual (paga 10 meses e usa 12)</option></select></label>
-   ${dono?`<div class="row wrap" style="gap:10px"><label style="flex:1;min-width:180px">CNPJ de quem paga<input name="cnpj" required inputmode="numeric" placeholder="00.000.000/0000-00"></label><label style="flex:1;min-width:180px">E-mail para a fatura<input name="email" type="email" value="${esc(window.Cloud?.session?.user?.email||'')}"></label></div>
-   <button class="primary">Assinar · ${R(p.cobrar)}${plano.ciclo==='anual'?'/ano':'/mês'}</button><p class="caption" style="margin:0">Boleto, Pix ou cartão.${a?.status==='ativa'?'':' O primeiro vencimento é no fim do teste grátis.'} Sem fidelidade.</p>`:'<div class="notice">Só o dono da empresa assina o plano.</div>'}
+   ${dono?`<button class="primary">Falar com a equipe</button><p class="caption" style="margin:0">A equipe Jarvis combina o pagamento por Pix. Sem fidelidade.</p>`:'<div class="notice">Só o dono da empresa assina o plano.</div>'}
   </form>
   <div class="tablebox"><div class="tabletop"><h2>Resumo</h2></div><div class="tablewrap"><table><tbody>${p.itens.map(([t,v])=>`<tr><td>${esc(t)}</td><td class="num">${R(v)}</td></tr>`).join('')}<tr><td><b>Mensal</b></td><td class="num"><b>${R(p.mensal)}</b></td></tr>${plano.ciclo==='anual'?`<tr><td>Cobrança anual (10 × ${R(p.mensal)})</td><td class="num"><b>${R(p.cobrar)}</b></td></tr>`:''}</tbody></table></div>
    <p class="caption" style="padding:0 16px 14px">Pedidos acima do limite: R$ 49 a cada 1.000 no mês. Implantação: guiada e grátis no Essencial; R$ 490 no Profissional (grátis no anual); acompanhada e inclusa no Premium. Cancelamento com 30 dias de aviso e exportação completa dos dados. Compare tudo em jaarvis.com.br/planos.</p></div>
  </div>`}
 
-async function assinar(f){const fd=new FormData(f);const r=await Integrations.callFn('cobranca',{action:'checkout',...plano,cnpj:fd.get('cnpj'),email:fd.get('email')});
- if(r?.error)throw Error(r.error);await carregar(true);if(r.link){window.open(r.link,'_blank','noopener');toast('Fatura aberta numa nova aba.')}else toast('Assinatura criada.')}
+const contratar=()=>window.open(new URL(`contato/?assunto=comercial&produto=ecommerce&plano=${plano.plano}`,document.baseURI).href,'_blank','noopener');
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pl-plano],[data-passo]');if(!b)return;
  if(b.dataset.plPlano){e.preventDefault();plano.plano=b.dataset.plPlano;render();return}
  if(b.dataset.passo==='diag'){try{localStorage.setItem('jarvis_passo_diag','1')}catch{}}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.pl==='ciclo'){plano.ciclo=t.value;render()}});
-document.addEventListener('submit',async e=>{if(e.target.id!=='plForm')return;e.preventDefault();const b=e.target.querySelector('button.primary');if(b)b.disabled=true;try{await assinar(e.target)}catch(x){toast(x.message||String(x))}finally{if(b)b.disabled=false}});
+document.addEventListener('submit',e=>{if(e.target.id!=='plForm')return;e.preventDefault();contratar()});
 
 // Aviso discreto do teste (só em empresa em teste ou com pagamento em atraso), no Resumo da semana e na tela Hoje.
 if(typeof render==='function'){const r0=render;render=function(){const r=r0.apply(this,arguments);try{aviso()}catch{}return r}}
@@ -92,7 +90,7 @@ new MutationObserver(()=>{const m=document.querySelector('#erpdrop .userhead');i
  if(ref)ref.insertAdjacentHTML('beforebegin',html);else m.insertAdjacentHTML('afterend',html)}).observe(document.documentElement,{childList:true,subtree:true});
 if(window.Marca?.tela){const t=Marca.tela;addPage(t.id,t.icone,t.titulo,t.view,t.sub,'',()=>{})}
 addPage('comecar','check','Primeiros passos',viewComecar,'O que fazer para o Jarvis mostrar a margem real da sua operação.','',()=>{});
-addPage('plano','tag','Plano e assinatura',viewPlano,'Escolha o plano pela quantidade de pedidos e assine com boleto, Pix ou cartão.','',()=>{});
+addPage('plano','tag','Plano e assinatura',viewPlano,'Escolha o plano pela quantidade de pedidos e fale com a equipe para contratar.','',()=>{});
 // Plano escolhido no site (jaarvis.com.br/planos → ?plano=premium) já vem marcado.
 {const q=(location.search.match(/[?&]plano=(essencial|profissional|premium)/)||[])[1];if(q)plano.plano=q}
 window.Empresa={carregar,preco,PLANOS,PAGINAS_PREMIUM,liberaModulo,liberaPagina};

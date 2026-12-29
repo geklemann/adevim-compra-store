@@ -75,6 +75,13 @@ function precos(c,metas=METAS_PADRAO){const alvo=n(metas.alvo??METAS_PADRAO.alvo
  * conta como "no alvo" (0,05 p.p. no padrão: o arredondamento; Configurações › Parâmetros). */
 const situacao=(liqP,metas=METAS_PADRAO)=>liqP<n(metas.minimo??0)-1e-9?'prejuizo':liqP<n(metas.alvo??10)-(metas.tol!=null?n(metas.tol):0.05)?'abaixo':'alvo';
 
+/** Rentabilidade projetada de um canal no mês (27/12/2026): o preço que dá a margem líquida `margem` (%), o lucro de hoje e o
+ * projetado com as `u` unidades de 30 dias variando `variacao` (%), e `empate`: a variação das vendas (%) em que o lucro do
+ * preço novo iguala o de hoje (null quando um dos dois não dá lucro ou não há preço de hoje). null = a margem não é alcançável. */
+function projetar({params:c,margem=10,precoHoje=0,u=0,variacao=0,arredondar=null}){let ideal=precoPara(margem,'liq',c);if(!ideal)return null;if(arredondar)ideal=arredondar(ideal);ideal=r2(ideal);
+ const b=conta(ideal,c),a=n(precoHoje)?conta(precoHoje,c):null,un=n(u)*(1+n(variacao)/100);
+ return {ideal,margem:b.liqP,unidade:b.liq,un,receita:r2(un*ideal),lucro:r2(un*b.liq),hoje:a?{preco:n(precoHoje),margem:a.liqP,unidade:a.liq,receita:r2(n(u)*n(precoHoje)),lucro:r2(n(u)*a.liq)}:null,empate:a&&a.liq>0&&b.liq>0?(a.liq/b.liq-1)*100:null}}
+
 /** Passo a passo da conta (para o painel "A conta" e os balões). */
 function passos(P,c){const L=conta(P,c),pc=v=>(Math.round(v*10)/10).toLocaleString('pt-BR')+'%';
  return [['preco','Preço de venda',L.preco,'t'],['comissao',`− Comissão do canal (${pc(L.comissaoPct)})`,-L.comissao],['fixa','− Taxa fixa por item',-L.fixa],['frete','− Frete pago pela loja',-L.frete],
@@ -128,7 +135,7 @@ function converter(p0){const p=p0&&typeof p0==='object'?p0:{};if(p.versao>=2)ret
 /** Produtos da planilha com o custo da cadeia do DVV de compra: o custo já calculado vira o custo à mão. */
 function converterProdutos(produtos){let k=0;for(const p of produtos||[]){const e=p.extra||(p.extra={});if(e.custoOrigem&&e.grupo&&e.custoManual==null){e.custoManual=true;k++}}return k}
 
-const M={n,r2,CANAIS_PADRAO,canaisPadrao,METAS_PADRAO,faixaDe,conta,trechos,precoPara,precos,situacao,passos,custoProduto,unitarioNaNota,ultimaNota,notasDoSku,mediaNotas,converter,converterProdutos};
+const M={n,r2,CANAIS_PADRAO,canaisPadrao,METAS_PADRAO,faixaDe,conta,trechos,precoPara,precos,situacao,projetar,passos,custoProduto,unitarioNaNota,ultimaNota,notasDoSku,mediaNotas,converter,converterProdutos};
 if(typeof window!=='undefined')window.PrecoMotor=M;
 if(typeof module!=='undefined'&&module.exports)module.exports=M;
 })();

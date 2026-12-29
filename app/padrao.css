@@ -184,6 +184,10 @@ body.padrao .erp .side .pd-recente:not(.active),body.padrao .erp aside .pd-recen
  body.padrao .erp.topo .menu button.mtopo-cab{display:flex;align-items:center;gap:6px;width:auto;height:36px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:560;color:var(--muted);white-space:nowrap;background:transparent;border:0;box-shadow:none}
  body.padrao .erp.topo .menu button.mtopo-cab span{flex:none;overflow:visible}
  body.padrao .erp.topo .menu button.mtopo-cab .icon{display:none}
+ /* o Início vai direto ao Resumo; a setinha dele abre a lista (as Pendências) */
+ body.padrao .erp.topo .menu button.mtopo-cab .mtopo-chev{display:inline-flex;align-items:center;justify-content:center;width:16px;height:22px;margin:0 -4px 0 -2px;border-radius:6px}
+ body.padrao .erp.topo .menu button.mtopo-cab .mtopo-chev .icon{display:inline-block;width:10px!important;height:10px!important;opacity:.7;transform:rotate(90deg)}
+ body.padrao .erp.topo .menu button.mtopo-cab .mtopo-chev:hover{background:color-mix(in srgb,var(--text) 10%,transparent)}
  body.padrao .erp.topo .mtopo[data-mtopo-aba="favs"] .mtopo-cab .icon:first-child{display:inline-block;width:14px!important;height:14px!important;color:var(--gold);fill:currentColor}
  body.padrao .erp.topo .menu button.mtopo-cab:hover,body.padrao .erp.topo .mtopo.aberta>.mtopo-cab{background:var(--f-hover,var(--panel2));color:var(--text)}
  body.padrao .erp.topo .mtopo.atual>.mtopo-cab{background:color-mix(in srgb,var(--ec-cor) 15%,transparent);color:var(--ec-texto,var(--text))}
@@ -335,3 +339,77 @@ body.padrao .erp.topo .j2-comp,body.fiori.padrao .erp.topo .searchbox,body.fiori
 @media (min-width:1280px) and (max-width:1365px){body.padrao .j2-comp button{display:none}body.padrao .j2-comp{padding:0 8px}}
 /* O botão do Jarvis (assistente) fica acima da linha de estado. */
 body.padrao.j2-topo .fab{bottom:40px}
+
+/* E-Commerce: correspondência com os painéis do kit, sem carregar os módulos dos demais produtos. */
+body.fiori.padrao .erp .side { background:linear-gradient(165deg,color-mix(in srgb,var(--ja-cor) 6%,var(--panel)),var(--panel) 42%); border-color:var(--line) }
+body.fiori.padrao .erp .side :is(.side-busca,.menu button) { border-radius:10px }
+body.fiori.padrao .erp .side .menu button.active { background:color-mix(in srgb,var(--ja-cor) 13%,var(--panel)); color:var(--text) }
+body.fiori.padrao .erp .content :is(.card,.metric,.tablebox) { border-color:var(--line); box-shadow:0 8px 18px -16px #162c4966; border-radius:15px }
+body.fiori.padrao .erp .content .pagehead h1 { letter-spacing:-.035em }
+body.fiori.padrao .erp .content table { font-variant-numeric:tabular-nums }
+body.fiori.padrao .erp .content .tablebox tbody tr:hover td { background:color-mix(in srgb,var(--ja-cor) 6%,var(--panel)) }
+body.fiori.padrao .erp .content .tablebox thead th { text-transform:none; letter-spacing:0; font-size:12px }
+body.fiori.padrao .rz2 .jv-ini-heroi { margin-top:12px }
+/* No Resumo, o conteúdo entra assim que o módulo chega. */
+body.padrao .rz2.pd-esq { display:grid; justify-items:center; gap:14px; padding:36px 12px }
+body.padrao .rz2.pd-esq :is(.pd-esq-kpis,.pd-esq-l) { display:none }
+body.padrao .rz2.pd-esq::before { content:""; width:28px; height:28px; border:3px solid var(--line,#94a3b84d); border-top-color:var(--ja-cor); border-radius:50% }
+body.padrao .rz2.pd-esq::after { content:"Carregando o resumo…"; font-size:14px }
+@media (prefers-reduced-motion:no-preference) { body.padrao .rz2.pd-esq::before { animation:ja-giro 1.35s linear infinite } }
+
+/* Atalho do modo de exibição. As opções de cor continuam no perfil. */
+body.padrao .erp .hdrright .j2-tema{flex:none;display:inline-flex;justify-content:center;align-items:center;width:36px;height:36px;padding:0}
+body.padrao .erp .j2-tema>span{display:grid;place-items:center;color:#ffcc68}
+body.padrao .erp .j2-tema .j2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.padrao .erp .j2-tema .para-escuro,body.padrao.light .erp .j2-tema .para-claro{display:none}
+body.padrao.light .erp .j2-tema .para-escuro{display:grid;color:#3459ab}
+body.padrao .erp .j2-tema:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ body.padrao .erp .j2-tema>span{animation:j2-tema-entrada .18s ease-out}
+ @keyframes j2-tema-entrada{from{transform:rotate(-30deg) scale(.78);opacity:.55}}
+}
+@media(max-width:360px){
+  body.fiori.padrao .erp header .hdrright{gap:3px}
+  body.fiori.padrao .erp header .userbtn>.icon:last-child{display:none}
+}
+
+/* Ajuda contextual no menu da conta e no F1 */
+body.padrao .pd-guia{line-height:1.55;overflow-wrap:anywhere;min-width:0}
+body.padrao .pd-guia input{box-sizing:border-box;display:block;width:100%;margin:0 0 18px;min-height:44px;border-radius:12px}
+body.padrao .pd-guia small:first-child{color:var(--pd-azul);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+body.padrao .pd-guia h3{font-size:1.35rem;margin:2px 0 16px}
+body.padrao .pd-guia p{margin:2px 0 15px}
+body.padrao .pd-guia details{border-top:1px solid var(--line);padding:3px 0}
+body.padrao .pd-guia summary{cursor:pointer;padding:12px 0;font-weight:650}
+body.padrao .pd-guia details[open]>summary{color:var(--pd-azul)}
+body.padrao .pd-guia details button{margin-bottom:12px}
+body.padrao .pd-guia [hidden]{display:none}
+body.padrao #erpdrop .dropmenu{overflow-y:auto;max-height:calc(100dvh - var(--drop-top,70px) - 12px)}
+
+/* ── Conforto de uso (conforto-loja.js, 27/12/2026): continuar de onde parou, compacta, apresentação e tela dividida ── */
+body.padrao .conf-retomar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:0 0 14px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:13.5px}
+body.padrao .conf-retomar>span{flex:1;min-width:140px}
+body.padrao .conf-rec>div{display:flex;align-items:center;gap:8px}
+body.padrao .conf-rec .dropitem{flex:1;min-width:0;min-height:44px}
+body.padrao .conf-sair{position:fixed;right:18px;bottom:18px;z-index:160;opacity:.75}
+body.padrao .conf-sair:hover,body.padrao .conf-sair:focus-visible{opacity:1}
+body.padrao.conf-apres :is(.erp aside,.erp>main>header,.j2-status,.mobilenav,.footer,.topo-autoria,#demoFaixa,#assistant,.fab,.conf-lado,.conf-retomar){display:none!important}
+body.padrao.conf-apres .erp,body.padrao.conf-apres .erp.topo{display:block!important}
+@media(min-width:761px){body.padrao.conf-apres .erp .content{zoom:1.15}}
+body.padrao .conf-lado{position:fixed;right:0;top:64px;bottom:28px;width:46%;z-index:39;display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--bg)}
+body.padrao .conf-cab{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+body.padrao .conf-cab b{flex:1}
+body.padrao .conf-lado iframe{flex:1;width:100%;border:0;background:var(--bg)}
+@media(min-width:1100px){body.padrao.conf-dividida .erp>main>.content{margin-right:46%}}
+body.padrao.conf-no-lado .erp .content :is(.tabletop,.cardhead,.pagehead,.row){flex-wrap:wrap}
+body.padrao.conf-no-lado :is(#demoFaixa,.j2-status,.newbtn,.userbtn,[data-erp="avisos"],[data-erp-msgs],.j2-tema,.mobilenav,#assistant,.fab,.footer){display:none!important}
+@media(min-width:761px){
+ body.padrao.conf-compacta .erp .content{padding-top:14px}
+ body.padrao.conf-compacta .erp .content :is(th,td){padding-top:4px;padding-bottom:4px}
+ body.padrao.conf-compacta .erp .content td{font-size:12.5px}
+ body.padrao.conf-compacta .erp .content .card{padding:12px 14px}
+ body.padrao.conf-compacta .erp .content .kpi .kpiv{font-size:18px}
+ body.padrao.conf-compacta .erp .content .pagehead{margin-bottom:10px}
+ body.padrao.conf-compacta .erp .content .kpis4{margin-bottom:12px;gap:10px}
+}
+@media print{body.padrao :is(.conf-sair,.conf-retomar,.conf-lado){display:none!important}}
