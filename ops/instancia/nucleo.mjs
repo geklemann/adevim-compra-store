@@ -29,7 +29,7 @@ import { carimbar, hostsDaInstancia, commitDoBuild } from '../trava-build.mjs';
 const GK = await import('../autoria/variantes.mjs').catch(() => null);
 
 export const SITE_GK = `https://${DOMINIO_GK}`;
-/** Os 2 módulos do Jarvis ERP Simples que o Jarvis Ponto (ponto.js e ponto.html) importa. */
+/** Os 2 módulos do Jarvis ERP Core que o Jarvis Ponto (ponto.js e ponto.html) importa. */
 export const SIMPLES_PERMITIDOS = Object.freeze(['simples/motor/rep_p.js', 'simples/modulos/pessoas/telas/assinar_p7s.js']);
 /** Os módulos comuns a todos os produtos que ficam fora das pastas do E-Commerce e que as telas dele importam: a conferência
  * de senha vazada (cadastro em cloud.js e troca de senha em seguranca.js; AGENTS.md) e o kit da tela inicial. Sem ela no build, o import dinâmico
@@ -48,7 +48,7 @@ export const DE_FORA_PERMITIDOS = Object.freeze([...SIMPLES_PERMITIDOS, ...COMUN
 /** Pastas inteiras do E-Commerce. */
 export const PASTAS = Object.freeze(['app', 'vendor', 'brand']);
 /** Bibliotecas de web/vendor que só os outros produtos usam e nunca vão para a instância (a Compra Store é só E-Commerce):
- * a node-forge da assinatura ICP-Brasil do Jarvis ERP Simples. */
+ * a node-forge da assinatura ICP-Brasil do Jarvis ERP Core. */
 export const VENDOR_FORA = Object.freeze(['vendor/forge.min.js', 'vendor/node-forge-LICENSE.txt']);
 /**
  * A pasta de telas EXCLUSIVAS da instância (docs/INSTANCIAS.md): só existe no repositório das telas do cliente, nunca no
@@ -189,7 +189,8 @@ export function transformarIndex(html, inst, { rascunho = false, versao }) {
   if (!inst.demo) h = h.replace(/<script src="demo-[a-z-]+\.js\?v=\d+"><\/script>/g, '');
   h = semSoDaGk(h);
   h = h.replace(/\?v=\d+"/g, `?v=${versao}"`);
-  if (rascunho) h = h.replace('<div id="app"></div>', `<div id="app"></div><div id="instancia-rascunho" role="note" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483647;pointer-events:none;background:#b42318;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgb(0 0 0 / 35%);max-width:calc(100% - 120px);text-align:center">RASCUNHO · prévia da instância ${esc(inst.nome)}, sem base de dados</div>`);
+  // A abertura ocupa #app até a primeira renderização. O aviso precisa continuar fora dele.
+  if (rascunho) h = h.replace('<div id="app">', () => `<div id="instancia-rascunho" role="note" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:2147483647;pointer-events:none;background:#b42318;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgb(0 0 0 / 35%);max-width:calc(100% - 120px);text-align:center">RASCUNHO · prévia da instância ${esc(inst.nome)}, sem base de dados</div><div id="app">`);
   return h;
 }
 
