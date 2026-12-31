@@ -2,6 +2,7 @@
 // As novidades do Adevim para quem usa: a mesma lista no Meu Adevim (só as dos sistemas da pessoa) e na página pública
 // /novidades/ do site. Só entra o que já está no produto, em uma frase, com os sistemas (`apps`). A mais nova primeiro.
 export const NOVIDADES = Object.freeze([
+  { data: '2026-12-29', titulo: '7 sistemas novos', texto: 'Operações, Contratos, Atende, Editor, Licitações, Rural e Condomínio, com a demonstração aberta.', apps: ['operacoes', 'contratos', 'atende', 'editor', 'licitacoes', 'rural', 'condominio'] },
   { data: '2026-12-28', titulo: 'Prazo dos créditos', texto: 'Veja até quando usar cada saldo de crédito de IBS e CBS, com o que vence em 6 meses e em 1 ano.', apps: ['reforma'] },
   { data: '2026-12-28', titulo: 'Ler cotação em PDF', texto: 'Solte os PDF dos fornecedores, confira os preços e veja de quem sai mais barato depois do crédito.', apps: ['reforma'] },
   { data: '2026-12-28', titulo: 'Pacote do mês para o contador', texto: 'No dia que você escolher, o contador recebe um link com os XML, o relatório e a apuração do mês.', apps: ['reforma'] },

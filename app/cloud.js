@@ -269,7 +269,7 @@ function loginView(msg=''){window.Assistant?.sync();
  const lembrado=emailLembrado(),campo=$('#authEmail');campo.value=lembrado;$('#authPass').value='';$('#authLembrar').checked=!!lembrado;
  $('#authLembrar').onchange=e=>{if(!e.target.checked)lembrarEmail('')};
  let mode='login';
- // Veio do botão "Teste grátis" do site (jaarvis.com.br): abre já no cadastro, com "Criar conta" como botão principal (Enter cria a conta).
+ // Veio do botão "Teste grátis" do site (adevim.com.br): abre já no cadastro, com "Criar conta" como botão principal (Enter cria a conta).
  if(/[?&]cadastro=1/.test(location.search)){mode='signup';$('#authNomeBox').hidden=false;$('.authcard h1').textContent='Crie sua conta e teste grátis por 7 dias';
   const bs=$('#authForm button[data-auth="signup"]'),bl=$('#authForm button[data-auth="login"]');bs.classList.add('primary');bl.classList.remove('primary');bl.textContent='Já tenho conta: entrar';bs.parentElement.prepend(bs);$('#authPass').autocomplete='new-password'}
  $('#authForm').addEventListener('click',e=>{const b=e.target.closest('button[data-auth]');if(b){mode=b.dataset.auth;if(mode==='signup')$('#authNomeBox').hidden=false}},true);

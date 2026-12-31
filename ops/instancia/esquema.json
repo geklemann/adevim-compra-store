@@ -1,6 +1,6 @@
 {
   "$comment": "Esquema da configuração de uma instância do Adevim E-Commerce (instancias/<id>.json). Sem segredo: só o que é público (endereço, chave anon, chave pública dos alertas) e o que a GK precisa para montar e publicar. Validado por ops/instancia/instancia.mjs; os campos de x-obrigatorios-para-publicar podem ficar null só com --rascunho.",
-  "$id": "https://jaarvis.com.br/esquemas/instancia.json",
+  "$id": "https://adevim.com.br/esquemas/instancia.json",
   "type": "object",
   "additionalProperties": false,
   "required": ["id", "nome", "dominio", "project_ref", "supabase_url", "anon_key", "vapid_publico", "suporte", "workspace_id", "funcoes", "demo"],

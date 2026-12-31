@@ -3,7 +3,7 @@
 // no jarvis (web/ + instancias/) e no repositório das telas do cliente (app/ + instancia.json), que recebe este teste:
 //   • só o E-Commerce: nada de escritorio/, normas/, reforma/, auditor/, academia/, site/ nem de simples/ além dos 2
 //     módulos do ponto; sem CNAME, .nojekyll e o robots.txt da GK;
-//   • nada com o projeto da GK (czimvcsktxkplmvtjrpu); "jaarvis.com.br" só nos links da Academia, da privacidade e na
+//   • nada com o projeto da GK (czimvcsktxkplmvtjrpu); "adevim.com.br" só nos links da Academia, da privacidade e na
 //     autoria; toda referência de app/index.html, cliente.html e ponto.html existe no build;
 //   • autoria preservada (módulo, metas, aviso em cada .js e .css compactado);
 //   • instância incompleta só monta com --rascunho (config vazio = modo local, faixa RASCUNHO visível);
@@ -139,8 +139,8 @@ test('instância completa: projeto, chaves e domínio dela em config, preconnect
   assert.match(texto('features.js'), /criar a conta em jarvis\.lojateste\.com\.br\/app com/);
   assert.match(texto('diagnostico.js'), /contabilidade\. · jarvis\.lojateste\.com\.br<\/footer>/);
   assert.doesNotMatch(texto('empresa.js'), /jaarvis|Compare tudo em/);
-  assert.match(texto('suporte.js'), /https:\/\/jaarvis\.com\.br\/academia\/\?trilha=ecommerce/);
-  assert.match(ler(saida, 'cliente.html'), /href="https:\/\/jaarvis\.com\.br\/privacidade\.html" target="_blank"/);
+  assert.match(texto('suporte.js'), /https:\/\/adevim\.com\.br\/academia\/\?trilha=ecommerce/);
+  assert.match(ler(saida, 'cliente.html'), /href="https:\/\/adevim\.com\.br\/privacidade\.html" target="_blank"/);
   // Ofuscação de fato: features.js em disco NÃO tem mais o texto literal (foi para o string array).
   assert.doesNotMatch(ler(saida, 'features.js'), /criar a conta em jarvis\.lojateste\.com\.br\/app com/, 'o arquivo publicado está ofuscado');
   // Marca d'água (trava 3) presente no build.

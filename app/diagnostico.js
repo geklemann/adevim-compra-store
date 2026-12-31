@@ -43,7 +43,7 @@ function view(){const d=window.Margem?.diagnostico?.(ui.per);if(!d)return '<div 
    <tbody>${d.prejuizo.top.map(a=>`<tr><td>${esc(String(a.nome).slice(0,46))}</td><td>${esc(a.canal)}</td><td class="num">${Math.round(a.u)}</td><td class="num">${money(a.preco)}</td><td class="num"><b>${a.min?money(a.min):'—'}</b></td><td class="num red">${R(a.perda)}</td></tr>`).join('')}</tbody></table>
    <p class="dg-nota">Preço mínimo para 10% de margem de contribuição, com a tarifa e o frete reais de cada canal.</p></section>`:''}
   <section><h3>O que fazer primeiro</h3><ol class="dg-rec">${rec.slice(0,5).map(r=>`<li>${r}</li>`).join('')||'<li>Nenhum ponto crítico no período. ✓</li>'}</ol></section>
-  <footer class="dg-rod">Diagnóstico feito pelo Adevim com leitura dos pedidos e repasses das plataformas conectadas${d.semCusto?`; ${d.semCusto} pedido(s) sem custo cadastrado ficaram fora`:''}. Impostos pela alíquota efetiva de ${p1(d.aliq)}. Valores estimados, para conferência com a contabilidade. · jaarvis.com.br</footer>
+  <footer class="dg-rod">Diagnóstico feito pelo Adevim com leitura dos pedidos e repasses das plataformas conectadas${d.semCusto?`; ${d.semCusto} pedido(s) sem custo cadastrado ficaram fora`:''}. Impostos pela alíquota efetiva de ${p1(d.aliq)}. Valores estimados, para conferência com a contabilidade. · adevim.com.br</footer>
  </article>`}
 function bind(){document.body.classList.add('pg-diag');const s=$('#dgPer');if(s)s.onchange=()=>{ui.per=Number(s.value)||30;render()}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-dg="imprimir"]'))window.print()});

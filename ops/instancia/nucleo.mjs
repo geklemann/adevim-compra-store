@@ -10,12 +10,12 @@
 //   • config.js da instância (endereço e chave anon do projeto dela, chave pública dos alertas); sem projeto (rascunho),
 //     config vazio = modo local;
 //   • app/index.html com o preconnect do projeto dela, os og: com o domínio dela e a versão carimbada nos ?v=;
-//   • os textos com "jaarvis.com.br" que o cliente vê trocados pelo domínio dele (ou tirados, nos planos e na compra);
+//   • os textos com "adevim.com.br" que o cliente vê trocados pelo domínio dele (ou tirados, nos planos e na compra);
 //     os links da Academia e da política de privacidade continuam no site público do Adevim;
 //   • index.html na raiz levando para /app/, robots.txt e _headers com noindex e _redirects do Cloudflare Pages.
 // Cada .js e .css é compactado pela mesma regra do site da GK (ops/compactar.mjs), com o aviso de direitos autorais.
 // A montagem recusa: instância incompleta (sem --rascunho), autoria alterada, qualquer resto do projeto da GK
-// (czimvcsktxkplmvtjrpu) ou "jaarvis.com.br" fora dos links permitidos, e referência do app/index.html que não exista.
+// (czimvcsktxkplmvtjrpu) ou "adevim.com.br" fora dos links permitidos, e referência do app/index.html que não exista.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -150,22 +150,22 @@ window.CONCILIA_CONFIG = {
 
 /**
  * Trocas de texto nos arquivos que o cliente vê. `de` sumido na fonte não é erro (o arquivo mudou); a conferência final
- * ainda recusa qualquer "jaarvis.com.br" que tenha sobrado fora dos links permitidos.
+ * ainda recusa qualquer "adevim.com.br" que tenha sobrado fora dos links permitidos.
  */
 export const TROCAS = Object.freeze([
   // Planos e compra: a instância é de uso interno (sem cobrança), o comparativo do site da GK não faz sentido.
-  { arquivo: 'empresa.js', de: ' Compare tudo em jaarvis.com.br/planos.', para: () => '' },
-  { arquivo: 'diagnostico.js', de: 'para conferência com a contabilidade. · jaarvis.com.br</footer>', para: (i) => `para conferência com a contabilidade.${i.dominio ? ` · ${i.dominio}` : ''}</footer>` },
-  { arquivo: 'features.js', de: 'criar a conta em jaarvis.com.br/app com', para: (i) => (i.dominio ? `criar a conta em ${i.dominio}/app com` : 'criar a conta no endereço do Adevim da empresa com') },
+  { arquivo: 'empresa.js', de: ' Compare tudo em adevim.com.br/planos.', para: () => '' },
+  { arquivo: 'diagnostico.js', de: 'para conferência com a contabilidade. · adevim.com.br</footer>', para: (i) => `para conferência com a contabilidade.${i.dominio ? ` · ${i.dominio}` : ''}</footer>` },
+  { arquivo: 'features.js', de: 'criar a conta em adevim.com.br/app com', para: (i) => (i.dominio ? `criar a conta em ${i.dominio}/app com` : 'criar a conta no endereço do Adevim da empresa com') },
   // A Academia fica no site do Adevim (desde 25/11/2026 fechada: pede a conta do Adevim da GK; a instância continua
   // apontando para lá, docs/modulos/academia.md › Instâncias).
   { arquivo: 'suporte.js', de: 'href="/academia/', para: () => `href="${SITE_GK}/academia/` },
   { arquivo: 'cliente.html', de: '<a href="privacidade.html">', para: (i) => `<a href="${esc(i.privacidade_url || `${SITE_GK}/privacidade.html`)}" target="_blank" rel="noopener">` },
 ]);
-/** "jaarvis.com.br" que pode ficar no build: Academia, privacidade e o registro da autoria. */
+/** "adevim.com.br" que pode ficar no build: Academia, privacidade e o registro da autoria. */
 // Permitidos: Academia e privacidade (links do site público da GK) e os endereços da GK na lista da trava de endereço
-// (trava 2): os apps também rodam em jaarvis.com.br, então a lista carimbada traz "jaarvis.com.br"/"www.jaarvis.com.br"
-// entre aspas. Um resto real (ex.: https://jaarvis.com.br/app) não casa com a forma entre aspas e continua barrado.
+// (trava 2): os apps também rodam em adevim.com.br, então a lista carimbada traz "adevim.com.br"/"www.adevim.com.br"
+// entre aspas. Um resto real (ex.: https://adevim.com.br/app) não casa com a forma entre aspas e continua barrado.
 const JAARVIS_PERMITIDO = [/https:\/\/(jaarvis|adevim)\.com\.br\/academia\//g, /https:\/\/(jaarvis|adevim)\.com\.br\/privacidade\.html/g, /"(www\.)?(jaarvis|adevim)\.com\.br"/g];
 const AUTORIA_ARQ = ['autoria.js', 'autoria-classico.js'];
 

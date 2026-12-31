@@ -13,7 +13,7 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 export const ESQUEMA = JSON.parse(fs.readFileSync(path.join(AQUI, 'esquema.json'), 'utf8'));
 /** O projeto e o site da GK: uma instância nunca aponta para eles. */
 export const REF_GK = 'czimvcsktxkplmvtjrpu';
-export const DOMINIO_GK = 'jaarvis.com.br';
+export const DOMINIO_GK = 'adevim.com.br';
 /** Os dois domínios da casa: o Adevim passa de jaarvis.com.br para adevim.com.br (ops/trocar-dominio.mjs), e os dois são aceitos. */
 export const DOMINIOS_GK = Object.freeze(['jaarvis.com.br', 'adevim.com.br']);
 
