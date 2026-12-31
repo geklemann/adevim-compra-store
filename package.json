@@ -4,7 +4,7 @@
   "private": true,
   "author": "GK Soluções Empresariais LTDA",
   "license": "SEE LICENSE IN LICENSE",
-  "description": "Adevim E-Commerce · telas da Compra Store (instância própria). Fonte da verdade: geklemann/jarvis.",
+  "description": "Adevim E-Commerce · telas da Compra Store (instância própria). Fonte da verdade: geklemann/adevim.",
   "scripts": {
     "montar": "node ops/instancia/montar.mjs compra-store",
     "previa": "node ops/instancia/montar.mjs compra-store --rascunho",

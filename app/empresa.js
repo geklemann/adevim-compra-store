@@ -66,7 +66,7 @@ function viewPlano(){if(!st.carregada)carregar();const a=st.a,p=preco(),d=diasTe
    ${dono?`<button class="primary">Falar com a equipe</button><p class="caption" style="margin:0">A equipe Adevim combina o pagamento por Pix. Sem fidelidade.</p>`:'<div class="notice">Só o dono da empresa assina o plano.</div>'}
   </form>
   <div class="tablebox"><div class="tabletop"><h2>Resumo</h2></div><div class="tablewrap"><table><tbody>${p.itens.map(([t,v])=>`<tr><td>${esc(t)}</td><td class="num">${R(v)}</td></tr>`).join('')}<tr><td><b>Mensal</b></td><td class="num"><b>${R(p.mensal)}</b></td></tr>${plano.ciclo==='anual'?`<tr><td>Cobrança anual (10 × ${R(p.mensal)})</td><td class="num"><b>${R(p.cobrar)}</b></td></tr>`:''}</tbody></table></div>
-   <p class="caption" style="padding:0 16px 14px">Pedidos acima do limite: R$ 49 a cada 1.000 no mês. Implantação: guiada e grátis no Essencial; R$ 490 no Profissional (grátis no anual); acompanhada e inclusa no Premium. Cancelamento com 30 dias de aviso e exportação completa dos dados. Compare tudo em jaarvis.com.br/planos.</p></div>
+   <p class="caption" style="padding:0 16px 14px">Pedidos acima do limite: R$ 49 a cada 1.000 no mês. Implantação: guiada e grátis no Essencial; R$ 490 no Profissional (grátis no anual); acompanhada e inclusa no Premium. Cancelamento com 30 dias de aviso e exportação completa dos dados. Compare tudo em adevim.com.br/planos.</p></div>
  </div>`}
 
 const contratar=()=>window.open(new URL(`contato/?assunto=comercial&produto=ecommerce&plano=${plano.plano}`,document.baseURI).href,'_blank','noopener');
@@ -91,7 +91,7 @@ new MutationObserver(()=>{const m=document.querySelector('#erpdrop .userhead');i
 if(window.Marca?.tela){const t=Marca.tela;addPage(t.id,t.icone,t.titulo,t.view,t.sub,'',()=>{})}
 addPage('comecar','check','Primeiros passos',viewComecar,'O que fazer para o Adevim mostrar a margem real da sua operação.','',()=>{});
 addPage('plano','tag','Plano e assinatura',viewPlano,'Escolha o plano pela quantidade de pedidos e fale com a equipe para contratar.','',()=>{});
-// Plano escolhido no site (jaarvis.com.br/planos → ?plano=premium) já vem marcado.
+// Plano escolhido no site (adevim.com.br/planos → ?plano=premium) já vem marcado.
 {const q=(location.search.match(/[?&]plano=(essencial|profissional|premium)/)||[])[1];if(q)plano.plano=q}
 window.Empresa={carregar,preco,PLANOS,PAGINAS_PREMIUM,liberaModulo,liberaPagina};
 })();

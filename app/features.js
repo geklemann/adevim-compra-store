@@ -274,7 +274,7 @@ render();
 async function convidar(email,papel,telas){const {data,error}=await Cloud.client.rpc('convidar_membro',{ws:Cloud.ws,member_email:email,papel,paginas:telas?.paginas??null,leitura:telas?.leitura??null,acessos:telas?.acessos??null,conhecidas:telas?.conhecidas??null});if(error)throw error;
  if(data.status!=='convite'){toast(data.msg);return}
  try{await window.Integrations.callFn('integrations',{action:'convite_email',email});toast(`Convite enviado para ${email}. Quando a pessoa criar a conta com esse e-mail, entra direto nesta empresa.`)}
- catch(x){toast(`Convite registrado, mas o e-mail não saiu (${x.message}). Avise a pessoa: criar a conta em jaarvis.com.br/app com ${email}.`)}}
+ catch(x){toast(`Convite registrado, mas o e-mail não saiu (${x.message}). Avise a pessoa: criar a conta em adevim.com.br/app com ${email}.`)}}
 window.EquipeConvite={convidar};
 // Convidar: abre Menus e telas para o e-mail novo (o convite sai ao salvar lá, já com as telas).
 document.addEventListener('submit',async e=>{if(e.target.id!=='convForm')return;e.preventDefault();const email=document.getElementById('convEmail').value.trim();
